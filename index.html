@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<title>GIFT//INTEL — Telegram NFT Intelligence · 1.6.2 Runtime Guard</title>
+<title>GIFT//INTEL — Telegram NFT Intelligence · 1.6.3 Runtime Diagnostics</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
 :root{color-scheme:dark;--bg:#070b14;--bg2:#0a1020;--panel:#0d1525;--panel2:#101b2e;--line:rgba(143,169,207,.14);--line2:rgba(143,169,207,.24);--text:#eaf1ff;--muted:#7f91ac;--blue:#5ca7ff;--cyan:#4ce1d2;--gold:#e7c77b;--green:#4ed6a3;--red:#ff7187;--shadow:0 18px 55px rgba(0,0,0,.28);--radius:18px;--mono:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;--sans:Vazirmatn,Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
@@ -2131,7 +2131,29 @@ $('systemClearErrors').addEventListener('click',()=>{state.apiErrors=[];renderSy
 
 
 if(window.Telegram?.WebApp){try{Telegram.WebApp.ready();Telegram.WebApp.setHeaderColor('#070b14');Telegram.WebApp.setBackgroundColor('#070b14');if(typeof Telegram.WebApp.requestFullscreen==='function'){Telegram.WebApp.requestFullscreen();Telegram.WebApp.onEvent?.('fullscreenFailed',()=>Telegram.WebApp.expand())}else Telegram.WebApp.expand()}catch(e){try{Telegram.WebApp.expand()}catch(_){}}}
-window.addEventListener('error',event=>recordApiHealth('appRuntime','error',event.message||'Uncaught browser error',event.filename||'browser runtime'));window.addEventListener('unhandledrejection',event=>recordApiHealth('appRuntime','error',event.reason?.message||String(event.reason||'Unhandled promise rejection'),'unhandled promise'));
+// Runtime diagnostics: preserve the original exception and its stack in both DevTools and System.
+let runtimeErrorReporting=false;
+function reportRuntimeError(kind,error,source='browser runtime'){
+ if(runtimeErrorReporting)return;
+ runtimeErrorReporting=true;
+ try{
+  const message=error?.message||String(error||'Unknown runtime error');
+  const stack=error?.stack||'';
+  const detail=(stack?`${message}\n${stack}`:message).slice(0,6000);
+  console.error(`[GIFT INTEL ${kind}]`,error||message,stack||'No stack trace available');
+  recordApiHealth('appRuntime','error',detail,source);
+ }catch(reportingError){console.error('[GIFT INTEL diagnostics failure]',reportingError)}
+ finally{runtimeErrorReporting=false}
+}
+window.addEventListener('error',event=>{
+ const err=event.error||new Error(event.message||'Uncaught browser error');
+ const source=event.filename?`${event.filename}:${event.lineno||0}:${event.colno||0}`:'browser runtime';
+ reportRuntimeError('uncaught error',err,source);
+});
+window.addEventListener('unhandledrejection',event=>{
+ const reason=event.reason instanceof Error?event.reason:new Error(String(event.reason||'Unhandled promise rejection'));
+ reportRuntimeError('unhandled rejection',reason,'unhandled promise');
+});
 setLanguage();updateClock();renderSystemDiagnostics();setInterval(updateClock,1000);['tgFloors','tggi','demand','models','binance','baltic','giftChanges','marketNumbers','marketCatalog','marketGifts','marketNumberHistory','marketGiftHistory','numsFloor','worker'].forEach(id=>recordApiHealth(id,'loading','Request in progress',''));refreshAllSources();
 })();
 </script>
