@@ -623,7 +623,7 @@ function rentCollectionValue(x){
  // The attributes array contains Model/Backdrop/Symbol, not the collection name.
  const nftName=rentGet(x,['nft_name','nftName']);
  if(nftName){
-  const collection=String(nftName).replace(/\\s+#\\s*\\d+\\s*$/,'').trim();
+  const collection=rentCleanCollectionName(nftName);
   if(collection)return collection;
  }
 
@@ -634,7 +634,7 @@ function rentCollectionValue(x){
    const nested=asName(v.collection);
    if(nested)return n||nested;
    const nestedNft=rentGet(v,['nft_name','nftName']);
-   if(nestedNft)return String(nestedNft).replace(/\\s+#\\s*\\d+\\s*$/,'').trim();
+   if(nestedNft)return rentCleanCollectionName(nestedNft);
   }
  }
  const ids=[x?.collection_id,x?.gift_id,x?.collection_address,x?.gift_address,x?.nft_address,x?.address].filter(Boolean).map(String);
@@ -643,6 +643,9 @@ function rentCollectionValue(x){
   if(item?.name)return String(item.name);
  }
  return null;
+}
+function rentCleanCollectionName(value){
+ return String(value||'').replace(/\s+#\s*\d+\s*$/,'').trim();
 }
 function rentHistoryCollection(x,type){
  if(type==='numbers')return 'numbers';
