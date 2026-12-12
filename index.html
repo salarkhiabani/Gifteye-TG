@@ -132,6 +132,49 @@ html[lang="fa"] .rtl .tiny{letter-spacing:normal!important}
 .rent-table td:first-child{white-space:normal}
 @media(max-width:600px){.rent-gifts-head{align-items:flex-start;flex-direction:column}.rent-sort-wrap{width:100%;justify-content:space-between}.rent-sort-wrap select{flex:1;max-width:70%}.rent-collection-image{width:46px;height:46px;flex-basis:46px}.rent-collection-image .gift-thumb{width:42px;height:42px;flex-basis:42px}}
 
+
+/* Analysis profile leads the page and provides a plain-language valuation decision aid. */
+.asset-profile-top{margin:0 0 14px;padding-bottom:18px;border-color:rgba(95,174,207,.24);background:linear-gradient(145deg,rgba(17,34,54,.96),rgba(9,17,30,.97))}
+.asset-profile-top .sidebody{padding:16px 19px 0}
+.asset-profile-top .selected-title h2{font-size:20px}
+.asset-profile-top .selected-title .gift-thumb{width:54px;height:54px;object-fit:contain;border-radius:15px}
+.asset-profile-top .detailstats{grid-template-columns:repeat(4,minmax(0,1fr))}
+.asset-profile-top .featurelist{grid-template-columns:repeat(3,minmax(0,1fr));gap:11px 18px}
+.asset-profile-top .investment-card{padding:16px;border-color:rgba(89,204,186,.25);background:radial-gradient(ellipse at 90% 0%,rgba(54,146,153,.12),transparent 42%),linear-gradient(145deg,rgba(18,43,59,.55),rgba(6,14,25,.68))}
+.buy-score-hero{display:flex;align-items:center;gap:15px;margin-top:16px}
+.buy-score-dial{width:76px;height:76px;flex:none;border-radius:22px;border:1px solid rgba(95,210,190,.33);background:linear-gradient(145deg,rgba(53,150,155,.22),rgba(8,19,32,.72));display:flex;align-items:baseline;justify-content:center;gap:2px;padding-top:21px;box-shadow:inset 0 1px 0 rgba(255,255,255,.05)}
+.buy-score-dial strong{font:800 27px var(--mono);color:#e8f7f5}
+.buy-score-dial small{font:10px var(--mono);color:#8aa6b8}
+.buy-score-copy{min-width:0}
+.buy-score-copy>b{font-size:14px;color:#e5f2fa}
+.buy-score-copy p{margin:5px 0 0;font-size:10px;line-height:1.9;color:#aabbd0}
+.buy-score-track{height:7px;border-radius:99px;background:#1a293c;overflow:hidden;margin:13px 0}
+.buy-score-track span{display:block;width:0;height:100%;border-radius:99px;background:linear-gradient(90deg,#d9a85d,#58d9ba);transition:width .4s}
+.buy-score-track span.negative{background:linear-gradient(90deg,#b65d68,#eb777e)}
+.buy-score-track span.neutral{background:linear-gradient(90deg,#a17a43,#d8bd79)}
+.buy-factor-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.buy-factor{border:1px solid rgba(140,173,202,.13);background:rgba(4,12,22,.38);border-radius:11px;padding:10px;min-width:0}
+.buy-factor small{display:block;color:#91a7bd;font-size:9px;line-height:1.5}
+.buy-factor b{display:block;margin-top:6px;color:#e3eff7;font:600 11px var(--mono);overflow-wrap:anywhere}
+.buy-rent-strip{margin-top:10px;padding:11px 12px;border:1px solid rgba(83,190,161,.18);background:rgba(21,83,75,.12);border-radius:11px;display:grid;gap:5px}
+.buy-rent-strip b{font-size:10px;color:#95ddc7}
+.buy-rent-strip span{font-size:10px;line-height:1.8;color:#c5d5e0}
+.buy-rent-strip small{font-size:9px;color:#859db2}
+.investment-tags{margin-top:10px}
+.rent-collection-row.is-clickable{cursor:pointer;transition:background .15s,box-shadow .15s}
+.rent-collection-row.is-clickable:hover,.rent-collection-row.is-clickable:focus{background:rgba(61,151,167,.11);outline:none}
+.rent-collection-row.is-clickable:focus td:first-child{box-shadow:inset -3px 0 #62d5c1}
+@media(max-width:760px){
+ .asset-profile-top .detailstats{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .asset-profile-top .featurelist{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .buy-factor-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:420px){
+ .buy-score-dial{width:66px;height:66px;border-radius:18px;padding-top:18px}
+ .buy-score-dial strong{font-size:24px}
+ .buy-score-copy>b{font-size:12px}
+}
+
 </style>
 </head>
 <body>
@@ -198,6 +241,37 @@ html[lang="fa"] .rtl .tiny{letter-spacing:normal!important}
   </section>
 
   <section id="page-analysis" class="page">
+
+  <section class="panel sidepanel asset-profile-top">
+        <div class="panelhead"><div><div class="paneltitle" data-i18n="assetProfile">ASSET PROFILE</div><div class="panelsub" data-i18n="collectionLevel">Collection-level market view</div></div><span class="pill" id="assetBadge">FRAGMENT</span></div>
+        <div class="sidebody">
+          <div class="selected-title"><div class="bigicon">✧</div><div><h2 id="selectedName">—</h2><p class="mono" id="selectedSlug">—</p></div></div>
+          <div class="detailstats"><div class="detailstat"><span data-i18n="allTimeHigh">OBSERVED HIGH</span><b id="statHigh">—</b></div><div class="detailstat"><span data-i18n="allTimeLow">OBSERVED LOW</span><b id="statLow">—</b></div><div class="detailstat"><span data-i18n="volatility">ANNUALIZED VOL.</span><b id="statVol">—</b></div><div class="detailstat"><span data-i18n="sampleSize">HISTORY POINTS</span><b id="statPoints">—</b></div></div>
+          <div class="scoreline"><div class="scorehead"><span data-i18n="compositeSignal">COMPOSITE SIGNAL</span><b class="mono" id="signalScore">—</b></div><div class="scoretrack"><div class="scorefill" id="signalBar"></div></div></div>
+          <div class="investment-card" id="investmentCard">
+            <div class="investment-head"><span>ارزیابی ارزش خرید و بازده اجاره</span><b id="investmentRating" class="neutral">در حال ارزیابی</b></div>
+            <div class="buy-score-hero">
+              <div class="buy-score-dial"><strong id="buyValueScore">—</strong><small>/100</small></div>
+              <div class="buy-score-copy"><b id="buyValueHeadline">در انتظار داده کافی</b><p id="investmentReason">—</p></div>
+            </div>
+            <div class="buy-score-track"><span id="buyValueBar"></span></div>
+            <div class="buy-factor-grid" id="investmentFactors"></div>
+            <div class="buy-rent-strip" id="investmentRentSummary">بازده اجاره این کالکشن پس از دریافت داده‌های اجاره محاسبه می‌شود.</div>
+            <div class="investment-tags" id="investmentTags"></div>
+            <small>امتیاز غربالگری مبتنی بر داده‌های تاریخی و اجاره فعلی است؛ ارزش ذاتی یا بازده آینده را تضمین نمی‌کند. APY محاسبه‌شده ناخالص و با فرض اجاره پیوسته است؛ کارمزد، خالی‌ماندن، مالیات و ریسک نقدشوندگی در آن لحاظ نشده‌اند.</small>
+          </div>
+          <div class="featurelist">
+            <div class="feature"><span data-i18n="momentumLabel">Momentum</span><b id="fMomentum">—</b></div>
+            <div class="feature"><span data-i18n="trendLabel">Trend quality</span><b id="fTrend">—</b></div>
+            <div class="feature"><span data-i18n="demandLabel">Demand score</span><b id="fDemand">—</b></div>
+            <div class="feature"><span data-i18n="salesLabel">Recent sales / day</span><b id="fSales">—</b></div>
+            <div class="feature"><span data-i18n="drawdownLabel">30D drawdown</span><b id="fDrawdown">—</b></div>
+            <div class="feature"><span data-i18n="rarityLabel">Rarity / serial data</span><b class="neutral" data-i18n="notAvailable">NOT AVAILABLE</b></div>
+          </div>
+        </div>
+      </section>
+
+  
   <main class="layout">
     <div class="leftcol">
       <section class="panel chartpanel">
@@ -222,25 +296,7 @@ html[lang="fa"] .rtl .tiny{letter-spacing:normal!important}
     </div>
 
     <aside class="rightcol">
-      <section class="panel sidepanel">
-        <div class="panelhead"><div><div class="paneltitle" data-i18n="assetProfile">ASSET PROFILE</div><div class="panelsub" data-i18n="collectionLevel">Collection-level market view</div></div><span class="pill" id="assetBadge">FRAGMENT</span></div>
-        <div class="sidebody">
-          <div class="selected-title"><div class="bigicon">✧</div><div><h2 id="selectedName">—</h2><p class="mono" id="selectedSlug">—</p></div></div>
-          <div class="detailstats"><div class="detailstat"><span data-i18n="allTimeHigh">OBSERVED HIGH</span><b id="statHigh">—</b></div><div class="detailstat"><span data-i18n="allTimeLow">OBSERVED LOW</span><b id="statLow">—</b></div><div class="detailstat"><span data-i18n="volatility">ANNUALIZED VOL.</span><b id="statVol">—</b></div><div class="detailstat"><span data-i18n="sampleSize">HISTORY POINTS</span><b id="statPoints">—</b></div></div>
-          <div class="scoreline"><div class="scorehead"><span data-i18n="compositeSignal">COMPOSITE SIGNAL</span><b class="mono" id="signalScore">—</b></div><div class="scoretrack"><div class="scorefill" id="signalBar"></div></div></div>
-          <div class="investment-card" id="investmentCard"><div class="investment-head"><span data-i18n="investmentView">ارزیابی قابل‌فهم</span><b id="investmentRating">—</b></div><p id="investmentReason">—</p><div class="investment-tags" id="investmentTags"></div><small data-i18n="investmentDisclaimer">این رتبه‌بندی فقط ابزار غربالگری است، نه توصیه خرید یا تضمین بازده.</small></div>
-          <div class="featurelist">
-            <div class="feature"><span data-i18n="momentumLabel">Momentum</span><b id="fMomentum">—</b></div>
-            <div class="feature"><span data-i18n="trendLabel">Trend quality</span><b id="fTrend">—</b></div>
-            <div class="feature"><span data-i18n="demandLabel">Demand score</span><b id="fDemand">—</b></div>
-            <div class="feature"><span data-i18n="salesLabel">Recent sales / day</span><b id="fSales">—</b></div>
-            <div class="feature"><span data-i18n="drawdownLabel">30D drawdown</span><b id="fDrawdown">—</b></div>
-            <div class="feature"><span data-i18n="rarityLabel">Rarity / serial data</span><b class="neutral" data-i18n="notAvailable">NOT AVAILABLE</b></div>
-          </div>
-        </div>
-      </section>
-
-      <section class="panel enginepanel">
+            <section class="panel enginepanel">
         <div class="panelhead" style="padding:16px 0 0"><div><div class="paneltitle" data-i18n="engineTitle">MODEL DIAGNOSTICS</div><div class="panelsub" data-i18n="engineSub">What the engine actually uses</div></div><span class="pill" id="featureCount">—</span></div>
         <div class="engine-list">
           <div class="engineitem"><div class="engine-num">01</div><div><b data-i18n="engineTrend">Multi-window trend</b><span data-i18n="engineTrendSub">Log returns, regression slopes, EMA and momentum across available windows.</span></div></div>
@@ -315,6 +371,7 @@ html[lang="fa"] .rtl .tiny{letter-spacing:normal!important}
         <select id="rentCollectionSort" aria-label="مرتب‌سازی کالکشن‌های اجاره">
           <option value="apy">بالاترین APY</option>
           <option value="floor">کمترین کف قیمت خرید</option>
+          <option value="floor_desc">بالاترین کف قیمت خرید</option>
           <option value="rent">کمترین کف رنت روزانه</option>
         </select>
       </label></div>
@@ -536,8 +593,82 @@ function displayPrice(gram,date=null){if(gram===null||gram===undefined||!Number.
 function displayUnitLabel(){return state.displayUnit==='USDT'?'USDT':'GRAM'}
 function formatFloor(gram,d=2,date=null){const v=displayPrice(gram,date);return v===null?'—':`${fmtNum(v,d)} ${displayUnitLabel()}`}
 function showPage(name){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===`page-${name}`));document.querySelectorAll('.nav-item').forEach(b=>b.classList.toggle('active',b.dataset.page===name));state.currentPage=name;if(name==='analysis')requestAnimationFrame(drawChart);window.scrollTo({top:0,behavior:'smooth'})}
-function investmentAssessment(m){if(!m||m.n<7||m.score===null)return {label:t('ratingInsufficient'),tone:'neutral',reasons:[t('reasonHistory'),t('reasonNoDemand')],tags:['<7 points']};const highVol=m.annualVol!==null&&m.annualVol>.85;const lowSales=m.salesDay!==null&&m.salesDay<.5;const positive=m.score>=65&&m.n>=14&&!highVol&&(m.salesDay!==null||m.demand!==null);let label=positive?t('ratingResearch'):highVol?t('ratingRisk'):m.score>=48?t('ratingWatch'):t('ratingWeak');let tone=positive?'positive':highVol?'negative':m.score>=48?'neutral':'negative';const reasons=[m.r7===null?t('reasonTrendUnknown'):m.r7>0?t('reasonTrendUp'):t('reasonTrendDown'),m.demand!==null&&m.demand>=50?t('reasonDemand'):t('reasonNoDemand')];if(highVol)reasons.push(t('reasonVolatile'));if(lowSales)reasons.push(t('reasonSales'));if(m.n<14)reasons.push(t('reasonHistory'));if(!highVol&&!lowSales&&m.demand===null)reasons.push(t('reasonBalanced'));return {label,tone,reasons,tags:[`${m.n} ${t('sample')}`,`${t('compositeSignal')}: ${Math.round(m.score)}/100`]}}
-function renderInvestment(){const it=state.selected;if(!it)return;const a=investmentAssessment(it.metrics);$('investmentRating').textContent=a.label;$('investmentRating').className=a.tone;$('investmentReason').textContent=a.reasons.join(' · ');$('investmentTags').innerHTML=a.tags.map(x=>`<span class="pill">${escapeHTML(x)}</span>`).join('')}
+function collectionRentMetrics(it){
+ const key=normalizeGiftName(it?.name||it?.slug);
+ const listings=(state.rentGifts||[]).filter(x=>{
+  const raw=rentCollectionValue(x);
+  return raw&&normalizeGiftName(rentCleanCollectionName(raw))===key;
+ });
+ const daily=listings.map(rentPriceDay).filter(v=>v!==null&&v>0);
+ const current=daily.length?Math.min(...daily):null;
+ const floor=rentNumber(it?.latest?.price);
+ const apy=rentApyFrom(current,floor);
+ const annualGross=current!==null?current*365:null;
+ const payback=annualGross>0&&floor>0?floor/annualGross:null;
+ return {listings:daily.length,current,floor,apy,annualGross,payback};
+}
+function investmentAssessment(it){
+ const m=it?.metrics;
+ if(!m||m.n<7||m.score===null){
+  return {score:null,label:'داده ناکافی',tone:'neutral',headline:'برای ارزیابی قابل اتکا، تاریخچه بیشتری لازم است',
+   reasons:['حداقل ۷ نقطه تاریخی لازم است.','تا تکمیل داده، امتیاز ارزش خرید صادر نمی‌شود.'],factors:[],rent:null,tags:[`${m?.n||0} نقطه تاریخی`]};
+ }
+ const rent=collectionRentMetrics(it);
+ const clamp100=x=>Math.max(0,Math.min(100,x));
+ const valuePosition=m.n>=14&&Number.isFinite(m.rangePos)?clamp100((1-m.rangePos)*100):null;
+ const marketScore=Number.isFinite(m.score)?clamp100(m.score):null;
+ const rentScore=rent.apy!==null?clamp100(rent.apy/35*100):null;
+ const riskScore=Number.isFinite(m.annualVol)?clamp100(100-(m.annualVol/1.2)*100):null;
+ const coverageScore=clamp100((m.n/45)*100);
+ const components=[
+  {name:'روند و تقاضا',value:marketScore,weight:.35,display:marketScore===null?'—':`${Math.round(marketScore)}/100`},
+  {name:'جایگاه قیمت ۳۰روزه',value:valuePosition,weight:.20,display:valuePosition===null?'داده ناکافی':`${Math.round(valuePosition)}/100`},
+  {name:'بازده اجاره ناخالص',value:rentScore,weight:.25,display:rent.apy===null?'آگهی اجاره نداریم':`${rentFormat(rent.apy,1)}%`},
+  {name:'ریسک نوسان',value:riskScore,weight:.10,display:riskScore===null?'—':`${Math.round(riskScore)}/100`},
+  {name:'پوشش داده',value:coverageScore,weight:.10,display:`${m.n} نقطه`}
+ ];
+ const available=components.filter(c=>c.value!==null&&Number.isFinite(c.value));
+ const totalWeight=available.reduce((sum,c)=>sum+c.weight,0);
+ const score=totalWeight?Math.round(available.reduce((sum,c)=>sum+c.value*c.weight,0)/totalWeight):null;
+ let label='نیازمند بررسی',tone='neutral',headline='سیگنال‌ها ترکیبی‌اند';
+ if(score===null){label='داده ناکافی';tone='neutral';headline='امتیاز قابل محاسبه نیست'}
+ else if(score>=78){label='جذاب برای بررسی';tone='positive';headline='چند شاخص به نفع بررسی بیشتر هستند'}
+ else if(score>=63){label='نسبتاً جذاب';tone='positive';headline='ترکیب داده‌ها امیدوارکننده اما نیازمند راستی‌آزمایی است'}
+ else if(score>=48){label='خنثی / صبر';tone='neutral';headline='مزیت روشنی در داده‌های فعلی دیده نمی‌شود'}
+ else {label='ریسک بالا';tone='negative';headline='ریسک‌ها نسبت به فرصت فعلی پررنگ‌ترند'}
+
+ const reasons=[];
+ if(m.r7!==null)reasons.push(m.r7>=0?'روند ۷روزه مثبت یا بدون افت بوده است.':'قیمت در بازه ۷روزه افت داشته است.');
+ if(m.r30!==null)reasons.push(m.r30>=0?'بازده ۳۰روزه مثبت است.':'بازده ۳۰روزه منفی است.');
+ if(valuePosition!==null)reasons.push(valuePosition>=65?'قیمت نزدیک نیمه پایین دامنه ثبت‌شده ۳۰روزه است.':valuePosition<=35?'قیمت نزدیک نیمه بالای دامنه ۳۰روزه است.':'قیمت در میانه دامنه ۳۰روزه قرار دارد.');
+ if(rent.apy!==null)reasons.push(`بازده اجاره ناخالص فعلی حدود ${rentFormat(rent.apy,1)}٪ در سال است؛ با فرض اشغال پیوسته.`);
+ if(m.annualVol!==null&&m.annualVol>.85)reasons.push('نوسان تاریخی بالا است و امتیاز را کاهش می‌دهد.');
+ if(m.demand===null&&m.salesDay===null)reasons.push('داده مستقیم تقاضا یا فروش روزانه در دسترس نیست.');
+ return {
+  score,label,tone,headline,reasons,components,rent,
+  tags:[`${m.n} نقطه تاریخی`,`سیگنال بازار ${Math.round(m.score)}/100`,rent.apy===null?'بدون APY معتبر':`APY ناخالص ${rentFormat(rent.apy,1)}%`]
+ };
+}
+function renderInvestment(){
+ const it=state.selected;
+ if(!it)return;
+ const a=investmentAssessment(it.metrics&&it);
+ $('investmentRating').textContent=a.label;
+ $('investmentRating').className=a.tone;
+ $('buyValueScore').textContent=a.score===null?'—':String(a.score);
+ $('buyValueHeadline').textContent=a.headline;
+ $('investmentReason').textContent=a.reasons.join(' ');
+ $('buyValueBar').style.width=`${a.score||0}%`;
+ $('buyValueBar').className=a.tone;
+ $('investmentFactors').innerHTML=(a.components||[]).map(c=>
+  `<div class="buy-factor"><small>${escapeHTML(c.name)}</small><b>${escapeHTML(c.display)}</b></div>`
+ ).join('');
+ const r=a.rent;
+ $('investmentRentSummary').innerHTML=r&&r.apy!==null
+  ?`<b>اقتصاد اجاره این کالکشن</b><span>کف رنت ${rentFormat(r.current,4)} GRAM در روز · ${rentFormat(r.apy,1)}٪ APY ناخالص · دوره بازگشت ساده حدود ${rentFormat(r.payback,2)} سال، در فرض اجاره ۳۶۵ روز سال</span><small>${fmtNum(r.listings,0)} آگهی فعالِ مشاهده‌شده در داده‌های دریافت‌شده</small>`
+  :`<b>بازده اجاره فعلاً قابل محاسبه نیست</b><span>برای این کالکشن آگهی اجاره فعال یا کف خرید معتبر در داده فعلی پیدا نشد؛ این به معنی بازده صفر نیست.</span>`;
+ $('investmentTags').innerHTML=(a.tags||[]).map(x=>`<span class="pill">${escapeHTML(x)}</span>`).join('');
+}
 
 function drawChart(){
  const canvas=$('historyChart');if(!canvas)return;const ctx=canvas.getContext('2d');const rect=canvas.getBoundingClientRect();const dpr=Math.min(window.devicePixelRatio||1,2);canvas.width=Math.max(1,Math.floor(rect.width*dpr));canvas.height=Math.max(1,Math.floor(rect.height*dpr));ctx.setTransform(dpr,0,0,dpr,0,0);const W=rect.width,H=rect.height;ctx.clearRect(0,0,W,H);
@@ -763,19 +894,21 @@ function rentRender(){
  // Sort according to the user's selected metric; missing values go last.
  const sortKey=$('rentCollectionSort')?.value||state.rentCollectionSort||'apy';
  state.rentCollectionSort=sortKey;
- const sortValue=r=>sortKey==='floor'?r.floor:sortKey==='rent'?r.current:r.apyNow;
+ const sortValue=r=>(sortKey==='floor'||sortKey==='floor_desc')?r.floor:sortKey==='rent'?r.current:r.apyNow;
+ const descending=sortKey==='apy'||sortKey==='floor_desc';
  rows.sort((a,b)=>{
   const av=sortValue(a),bv=sortValue(b);
   if(av===null||av===undefined)return 1;
   if(bv===null||bv===undefined)return -1;
-  return sortKey==='apy'?bv-av:av-bv;
+  return descending?bv-av:av-bv;
  });
  $('rentSummaryRows').innerHTML=rows.map(r=>{
   const image=r.item?`<span class="rent-collection-image">${giftImageMarkup(r.item,'',false)}</span>`:
    `<span class="rent-collection-image rent-collection-fallback">${escapeHTML((r.name||'?').slice(0,1).toUpperCase())}</span>`;
   const name=escapeHTML(r.name);
-  return `<tr>
-   <td><div class="rent-collection-cell">${image}<span class="rent-collection-title"><b>${name}</b><small>${fmtNum(r.listingCount,0)} آگهی اجاره · ${r.avgCount?`${fmtNum(r.avgCount,0)} نمونه تاریخی`:'تاریخچه محدود'}</small></span></div></td>
+  const analysisSlug=r.item?.slug||state.items.find(it=>slugify(it.name)===r.slug)?.slug||'';
+  return `<tr class="rent-collection-row ${analysisSlug?'is-clickable':''}" ${analysisSlug?`data-collection-slug="${escapeHTML(analysisSlug)}" tabindex="0" role="button" aria-label="تحلیل ${name}"`:''}>
+   <td><div class="rent-collection-cell">${image}<span class="rent-collection-title"><b>${name}</b><small>${fmtNum(r.listingCount,0)} آگهی اجاره · ${r.avgCount?`${fmtNum(r.avgCount,0)} نمونه تاریخی`:'تاریخچه محدود'}${analysisSlug?' · مشاهده تحلیل ↗':''}</small></span></div></td>
    <td>${fmt(r.current)}</td><td>${fmt(r.avg)}</td><td>${r.floor===null?'—':`${rentFormat(r.floor,2)} GRAM`}</td>
    <td class="${r.apyNow===null?'muted':'positive'}">${pct(r.apyNow)}</td>
    <td class="${r.apyAvg===null?'muted':'positive'}">${pct(r.apyAvg)}</td>
@@ -967,6 +1100,18 @@ $('unitSwitch').addEventListener('click',e=>{const b=e.target.closest('button[da
 $('langBtn').addEventListener('click',()=>{state.lang=state.lang==='fa'?'en':'fa';setLanguage()});$('refreshBtn').addEventListener('click',()=>loadData());$('giftSearch').addEventListener('input',()=>{state.collectionPage=1;renderTable()});$('collectionSelect').addEventListener('change',e=>chooseCollection(e.target.value));$('collectionQuicklist').addEventListener('click',e=>{const b=e.target.closest('button[data-collection]');if(b)chooseCollection(b.dataset.collection)});$('sortBtn').addEventListener('click',()=>{state.sortDesc=!state.sortDesc;state.collectionPage=1;renderTable()});$('rangeButtons').addEventListener('click',e=>{const b=e.target.closest('button[data-range]');if(!b)return;state.range=b.dataset.range==='all'?'all':Number(b.dataset.range);renderAll()});$('tablePagination').addEventListener('click',e=>{const b=e.target.closest('button[data-page]');if(!b||b.disabled)return;state.collectionPage=Number(b.dataset.page)||1;renderTable();$('page-collections').scrollIntoView({behavior:'smooth',block:'start'})});$('horizonButtons').addEventListener('click',e=>{const b=e.target.closest('button[data-horizon]');if(!b)return;state.horizon=Number(b.dataset.horizon);renderAll()});window.addEventListener('resize',()=>drawChart());
 
 $('rentRefreshBtn').addEventListener('click',()=>{loadMarketappRent();loadNumberMarketFloor();});
+$('rentSummaryRows').addEventListener('click',e=>{
+ const row=e.target.closest('tr[data-collection-slug]');
+ if(!row)return;
+ selectGift(row.dataset.collectionSlug);
+});
+$('rentSummaryRows').addEventListener('keydown',e=>{
+ if(e.key!=='Enter'&&e.key!==' ')return;
+ const row=e.target.closest('tr[data-collection-slug]');
+ if(!row)return;
+ e.preventDefault();
+ selectGift(row.dataset.collectionSlug);
+});
 $('rentCollectionSort').addEventListener('change',e=>{state.rentCollectionSort=e.target.value;rentRender()});
 
 
