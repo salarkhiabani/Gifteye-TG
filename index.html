@@ -288,7 +288,7 @@ html[lang="fa"] .rtl .tiny{letter-spacing:normal!important}
       </div>
     </section>
 
-    <div class="rent-disclaimer" data-i18n="apyDisclosure">APY فقط وقتی محاسبه می‌شود که قیمت خرید/ارزش دارایی از داده API یا ورودی شما موجود باشد. فرمول ناخالص است و خالی‌ماندن روزها، کارمزد، ریسک قیمت، مالیات و پایان زودهنگام اجاره را لحاظ نمی‌کند.</div>
+    <div class="rent-disclaimer" data-i18n="apyDisclosure">APY گیفت‌ها بر اساس کف قیمت همان مدل از فید مدل‌ها و نرخ اجاره Marketapp محاسبه می‌شود. در صورت نبود تطبیق معتبر مدل، APY نمایش داده نمی‌شود. محاسبه ناخالص است و کارمزد، خالی‌ماندن روزها، مالیات و ریسک قیمت را لحاظ نمی‌کند.</div>
     <div id="rentListings" class="rent-listings">
       <div class="panel rent-empty"><b data-i18n="rentNotLoaded">آگهی‌های اجاره به‌صورت خودکار از Marketapp دریافت می‌شوند.</b><span>اتصال امن از طریق Cloudflare Worker انجام می‌شود؛ بازدیدکننده نیازی به وارد کردن آدرس یا توکن ندارد.</span></div>
     </div>
@@ -528,7 +528,7 @@ function renderKpis(){const n=state.items.length;$('kpiCollections').textContent
 function renderAll(){renderCollectionMenu();renderKpis();renderSelected();renderTable();$('floorHeader').textContent=state.displayUnit==='USDT'?(state.lang==='fa'?'کف · معادل تتر':'FLOOR · USDT EQUIV.'):(state.lang==='fa'?'کف · GRAM':'FLOOR · GRAM');document.querySelectorAll('#unitSwitch button').forEach(b=>b.classList.toggle('active',b.dataset.unit===state.displayUnit));document.querySelectorAll('#rangeButtons button').forEach(b=>b.classList.toggle('active',b.dataset.range===String(state.range)));document.querySelectorAll('#horizonButtons button').forEach(b=>b.classList.toggle('active',Number(b.dataset.horizon)===state.horizon))}
 function selectGift(slug){state.selected=state.items.find(x=>x.slug===slug)||null;state.salesSummary=state.salesCache.get(slug)||null;state.models=state.modelCache.get(slug)||[];state.modelLoading=false;state.salesLoading=false;renderAll();showPage('analysis');if(state.selected){loadSelectedModels(state.selected);loadSalesTrackerSummary(state.selected)}}
 
-function rentGet(o,keys){for(const k of keys){const v=k.split('.').reduce((a,b)=>a?.[b],o);if(v!==undefined&&v!==null&&v!=='')return v}return null}
+function rentGet(o,keys){for(const k of keys){const v=o?.[k];if(v!==undefined&&v!==null&&v!=='')return v}return null}
 function rentNumber(v){if(v===null||v===undefined)return null;const n=Number(String(v).replace(/[, ]/g,''));return Number.isFinite(n)&&n>=0?n:null}
 function rentIsAnonymous(x){const s=[x?.name,x?.title,x?.collection_name,x?.collection?.name,x?.category,x?.type,x?.symbol].filter(Boolean).join(' ').toLowerCase();return s.includes('anonymous')||s.includes('anon number')||s.includes('anonymous number')}
 function rentPriceDay(x){
@@ -635,11 +635,14 @@ function rentRender(){
  }).join('');
 }
 function rentHistoryDailyRate(x){
- const price=rentNumber(rentGet(x,['price','price_nano']));
- const duration=rentNumber(rentGet(x,['duration']));
- if(price===null||duration===null||duration<=0)return null;
- const normalized=rentGet(x,['price_nano'])!==null?price/1e9:price;
- return normalized/(duration/86400);
+ const nano=rentNumber(x?.price_nano);
+ const gram=rentNumber(x?.price);
+ const totalGram=nano!==null?nano/1e9:gram;
+ const durationSeconds=rentNumber(x?.duration);
+ if(totalGram===null||durationSeconds===null||durationSeconds<=0)return null;
+ const days=durationSeconds/86400;
+ if(!Number.isFinite(days)||days<=0)return null;
+ return totalGram/days;
 }
 function rentHistoryStats(rows,days){
  const cutoff=Date.now()/1000-days*86400;
@@ -653,9 +656,9 @@ function renderRentHistory(){
   const rows=state.rentHistory[key]||[];
   const w=rentHistoryStats(rows,7),m=rentHistoryStats(rows,30);
   const val=x=>x.avg===null?'—':`${rentFormat(x.avg,4)} GRAM`;
-  return `<article class="panel rent-history-card"><span>${labels[key]} · ${rows.length} ${state.lang==='fa'?'رکورد':'records'}</span><div class="rent-history-values"><div><b>${val(w)}</b><small>${t('rentHistory7d')} · ${w.count}</small></div><div><b>${val(m)}</b><small>${t('rentHistory30d')} · ${m.count}</small></div></div></article>`;
+  return `<article class="panel rent-history-card"><span>${labels[key]}</span><div class="rent-history-values"><div><b>${val(w)}</b><small>${t('rentHistory7d')} · ${w.count} ${state.lang==='fa'?'نمونه':'samples'}</small></div><div><b>${val(m)}</b><small>${t('rentHistory30d')} · ${m.count} ${state.lang==='fa'?'نمونه':'samples'}</small></div></div></article>`;
  }).join('');
- $('rentHistoryStatus').textContent=state.rentHistoryError?t('rentHistoryError'):state.rentHistoryUpdated?`${t('rentHistoryReady')} · ${state.rentHistoryUpdated.toLocaleTimeString()}`:t('rentHistoryLoading');
+ $('rentHistoryStatus').textContent=state.rentHistoryError?`${t('rentHistoryError')}: ${state.rentHistoryError}`:state.rentHistoryUpdated?`${t('rentHistoryReady')} · ${state.rentHistoryUpdated.toLocaleTimeString()}`:t('rentHistoryLoading');
 }
 async function loadMarketappRentHistory(){
  state.rentHistoryLoading=true;state.rentHistoryError=null;$('rentHistoryStatus').textContent=t('rentHistoryLoading');
@@ -669,7 +672,7 @@ async function loadMarketappRentHistory(){
     const response=await fetch(`${MARKETAPP_PROXY}/api/rent/history/${type}?${q}`,{headers:{Accept:'application/json'}});
     const raw=await response.text();let payload;try{payload=JSON.parse(raw)}catch{throw new Error(`${type}: invalid JSON (${response.status})`)}
     if(!response.ok)throw new Error(`${type}: HTTP ${response.status}`);
-    const rows=Array.isArray(payload)?payload:(payload.items||payload.results||payload.data?.items||[]);
+    const rows=Array.isArray(payload)?payload:(payload.items||payload.results||payload.data?.items||(Array.isArray(payload.data)?payload.data:[])||[]);
     if(Array.isArray(rows))all.push(...rows);
     const oldest=rows.reduce((v,x)=>Math.min(v,Number(x.ts)||Infinity),Infinity);
     const next=payload.next_cursor||payload.nextCursor||payload.cursor||payload.pagination?.next_cursor||null;
