@@ -618,12 +618,23 @@ function rentCollectionValue(x){
  };
  let name=asName(direct);
  if(name)return name;
+
+ // Marketapp rental listing schema: nft_name is "Collection Name #number".
+ // The attributes array contains Model/Backdrop/Symbol, not the collection name.
+ const nftName=rentGet(x,['nft_name','nftName']);
+ if(nftName){
+  const collection=String(nftName).replace(/\\s+#\\s*\\d+\\s*$/,'').trim();
+  if(collection)return collection;
+ }
+
  for(const key of ['gift','nft','item','asset']){
   const v=x?.[key],n=asName(v);
   if(n)return n;
   if(v&&typeof v==='object'){
    const nested=asName(v.collection);
-   if(nested)return nested;
+   if(nested)return n||nested;
+   const nestedNft=rentGet(v,['nft_name','nftName']);
+   if(nestedNft)return String(nestedNft).replace(/\\s+#\\s*\\d+\\s*$/,'').trim();
   }
  }
  const ids=[x?.collection_id,x?.gift_id,x?.collection_address,x?.gift_address,x?.nft_address,x?.address].filter(Boolean).map(String);
@@ -806,7 +817,7 @@ async function loadMarketappRent(){
    if(Array.isArray(rows)) all.push(...rows);
    const next=payload.next_cursor||payload.nextCursor||payload.cursor||payload.pagination?.next_cursor||null;
    pages++;
-   if(!next||seenCursors.has(next)||pages>=3) break;
+   if(!next||seenCursors.has(next)||pages>=10) break;
    seenCursors.add(next);cursor=next;
   }while(cursor);
   return all;
