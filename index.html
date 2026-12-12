@@ -1009,15 +1009,16 @@ async function fetchCrypto(){
 }
 function loadIndexMetric(obj){const idx=normalizeIndex(obj);if(idx)state.index=idx}
 function normalizeModelRows(obj){
- const out=[],seen=new Set();
+ const out=[],seenRows=new Set(),seenObjects=new WeakSet();
  const dateRe=/^\d{4}-\d{2}-\d{2}$/;
- const toRow=(raw,fields)=>{
-  if(Array.isArray(raw)&&Array.isArray(fields)){
-   const row={};fields.forEach((field,i)=>row[String(field).trim()]=raw[i]);return row;
+ const fields=Array.isArray(obj?.fields)?obj.fields:(Array.isArray(obj?.columns)?obj.columns:null);
+ const toRow=(raw,columns)=>{
+  if(Array.isArray(raw)&&Array.isArray(columns)){
+   const row={};for(let i=0;i<columns.length;i++)row[String(columns[i]).trim()]=raw[i];return row;
   }
   return raw&&typeof raw==='object'&&!Array.isArray(raw)?raw:null;
  };
- const add=(raw,ctx={})=>{
+ const add=(raw,ctx)=>{
   const row=raw||{};
   const slug=slugify(row.collection_slug||row.collectionSlug||row.slug||row.gift_slug||row.giftSlug||row.collection_id||row.collectionId||ctx.slug||'');
   const collectionName=String(row.collection_name||row.collectionName||row.gift_name||row.giftName||ctx.collectionName||'');
@@ -1025,50 +1026,56 @@ function normalizeModelRows(obj){
   const rawDate=row.date||row.day||row.snapshot_date||row.snapshotDate||row.timestamp||ctx.date||'';
   const date=String(rawDate).slice(0,10);
   const floor=num(row.floor_gram??row.floorGram??row.model_floor_gram??row.modelFloorGram??row.floor_price_gram??row.floorPriceGram??row.floor_price??row.floorPrice??row.floor??row.price_gram??row.priceGram);
-  if(slug&&model&&dateRe.test(date)&&floor!==null&&floor>0){
-   const key=[slug,normalizeGiftName(model),date].join('|');
-   if(!seen.has(key)){seen.add(key);out.push({slug,collectionName,model,date,floor,rarity:num(row.rarity_permille??row.rarityPermille??row.rarity),listings:num(row.buy_now_listings??row.buyNowListings??row.listings??row.count),thin:(row.thin===true||String(row.thin||'').trim().toLowerCase()==='true'||row.thin===1||row.thin==='1')})}
-  }
+  if(!slug||!model||!dateRe.test(date)||floor===null||floor<=0)return;
+  const key=[slug,normalizeGiftName(model),date].join('|');
+  if(seenRows.has(key))return;
+  seenRows.add(key);
+  out.push({slug,collectionName,model,date,floor,rarity:num(row.rarity_permille??row.rarityPermille??row.rarity),listings:num(row.buy_now_listings??row.buyNowListings??row.listings??row.count),thin:(row.thin===true||String(row.thin||'').trim().toLowerCase()==='true'||row.thin===1||row.thin==='1')});
  };
- const fields=Array.isArray(obj?.fields)?obj.fields:(Array.isArray(obj?.columns)?obj.columns:null);
- const walk=(node,ctx={},key='')=>{
-  if(node===null||node===undefined)return;
-  const local={...ctx};
-  if(dateRe.test(String(key)))local.date=String(key);
+ // Explicit tabular format support.
+ if(obj&&typeof obj==='object'&&Array.isArray(obj.rows)&&fields){
+  for(const item of obj.rows){const row=toRow(item,fields);if(row)add(row,{});}
+ }
+ // Iterative DFS prevents malformed/deep JSON from exhausting the JS call stack.
+ const stack=[{node:obj,ctx:{},key:'',depth:0}];
+ let visited=0;
+ const MAX_NODES=300000,MAX_DEPTH=80;
+ while(stack.length&&visited<MAX_NODES){
+  const entry=stack.pop();const node=entry.node;visited++;
+  if(node===null||node===undefined||typeof node!=='object')continue;
+  if(entry.depth>MAX_DEPTH)continue;
+  if(seenObjects.has(node))continue;
+  seenObjects.add(node);
+  const local={...entry.ctx};
+  if(dateRe.test(String(entry.key)))local.date=String(entry.key);
   if(Array.isArray(node)){
-   for(const item of node){
+   for(let i=node.length-1;i>=0;i--){
+    const item=node[i];
     const row=toRow(item,fields);
     if(row)add(row,local);
-    else if(item&&typeof item==='object')walk(item,local);
+    else if(item&&typeof item==='object')stack.push({node:item,ctx:local,key:'',depth:entry.depth+1});
    }
-   return;
+   continue;
   }
-  if(typeof node!=='object')return;
   local.date=String(node.date||node.day||node.snapshot_date||node.snapshotDate||local.date||'').slice(0,10);
   local.slug=slugify(node.collection_slug||node.collectionSlug||node.slug||node.gift_slug||node.giftSlug||node.collection_id||node.collectionId||local.slug||'');
   local.collectionName=node.collection_name||node.collectionName||node.gift_name||node.giftName||local.collectionName||'';
   local.model=node.model||node.model_name||node.modelName||node.variant||node.model_title||node.modelTitle||local.model||'';
-  if((node.floor_gram!==undefined||node.floorGram!==undefined||node.model_floor_gram!==undefined||node.modelFloorGram!==undefined||node.floor_price_gram!==undefined||node.floorPriceGram!==undefined||node.floor_price!==undefined||node.floorPrice!==undefined||node.floor!==undefined||node.price_gram!==undefined)&&local.model)add(node,local);
-  for(const [k,v] of Object.entries(node)){
-   if(!v||typeof v!=='object')continue;
-   if(['collections','by_collection','collection_data'].includes(k)){
-    if(Array.isArray(v)){for(const x of v)walk(x,local)}
-    else for(const [slug,child] of Object.entries(v))walk(child,{...local,slug:slugify(slug)},slug);
-   }else if(['models','by_model','model_floors','variants'].includes(k)){
-    if(Array.isArray(v)){for(const x of v)walk(x,local)}
-    else for(const [model,child] of Object.entries(v))walk(child,{...local,model},model);
-   }else if(['rows','records','observations','data','days','history','items','result'].includes(k)){
-    walk(v,local,k);
-   }else{
-    walk(v,local,k);
-   }
+  if((node.floor_gram!==undefined||node.floorGram!==undefined||node.model_floor_gram!==undefined||node.modelFloorGram!==undefined||node.floor_price_gram!==undefined||node.floorPriceGram!==undefined||node.floor_price!==undefined||node.floorPrice!==undefined||node.floor!==undefined||node.price_gram!==undefined||node.priceGram!==undefined)&&local.model)add(node,local);
+  const entries=Object.entries(node);
+  for(let i=entries.length-1;i>=0;i--){
+   const [key,value]=entries[i];if(!value||typeof value!=='object')continue;
+   const child={...local};
+   if(['collections','by_collection','collection_data'].includes(key)&&!Array.isArray(value)){
+    const pairs=Object.entries(value);
+    for(let j=pairs.length-1;j>=0;j--){const [slug,childNode]=pairs[j];if(childNode&&typeof childNode==='object')stack.push({node:childNode,ctx:{...child,slug:slugify(slug)},key:slug,depth:entry.depth+1});}
+   }else if(['models','by_model','model_floors','variants'].includes(key)&&!Array.isArray(value)){
+    const pairs=Object.entries(value);
+    for(let j=pairs.length-1;j>=0;j--){const [model,childNode]=pairs[j];if(childNode&&typeof childNode==='object')stack.push({node:childNode,ctx:{...child,model},key:model,depth:entry.depth+1});}
+   }else stack.push({node:value,ctx:child,key,depth:entry.depth+1});
   }
- };
- if(obj&&typeof obj==='object'){
-  const rowArray=obj.rows||obj.records||obj.observations;
-  if(Array.isArray(rowArray)&&fields){for(const item of rowArray){const row=toRow(item,fields);if(row)add(row,{})}}
  }
- walk(obj);
+ if(stack.length)console.warn('Model-floor JSON traversal reached safety limit', {visited,remaining:stack.length,rows:out.length});
  return out;
 }
 function normalizeGiftModels(payload){
@@ -1140,8 +1147,12 @@ async function loadSelectedModels(it){
  const cdnUrls=cdnSlugs.map(g=>`https://cdn.changes.tg/gifts/models/${encodeURIComponent(g)}/models.json`);
  let found=[],lastError=null,source='';
  const fetchFirstModels=async(urls)=>{
-  const settled=await Promise.allSettled(urls.map(async url=>({url,list:normalizeGiftModels(await fetchJSON(url))})));
-  for(const result of settled){if(result.status==='fulfilled'&&result.value.list.length)return result.value; if(result.status==='rejected')lastError=result.reason}
+  for(const url of urls){
+   try{
+    const list=normalizeGiftModels(await fetchJSON(url));
+    if(list.length)return {url,list};
+   }catch(error){lastError=error;}
+  }
   return null;
  };
  let picked=await fetchFirstModels(apiUrls);
@@ -1206,10 +1217,21 @@ function renderSalesSummary(it){
 async function loadData(){
  try{
  setStatus('loading',t('connecting'));setFeedStatus('TgGifts','loading');setFeedStatus('GiftChanges','loading');$('refreshBtn').disabled=true;$('refreshBtn').style.opacity='.5';state.sourceErrors=[];state.cryptoSeries={};state.giftIds=new Map();state.demand=new Map();state.index=null;state.gramUsd=null;state.btc=null;state.eth=null;state.modelFloors=new Map();const started=Date.now();
- const modelDates=Array.from({length:14},(_,i)=>{const d=new Date();d.setUTCHours(0,0,0,0);d.setUTCDate(d.getUTCDate()-i);return d.toISOString().slice(0,10)});const modelFilesPromise=Promise.allSettled(modelDates.map(date=>fetchText(`https://raw.githubusercontent.com/Atlannn/telegram-gifts-floor-price/main/data/models/${date}.csv`)));const [tgCsv,demand,index,indexCsv,ghCsv,crypto,imageMap,models,floorsJson,modelFilesResult]=await Promise.allSettled([fetchText(API.tgCsv),fetchJSON(API.tgDemand),fetchJSON(API.tgIndex),fetchText(API.tgIndexCsv),fetchText(API.ghCsv),fetchCrypto(),fetchJSON(API.giftImageMap),fetchJSON(API.modelsDaily),fetchJSON(API.tgFloorsJson),modelFilesPromise]);const modelDailyFiles=modelFilesResult.status==='fulfilled'?modelFilesResult.value:[];
+ const modelDates=Array.from({length:14},(_,i)=>{const d=new Date();d.setUTCHours(0,0,0,0);d.setUTCDate(d.getUTCDate()-i);return d.toISOString().slice(0,10)});
+ const modelFilesPromise=(async()=>{const results=new Array(modelDates.length);let next=0;const workers=Array.from({length:3},async()=>{while(true){const i=next++;if(i>=modelDates.length)return;try{results[i]={status:'fulfilled',value:await fetchText(`https://raw.githubusercontent.com/Atlannn/telegram-gifts-floor-price/main/data/models/${modelDates[i]}.csv`)}}catch(reason){results[i]={status:'rejected',reason}}}});await Promise.all(workers);return results})();
+ const [tgCsv,demand,index,indexCsv,ghCsv,crypto,imageMap,models,floorsJson,modelFilesResult]=await Promise.allSettled([fetchText(API.tgCsv),fetchJSON(API.tgDemand),fetchJSON(API.tgIndex),fetchText(API.tgIndexCsv),fetchText(API.ghCsv),fetchCrypto(),fetchJSON(API.giftImageMap),fetchJSON(API.modelsDaily),fetchJSON(API.tgFloorsJson),modelFilesPromise]);
+ const modelDailyFiles=modelFilesResult.status==='fulfilled'?modelFilesResult.value:[];
  if(imageMap.status==='fulfilled'&&imageMap.value&&typeof imageMap.value==='object'){for(const [id,name] of Object.entries(imageMap.value))state.giftIds.set(normalizeGiftName(name),id)}setFeedStatus('GiftChanges',(imageMap.status==='fulfilled'||models.status==='fulfilled')?'ready':'error',(imageMap.status==='fulfilled'||models.status==='fulfilled')?'داده دریافت شد':'دریافت ناموفق');
- const modelRows=[];if(models.status==='fulfilled')modelRows.push(...normalizeModelRows(models.value));for(let i=0;i<modelDailyFiles.length;i++){const result=modelDailyFiles[i];if(result.status==='fulfilled'){try{modelRows.push(...normalizeModelRows(parseCSV(result.value).map(r=>({...r,date:r.date||r.day||r.snapshot_date||modelDates[i]}))))}catch(e){console.warn('Model daily CSV parse failed',modelDates[i],e)}}}const modelUnique=new Map();for(const row of modelRows){const key=[giftIdentity(row.slug),normalizeGiftName(row.model),row.date].join('|');if(!modelUnique.has(key)||(!row.thin&&modelUnique.get(key).thin))modelUnique.set(key,row)}for(const row of modelUnique.values()){if(!state.modelFloors.has(row.slug))state.modelFloors.set(row.slug,[]);state.modelFloors.get(row.slug).push(row)}recordApiHealth('models',modelUnique.size?'ready':'error',modelUnique.size?`${modelUnique.size} model-floor observations · JSON ${models.status==='fulfilled'?'loaded':'failed'} · CSV fallback ${modelDailyFiles.filter(x=>x.status==='fulfilled').length}/${modelDailyFiles.length}`:`No usable model-floor observations · JSON ${models.status==='fulfilled'?'HTTP 200 but unrecognized/empty schema':'JSON fetch failed'} · CSV fallback ${modelDailyFiles.filter(x=>x.status==='fulfilled').length}/${modelDailyFiles.length}`,API.modelsDaily);if(!modelUnique.size)state.sourceErrors.push('Model floors');setFeedStatus('TgGifts',tgCsv.status==='fulfilled'&&demand.status==='fulfilled'&&(index.status==='fulfilled'||indexCsv.status==='fulfilled')?'ready':tgCsv.status==='fulfilled'?'loading':'error',tgCsv.status==='fulfilled'?'فید روزانه دریافت شد':'دریافت ناموفق');state.tgBreadth=floorsJson.status==='fulfilled'?normalizeFloorUniverse(floorsJson.value):null;if(!state.tgBreadth)state.sourceErrors.push('TG Gifts breadth');
- let primary=[],secondary=[];if(tgCsv.status==='fulfilled')primary=parseFloorRows(parseCSV(tgCsv.value),'TG Gifts');if((tgCsv.status!=='fulfilled'||!primary.length)&&floorsJson.status==='fulfilled'){const jsonRows=parseFloorJsonRows(floorsJson.value);if(jsonRows.length)primary=jsonRows}if(!primary.length)state.sourceErrors.push('TG Gifts');recordApiHealth('tgFloors',primary.length?'ready':'error',primary.length?`${primary.length} daily floor rows`:'No usable daily floor rows',tgCsv.status==='fulfilled'?API.tgCsv:API.tgFloorsJson);if(demand.status==='fulfilled'){state.demand=normalizeDemand(demand.value);recordApiHealth('demand',state.demand.size?'ready':'partial',`${state.demand.size} demand entries`,API.tgDemand)}else{recordApiHealth('demand','error',demand.reason?.message||'Demand feed unavailable',API.tgDemand);state.sourceErrors.push('Demand')}let indexPayload=index.status==='fulfilled'&&index.value&&typeof index.value==='object'?index.value:{};let csvIndexRows=[];if(indexCsv.status==='fulfilled'){try{csvIndexRows=parseCSV(indexCsv.value).map(r=>({date:String(r.date||r.day||r.snapshot_date||r.timestamp||'').slice(0,10),value:num(r.value??r.index??r.tggi??r.close??r.index_value),change_pct:num(r.change_pct??r.change_1d_pct),constituents:num(r.constituents??r.constituents_count)})).filter(r=>/^\d{4}-\d{2}-\d{2}$/.test(r.date)&&r.value!==null&&r.value>0)}catch(e){console.warn('TGGI index CSV parse failed',e)}}const oldHistory=indexPayload.history||indexPayload.series||indexPayload.data?.history||[];const oldRows=Array.isArray(oldHistory)?oldHistory:(oldHistory&&typeof oldHistory==='object'?Object.entries(oldHistory).map(([date,value])=>({date,value})):[]);const mergedIndexHistory=new Map();for(const r of oldRows){const date=String(r.date||r.day||r.timestamp||'').slice(0,10),value=num(r.value??r.close??r.index??r.index_value);if(/^\d{4}-\d{2}-\d{2}$/.test(date)&&value!==null&&value>0)mergedIndexHistory.set(date,{date,value})}for(const r of csvIndexRows)mergedIndexHistory.set(r.date,{date:r.date,value:r.value});const orderedIndexHistory=[...mergedIndexHistory.values()].sort((a,b)=>a.date.localeCompare(b.date));if(orderedIndexHistory.length){const latestIndex=orderedIndexHistory.at(-1);indexPayload={...indexPayload,history:orderedIndexHistory,latest:{...(indexPayload.latest||{}),value:latestIndex.value,date:latestIndex.date,change_1d_pct:csvIndexRows.find(r=>r.date===latestIndex.date)?.change_pct??indexPayload.latest?.change_1d_pct,constituents:csvIndexRows.find(r=>r.date===latestIndex.date)?.constituents??indexPayload.latest?.constituents}}}if(index.status==='fulfilled'||orderedIndexHistory.length){loadIndexMetric(indexPayload);secondary.push(...indexFloorRows(indexPayload))}if(!state.index&&orderedIndexHistory.length){loadIndexMetric({history:orderedIndexHistory,latest:{value:orderedIndexHistory.at(-1).value,date:orderedIndexHistory.at(-1).date}})}if(!state.index)state.sourceErrors.push('Index');recordApiHealth('tggi',state.index?'ready':'error',state.index?`${state.index.history?.length||0} index points`:'No valid TGGI index data',index.status==='fulfilled'?API.tgIndex:API.tgIndexCsv);if(ghCsv.status==='fulfilled'){const balticRows=parseFloorRows(parseCSV(ghCsv.value),'Baltic Assets');secondary.push(...balticRows);recordApiHealth('baltic',balticRows.length?'ready':'partial',`${balticRows.length} rows`,API.ghCsv)}else recordApiHealth('baltic','error',ghCsv.reason?.message||'Baltic feed unavailable',API.ghCsv);if(crypto.status==='rejected'||!crypto.value)state.sourceErrors.push('Binance');recordApiHealth('binance',state.gramUsd?(state.btc&&state.eth?'ready':'partial'):'error',`${state.gramUsd?'GRAM/USDT ✓':'GRAM/USDT ✕'} · ${state.btc?'BTC ✓':'BTC ✕'} · ${state.eth?'ETH ✓':'ETH ✕'}`,API.binance);recordApiHealth('giftChanges',imageMap.status==='fulfilled'||models.status==='fulfilled'?'ready':'error',`${state.giftIds.size} image mappings · ${models.status==='fulfilled'?'model metadata available':'model metadata unavailable'}`,API.giftImageMap);
+ const modelUnique=new Map();
+ const addModelRows=rows=>{for(const row of rows){const key=[giftIdentity(row.slug),normalizeGiftName(row.model),row.date].join('|');const previous=modelUnique.get(key);if(!previous||(!row.thin&&previous.thin))modelUnique.set(key,row);}};
+ if(models.status==='fulfilled'){try{addModelRows(normalizeModelRows(models.value));}catch(error){console.warn('Model JSON normalization failed',error);}}
+ for(let i=0;i<modelDailyFiles.length;i++){
+  const result=modelDailyFiles[i];if(result?.status!=='fulfilled')continue;
+  try{const parsed=parseCSV(result.value);for(const row of parsed){if(!row.date&&!row.day&&!row.snapshot_date)row.date=modelDates[i];}addModelRows(normalizeModelRows(parsed));}
+  catch(error){console.warn('Model daily CSV parse failed',modelDates[i],error);}
+ }
+ for(const row of modelUnique.values()){if(!state.modelFloors.has(row.slug))state.modelFloors.set(row.slug,[]);state.modelFloors.get(row.slug).push(row);}recordApiHealth('models',modelUnique.size?'ready':'error',modelUnique.size?`${modelUnique.size} model-floor observations · JSON ${models.status==='fulfilled'?'loaded':'failed'} · CSV fallback ${modelDailyFiles.filter(x=>x.status==='fulfilled').length}/${modelDailyFiles.length}`:`No usable model-floor observations · JSON ${models.status==='fulfilled'?'HTTP 200 but unrecognized/empty schema':'JSON fetch failed'} · CSV fallback ${modelDailyFiles.filter(x=>x.status==='fulfilled').length}/${modelDailyFiles.length}`,API.modelsDaily);if(!modelUnique.size)state.sourceErrors.push('Model floors');setFeedStatus('TgGifts',tgCsv.status==='fulfilled'&&demand.status==='fulfilled'&&(index.status==='fulfilled'||indexCsv.status==='fulfilled')?'ready':tgCsv.status==='fulfilled'?'loading':'error',tgCsv.status==='fulfilled'?'فید روزانه دریافت شد':'دریافت ناموفق');state.tgBreadth=floorsJson.status==='fulfilled'?normalizeFloorUniverse(floorsJson.value):null;if(!state.tgBreadth)state.sourceErrors.push('TG Gifts breadth');
+ let primary=[],secondary=[];if(tgCsv.status==='fulfilled')primary=parseFloorRows(parseCSV(tgCsv.value),'TG Gifts');if((tgCsv.status!=='fulfilled'||!primary.length)&&floorsJson.status==='fulfilled'){const jsonRows=parseFloorJsonRows(floorsJson.value);if(jsonRows.length)primary=jsonRows}if(!primary.length)state.sourceErrors.push('TG Gifts');recordApiHealth('tgFloors',primary.length?'ready':'error',primary.length?`${primary.length} daily floor rows`:'No usable daily floor rows',tgCsv.status==='fulfilled'?API.tgCsv:API.tgFloorsJson);if(demand.status==='fulfilled'){state.demand=normalizeDemand(demand.value);recordApiHealth('demand',state.demand.size?'ready':'partial',`${state.demand.size} demand entries`,API.tgDemand)}else{recordApiHealth('demand','error',demand.reason?.message||'Demand feed unavailable',API.tgDemand);state.sourceErrors.push('Demand')}let indexPayload=index.status==='fulfilled'&&index.value&&typeof index.value==='object'?index.value:{};let csvIndexRows=[];if(indexCsv.status==='fulfilled'){try{csvIndexRows=parseCSV(indexCsv.value).map(r=>({date:String(r.date||r.day||r.snapshot_date||r.timestamp||'').slice(0,10),value:num(r.value??r.index??r.tggi??r.close??r.index_value),change_pct:num(r.change_pct??r.change_1d_pct),constituents:num(r.constituents??r.constituents_count)})).filter(r=>/^\d{4}-\d{2}-\d{2}$/.test(r.date)&&r.value!==null&&r.value>0)}catch(e){console.warn('TGGI index CSV parse failed',e)}}const oldHistory=indexPayload.history||indexPayload.series||indexPayload.data?.history||[];const oldRows=Array.isArray(oldHistory)?oldHistory:(oldHistory&&typeof oldHistory==='object'?Object.entries(oldHistory).map(([date,value])=>({date,value})):[]);const mergedIndexHistory=new Map();for(const r of oldRows){const date=String(r.date||r.day||r.timestamp||'').slice(0,10),value=num(r.value??r.close??r.index??r.index_value);if(/^\d{4}-\d{2}-\d{2}$/.test(date)&&value!==null&&value>0)mergedIndexHistory.set(date,{date,value})}for(const r of csvIndexRows)mergedIndexHistory.set(r.date,{date:r.date,value:r.value});const orderedIndexHistory=[...mergedIndexHistory.values()].sort((a,b)=>a.date.localeCompare(b.date));if(orderedIndexHistory.length){const latestIndex=orderedIndexHistory.at(-1);indexPayload={...indexPayload,history:orderedIndexHistory,latest:{...(indexPayload.latest||{}),value:latestIndex.value,date:latestIndex.date,change_1d_pct:csvIndexRows.find(r=>r.date===latestIndex.date)?.change_pct??indexPayload.latest?.change_1d_pct,constituents:csvIndexRows.find(r=>r.date===latestIndex.date)?.constituents??indexPayload.latest?.constituents}}}if(index.status==='fulfilled'||orderedIndexHistory.length){loadIndexMetric(indexPayload);for(const row of indexFloorRows(indexPayload))secondary.push(row)}if(!state.index&&orderedIndexHistory.length){loadIndexMetric({history:orderedIndexHistory,latest:{value:orderedIndexHistory.at(-1).value,date:orderedIndexHistory.at(-1).date}})}if(!state.index)state.sourceErrors.push('Index');recordApiHealth('tggi',state.index?'ready':'error',state.index?`${state.index.history?.length||0} index points`:'No valid TGGI index data',index.status==='fulfilled'?API.tgIndex:API.tgIndexCsv);if(ghCsv.status==='fulfilled'){const balticRows=parseFloorRows(parseCSV(ghCsv.value),'Baltic Assets');for(const row of balticRows)secondary.push(row);recordApiHealth('baltic',balticRows.length?'ready':'partial',`${balticRows.length} rows`,API.ghCsv)}else recordApiHealth('baltic','error',ghCsv.reason?.message||'Baltic feed unavailable',API.ghCsv);if(crypto.status==='rejected'||!crypto.value)state.sourceErrors.push('Binance');recordApiHealth('binance',state.gramUsd?(state.btc&&state.eth?'ready':'partial'):'error',`${state.gramUsd?'GRAM/USDT ✓':'GRAM/USDT ✕'} · ${state.btc?'BTC ✓':'BTC ✕'} · ${state.eth?'ETH ✓':'ETH ✕'}`,API.binance);recordApiHealth('giftChanges',imageMap.status==='fulfilled'||models.status==='fulfilled'?'ready':'error',`${state.giftIds.size} image mappings · ${models.status==='fulfilled'?'model metadata available':'model metadata unavailable'}`,API.giftImageMap);
  const rows=mergeRows(primary,secondary);if(!rows.length){state.items=[];state.lastFetch=new Date();setStatus('error',t('offline'));renderAll();setToast(t('dataUnavailable'))}else{state.items=buildItems(rows);state.lastFetch=new Date();if(state.items.length){if(!state.selected||!state.items.some(x=>x.slug===state.selected.slug))state.selected=state.items.find(x=>x.slug==='plushpepe')||state.items[0];setStatus(state.sourceErrors.length?'partial':'',state.sourceErrors.length?t('partial'):t('connected'));}else setStatus('error',t('offline'));renderAll();rentRender()}
  requestAnimationFrame(()=>drawHomeIndexChart());
  $('refreshBtn').disabled=false;$('refreshBtn').style.opacity='1';$('lastUpdated').textContent=`${t('updated')}: ${formatUtcTime(new Date())} · ${Date.now()-started} ms`;
@@ -1621,7 +1643,7 @@ async function loadGiftRentHistoryByCollection(){
  state.rentHistoryByCollection=new Map();state.rentHistoryCollectionMeta=new Map();state.rentHistoryCollectionLoading=new Set(entries.map(([address])=>address));
  if($('rentHistoryStatus'))$('rentHistoryStatus').innerHTML=`<span class="inline-loading"><i class="spinner"></i> ${state.lang==='fa'?'تاریخچه اجاره ۰ از':'Rental history 0 of'} ${fmtNum(entries.length,0)} ${state.lang==='fa'?'کالکشن':'collections'}</span>`;rentRender();
  if(!entries.length){state.rentHistoryCollectionLoading.clear();return}
- let next=0;const concurrency=3,maxPages=12,cutoff=Date.now()/1000-31*86400;
+ let next=0;const concurrency=1,maxPages=12,cutoff=Date.now()/1000-31*86400;
  const worker=async()=>{while(true){const index=next++;if(index>=entries.length)return;const [address,name]=entries[index];
   try{
    const rows=[],seen=new Set();let cursor=null,pages=0,hasNext=false,oldestSeen=Infinity;
@@ -1633,7 +1655,7 @@ async function loadGiftRentHistoryByCollection(){
     const nextCursor=payload.cursor||payload.next_cursor||payload.nextCursor||payload.pagination?.next_cursor||null;
     const olderThanWindow=oldest<cutoff;
     if(!nextCursor||seen.has(String(nextCursor))||olderThanWindow||batch.length===0){hasNext=false;break}
-    seen.add(String(nextCursor));cursor=String(nextCursor);hasNext=true;
+    seen.add(String(nextCursor));cursor=String(nextCursor);hasNext=true;await new Promise(resolve=>setTimeout(resolve,300));
    }
    const truncated=hasNext&&pages>=maxPages;
    state.rentHistoryByCollection.set(address,rows);
@@ -1701,8 +1723,8 @@ function updateClock(){const d=new Date();$('clock').textContent=formatUtcTime(d
 async function checkWorkerHealth(){
  try{
   const data=await fetchMarketappJSON('/health','Worker health','worker',false);
-  if(data?.ok&&data?.version==='1.2'&&data?.marketapp_token_configured)recordApiHealth('worker','ready','Worker 1.2.1 · secret configured','/health');
-  else recordApiHealth('worker','partial',`Worker responded · version ${data?.version||'unknown'} · token ${data?.marketapp_token_configured?'configured':'not confirmed'} · deploy Worker 1.2 if this is an older build`,'/health');
+  if(data?.ok&&data?.version==='1.3'&&data?.marketapp_token_configured)recordApiHealth('worker','ready','Worker 1.3 · secret configured','/health');
+  else recordApiHealth('worker','partial',`Worker responded · version ${data?.version||'unknown'} · token ${data?.marketapp_token_configured?'configured':'not confirmed'} · deploy Worker 1.3 if this is an older build`,'/health');
  }catch(error){recordApiHealth('worker','error',error?.message||String(error),'/health')}
 }
 async function refreshAllSources(){
