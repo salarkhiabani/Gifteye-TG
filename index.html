@@ -1665,7 +1665,7 @@ async function loadGiftRentHistoryByCollection(){
    state.rentHistoryByCollection.set(address,[]);state.rentHistoryCollectionMeta.set(address,{pages:0,records:0,truncated:false,status:'error',error:err.message||String(err)});state.rentHistoryCollectionProgress.failed++;
    console.warn('Per-collection rent history failed:',name,address,err);
   }
-  state.rentHistoryCollectionLoading.delete(address);state.rentHistoryCollectionProgress.done++;rentRender();
+  state.rentHistoryCollectionLoading.delete(address);state.rentHistoryCollectionProgress.done++;if(state.rentHistoryCollectionProgress.done===state.rentHistoryCollectionProgress.total||state.rentHistoryCollectionProgress.done%5===0)rentRender();
   const progress=state.rentHistoryCollectionProgress;
   $('rentApiStatus').innerHTML=`<span class="inline-loading"><i class="spinner"></i> ${state.lang==='fa'?`تاریخچه اجاره: ${fmtNum(progress.done,0)} از ${fmtNum(progress.total,0)} کالکشن · ${fmtNum(progress.failed,0)} خطا · ${fmtNum(progress.truncated,0)} نمونه ادامه‌دار`:`Rental history: ${fmtNum(progress.done,0)} of ${fmtNum(progress.total,0)} collections · ${fmtNum(progress.failed,0)} errors · ${fmtNum(progress.truncated,0)} capped histories`}</span>`;
  }};
@@ -1707,7 +1707,7 @@ async function loadMarketappRent(){
     const normalized=rows.map(x=>({...x,collection_name:c.name==='Plush Pepes'?'Plush Pepe':c.name,collection_slug:slugify(c.name),collection_address:c.address,_collection_address:c.address,_collection_floor:c.floor}));
     checked[i]=normalized;if(normalized.length)withListings++;
    }catch(err){failed++;checked[i]=[];if(scanErrors.length<12)scanErrors.push(`${c.name}: ${err.message||err}`);console.warn('Rent collection check failed:',c.name,err)}
-   done++;state.rentCollectionScanProgress={done,total};state.rentGifts=checked.filter(Array.isArray).flat();rentRender();const universeLabel=total===125?(state.lang==='fa'?'۱۲۵':'125'):fmtNum(total,0);$('rentApiStatus').innerHTML=`<span class="inline-loading"><i class="spinner"></i>${state.lang==='fa'?'بررسی':'Checking'} ${fmtNum(done,0)} ${state.lang==='fa'?'از':'of'} ${universeLabel} ${state.lang==='fa'?'کالکشن':'collections'} · ${fmtNum(withListings,0)} ${state.lang==='fa'?'دارای آگهی':'with listings'}</span>`;
+   done++;state.rentCollectionScanProgress={done,total};if(done===total||done%8===0){state.rentGifts=checked.filter(Array.isArray).flat();rentRender()}const universeLabel=total===125?(state.lang==='fa'?'۱۲۵':'125'):fmtNum(total,0);$('rentApiStatus').innerHTML=`<span class="inline-loading"><i class="spinner"></i>${state.lang==='fa'?'بررسی':'Checking'} ${fmtNum(done,0)} ${state.lang==='fa'?'از':'of'} ${universeLabel} ${state.lang==='fa'?'کالکشن':'collections'} · ${fmtNum(withListings,0)} ${state.lang==='fa'?'دارای آگهی':'with listings'}</span>`;
   }}
   await Promise.all(Array.from({length:Math.min(concurrency,candidates.length)},()=>worker()));
   state.rentGifts=checked.flat();state.rentCollectionScanning=false;state.rentLastFetch=new Date();
