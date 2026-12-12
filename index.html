@@ -1139,8 +1139,12 @@ function recordApiHealth(id,status,detail='',endpoint=''){
  }
  renderSystemDiagnostics();
 }
+let renderingSystemDiagnostics=false;
 function renderSystemDiagnostics(){
+ if(renderingSystemDiagnostics)return;
  const grid=$('systemApiGrid');if(!grid)return;
+ renderingSystemDiagnostics=true;
+ try{
  const definitions=[
   ['tgFloors','systemSrcFloors','tggifts.com/data/floors-daily.csv'],['tggi','systemSrcIndex','tggifts.com/data/index.json'],['demand','systemSrcDemand','tggifts.com/data/demand.json'],['models','systemSrcModels','tggifts.com/data/models-daily.json'],['binance','systemSrcBinance','data-api.binance.vision/api/v3/klines'],['baltic','systemSrcBaltic','GitHub · floor_prices.csv'],['giftChanges','systemSrcGiftChanges','cdn.changes.tg / api.changes.tg'],['salesTracker',state.lang==='fa'?'Sales Tracker · مارکت‌کپ، عرضه و حجم':'Sales Tracker · market cap, supply and volume','salestracker.tg/market'],['marketNumbers','systemSrcNumbers','/api/rent/numbers'],['marketCatalog','systemSrcCatalog','/api/collections/gifts'],['marketGifts','systemSrcGifts','/api/rent/gifts'],['marketNumberHistory','systemSrcNumberHistory','/api/rent/history/numbers'],['marketGiftHistory','systemSrcGiftHistory','/api/rent/history/gifts'],['numsFloor','systemSrcNumsFloor','/api/market/numbers-floor'],['appRuntime','systemSrcRuntime','browser runtime'],['worker','systemSrcWorker','/health']
  ];
@@ -1155,6 +1159,7 @@ function renderSystemDiagnostics(){
  const count=$('systemApiCount');if(count)count.textContent=`${ok} ${t('systemStateReady')} · ${partial} ${t('systemStatePartial')} · ${errors} ${t('systemStateError')}`;
  const log=$('systemErrorLog');if(log){const entries=state.apiErrors||[];$('systemErrorCount').textContent=`${entries.length} ${t('systemErrorCount')}`;log.innerHTML=entries.length?entries.map(e=>`<div class="system-error-item"><div class="system-error-meta">${escapeHTML(formatUtcTime(e.at))}<br>${escapeHTML(e.id)}</div><div><div class="system-error-text">${escapeHTML(e.message)}</div><div class="system-error-endpoint">${escapeHTML(e.endpoint||'—')}</div></div></div>`).join(''):`<div class="system-empty">${escapeHTML(t('systemErrorsEmpty'))}</div>`;}
  const clock=$('systemUtcClock');if(clock)clock.textContent=formatUtcTime(new Date());
+ }finally{renderingSystemDiagnostics=false;}
 }
 function publicSourceId(url){
  const u=String(url||'');
@@ -1237,14 +1242,22 @@ function normalizeModelRows(obj){
   const key=[slug,normalizeGiftName(model),date].join('|');
   if(!seen.has(key)){seen.add(key);out.push(row)}
  };
- const walk=(node,ctx={},key='')=>{
-  if(node===null||node===undefined)return;
+ // Defensive traversal: the public model feed may contain deeply nested or
+ // repeated structures. Never recurse indefinitely or overflow the browser stack.
+ const visitedModelNodes=new WeakSet();
+ const MAX_MODEL_JSON_DEPTH=32;
+ const walk=(node,ctx={},key='',depth=0)=>{
+  if(node===null||node===undefined||depth>MAX_MODEL_JSON_DEPTH)return;
+  if(typeof node==='object'){
+   if(visitedModelNodes.has(node))return;
+   visitedModelNodes.add(node);
+  }
   if(Array.isArray(node)){
    // Supports the documented `fields` + `rows` columnar/tuple representation.
    for(const item of node){
-    if(Array.isArray(item)&&ctx.fields){const row=Object.fromEntries(ctx.fields.map((f,i)=>[f,item[i]]));add(row,ctx);walk(row,ctx);}
+    if(Array.isArray(item)&&ctx.fields){const row=Object.fromEntries(ctx.fields.map((f,i)=>[f,item[i]]));add(row,ctx);walk(row,ctx,'',depth+1);}
     else if(Array.isArray(item)&&ctx.slug&&ctx.model&&/^\d{4}-\d{2}-\d{2}$/.test(String(item[0]||''))){add({date:item[0],floor_gram:item[1],rarity_permille:item[2],buy_now_listings:item[3],thin:item[4]},ctx);}
-    else if(item&&typeof item==='object')walk(item,ctx);
+    else if(item&&typeof item==='object')walk(item,ctx,'',depth+1);
    }
    return;
   }
@@ -1264,16 +1277,16 @@ function normalizeModelRows(obj){
   for(const [k,v] of Object.entries(node)){
    if(!v||typeof v!=='object')continue;
    if(k==='rows'||k==='items'||k==='records'||k==='data'){
-    if(Array.isArray(v)&&fields){for(const item of v){if(Array.isArray(item))add(Object.fromEntries(fields.map((f,i)=>[f,item[i]])),local);else walk(item,{...local,fields},k)}}
-    else walk(v,{...local,fields},k);
+    if(Array.isArray(v)&&fields){for(const item of v){if(Array.isArray(item))add(Object.fromEntries(fields.map((f,i)=>[f,item[i]])),local);else walk(item,{...local,fields},k,depth+1)}}
+    else walk(v,{...local,fields},k,depth+1);
    }else if(k==='collections'||k==='by_collection'){
-    if(Array.isArray(v))for(const x of v)walk(x,local);
-    else for(const [slug,child] of Object.entries(v))walk(child,{...local,slug:slugify(slug)},slug);
+    if(Array.isArray(v))for(const x of v)walk(x,local,'',depth+1);
+    else for(const [slug,child] of Object.entries(v))walk(child,{...local,slug:slugify(slug)},slug,depth+1);
    }else if(k==='models'||k==='by_model'){
-    if(Array.isArray(v))for(const x of v)walk(x,local);
-    else for(const [model,child] of Object.entries(v))walk(child,{...local,model},model);
-   }else if(/^\d{4}-\d{2}-\d{2}$/.test(k))walk(v,{...local,date:k},k);
-   else walk(v,{...local,fields},k);
+    if(Array.isArray(v))for(const x of v)walk(x,local,'',depth+1);
+    else for(const [model,child] of Object.entries(v))walk(child,{...local,model},model,depth+1);
+   }else if(/^\d{4}-\d{2}-\d{2}$/.test(k))walk(v,{...local,date:k},k,depth+1);
+   else walk(v,{...local,fields},k,depth+1);
   }
  };
  const rootFields=Array.isArray(obj?.fields)?obj.fields:null;
@@ -1427,7 +1440,7 @@ async function loadData(){
  setFeedStatus('TgGifts',state.items.length?'ready':'error',state.items.length?'داده بازار دریافت شد':'دریافت ناموفق');
  renderSystemDiagnostics();
  }catch(error){
-  const message=error?.message||String(error);console.error("Market data load failed",error);state.sourceErrors.push(message);recordApiHealth("appRuntime","error",message,"loadData()");setStatus("error",t("dataUnavailable"));setFeedStatus("TgGifts","error","دریافت ناموفق");
+  const message=error?.message||String(error);const stack=String(error?.stack||'').split('\n').slice(0,5).join(' | ');console.error("Market data load failed",error);state.sourceErrors.push(message);recordApiHealth("appRuntime","error",stack?`${message} · ${stack}`:message,"loadData()");setStatus("error",t("dataUnavailable"));setFeedStatus("TgGifts","error","دریافت ناموفق");
  }finally{
   const button=$("refreshBtn");if(button){button.disabled=false;button.style.opacity="1";}renderSystemDiagnostics();
  }
