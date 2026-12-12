@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<title>GIFT//INTEL — Telegram Gift Market Intelligence · 1.7.1 Premium UX & Scroll Fix</title>
+<title>GIFT//INTEL — Telegram Gift Market Intelligence · 1.8.0 Award Design</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
 :root{color-scheme:dark;--bg:#070b14;--bg2:#0a1020;--panel:#0d1525;--panel2:#101b2e;--line:rgba(143,169,207,.14);--line2:rgba(143,169,207,.24);--text:#eaf1ff;--muted:#7f91ac;--blue:#5ca7ff;--cyan:#4ce1d2;--gold:#e7c77b;--green:#4ed6a3;--red:#ff7187;--shadow:0 18px 55px rgba(0,0,0,.28);--radius:18px;--mono:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;--sans:Vazirmatn,Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
@@ -893,6 +893,80 @@ body{touch-action:pan-y;-webkit-tap-highlight-color:transparent}
 #page-rent .rent-trend-stat small{font-size:8px;color:#718da5;line-height:1.5}
 </style>
 
+
+<style id="giftintel-award-180">
+:root{--award-glass:rgba(13,25,43,.78);--award-stroke:rgba(124,178,217,.18);--award-cyan:#69e3d3;--award-blue:#73b7ff;--award-gold:#e9cf91}
+.panel,.rent-summary,.hero-main,.hero-side{backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.panel{border-color:rgba(128,173,210,.16);box-shadow:0 16px 42px rgba(0,0,0,.2),inset 0 1px 0 rgba(255,255,255,.035);transition:border-color .28s ease,box-shadow .28s ease,transform .28s ease}
+.panel:hover{border-color:rgba(106,202,207,.24);box-shadow:0 19px 48px rgba(0,0,0,.24),inset 0 1px 0 rgba(255,255,255,.05)}
+.hero-main{isolation:isolate;overflow:hidden;border-radius:24px!important;background:radial-gradient(ellipse at 92% 8%,rgba(68,194,183,.12),transparent 42%),radial-gradient(ellipse at 8% 105%,rgba(90,145,226,.13),transparent 48%),linear-gradient(145deg,rgba(17,34,55,.98),rgba(8,17,30,.98))!important}
+.hero-main:before{content:"";position:absolute;z-index:-1;inset:auto -12% -68% 42%;height:220px;border:1px solid rgba(104,207,204,.12);border-radius:50%;box-shadow:0 0 0 18px rgba(104,207,204,.025),0 0 0 44px rgba(104,207,204,.018),0 0 0 78px rgba(104,207,204,.012);transform:rotate(-17deg);animation:awardOrbit 18s ease-in-out infinite alternate}
+.hero-main h1{max-width:740px;font-weight:800;letter-spacing:-.045em;text-shadow:0 4px 26px rgba(66,165,185,.09)}
+.hero-main .metric-mini{position:relative;padding:10px 11px;border:1px solid rgba(135,180,210,.13);border-radius:13px;background:linear-gradient(145deg,rgba(255,255,255,.045),rgba(255,255,255,.012));box-shadow:inset 0 1px 0 rgba(255,255,255,.04)}
+.hero-main .metric-mini b{font-size:13px}
+.home-index-side{border-radius:24px!important;box-shadow:0 19px 50px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.07)!important}
+.home-index-chart{border-color:rgba(105,227,211,.2);background:radial-gradient(ellipse at 60% 100%,rgba(76,225,210,.09),transparent 68%),linear-gradient(155deg,rgba(5,15,27,.56),rgba(13,32,46,.3));box-shadow:inset 0 1px 0 rgba(255,255,255,.035)}
+.home-index-chart canvas{filter:drop-shadow(0 0 9px rgba(105,227,211,.28))}
+.home-shortcuts .home-jump{border-radius:17px;border-color:rgba(124,178,217,.16);background:linear-gradient(145deg,rgba(17,33,52,.9),rgba(9,17,30,.9));box-shadow:0 10px 28px rgba(0,0,0,.12),inset 0 1px 0 rgba(255,255,255,.035);transition:transform .28s cubic-bezier(.2,.8,.2,1),border-color .28s,box-shadow .28s}
+.home-shortcuts .home-jump:hover{transform:translateY(-3px);border-color:rgba(105,227,211,.32);box-shadow:0 15px 34px rgba(0,0,0,.2),0 0 24px rgba(76,225,210,.055)}
+.home-jump-icon{box-shadow:0 0 20px rgba(76,225,210,.07),inset 0 1px 0 rgba(255,255,255,.08)}
+.kpi{border-radius:17px;background:linear-gradient(145deg,rgba(17,30,48,.94),rgba(9,17,30,.94));box-shadow:0 12px 30px rgba(0,0,0,.15),inset 0 1px 0 rgba(255,255,255,.035)}
+.asset-profile-top{overflow:hidden;background:radial-gradient(ellipse at 0 0,rgba(73,178,190,.11),transparent 45%),linear-gradient(145deg,rgba(16,30,49,.97),rgba(9,17,30,.98))!important}
+.asset-profile-top .sidebody{padding-top:12px;padding-bottom:14px}
+.selected-title.gift-hero{position:relative;min-height:96px;padding:13px 15px;border:1px solid rgba(112,189,207,.18);border-radius:18px;background:linear-gradient(110deg,rgba(80,151,184,.10),rgba(255,255,255,.018) 65%,rgba(89,160,208,.055));overflow:hidden}
+.selected-title.gift-hero:after{content:"";position:absolute;inset:auto -25px -65px auto;width:150px;height:150px;border-radius:50%;border:1px solid rgba(105,227,211,.12);box-shadow:0 0 0 16px rgba(105,227,211,.025),0 0 0 36px rgba(105,227,211,.018);pointer-events:none}
+.selected-title.gift-hero>.gift-thumb,.selected-title.gift-hero>.fallback-initial{width:76px;height:76px;flex:0 0 76px;border-radius:19px;padding:4px;background:radial-gradient(circle at 30% 20%,rgba(106,207,222,.18),rgba(7,15,27,.95));border:1px solid rgba(133,195,216,.25);box-shadow:0 8px 26px rgba(0,0,0,.25),0 0 24px rgba(77,186,197,.09)}
+.selected-title.gift-hero h2{font-size:19px;font-weight:800;letter-spacing:-.025em;line-height:1.55}
+#selectedSlug{display:none!important}
+#page-analysis .chartpanel{border-radius:22px;background:radial-gradient(ellipse at 100% 0,rgba(79,180,185,.08),transparent 42%),linear-gradient(150deg,rgba(15,28,46,.98),rgba(8,16,29,.98))!important}
+#page-analysis .chart-summary{padding:14px 18px 8px}
+#page-analysis .chartwrap{height:clamp(230px,35vw,340px)!important;padding:13px 16px 0}
+#page-analysis .chart-foot{padding-inline:19px}
+#page-analysis .ux-investment-summary{padding:17px!important;border-radius:21px;background:radial-gradient(ellipse at 100% 0,rgba(82,170,184,.11),transparent 44%),linear-gradient(145deg,rgba(16,31,50,.98),rgba(8,17,30,.98))}
+#page-analysis .ux-investment-summary h3{margin-top:11px;font-size:clamp(17px,2.1vw,20px)}
+#page-analysis .ux-investment-foot{margin-top:13px}
+.analysis-rent-visual{margin-top:13px;position:relative;z-index:1}
+.analysis-rent-card{--rent-glow:rgba(105,227,211,.09);position:relative;overflow:hidden;padding:13px 14px;border:1px solid rgba(104,198,195,.2);border-radius:17px;background:radial-gradient(ellipse at 90% 0,var(--rent-glow),transparent 46%),linear-gradient(145deg,rgba(9,22,36,.9),rgba(11,20,34,.84));box-shadow:0 12px 28px rgba(0,0,0,.18),inset 0 1px 0 rgba(255,255,255,.045);animation:awardRise .45s ease both}
+.analysis-rent-card.tone-positive{--rent-glow:rgba(78,214,163,.12);border-color:rgba(78,214,163,.24)}
+.analysis-rent-card.tone-neutral{--rent-glow:rgba(231,199,123,.12);border-color:rgba(231,199,123,.23)}
+.analysis-rent-card.tone-negative{--rent-glow:rgba(255,113,135,.11);border-color:rgba(255,113,135,.22)}
+.analysis-rent-head{display:flex;align-items:center;gap:9px}
+.analysis-rent-icon{width:31px;height:31px;display:grid;place-items:center;flex:0 0 31px;border:1px solid rgba(105,227,211,.22);border-radius:10px;color:var(--cyan);background:rgba(76,225,210,.07);font-size:16px}
+.analysis-rent-head>div{display:grid;gap:2px;min-width:0}.analysis-rent-head>div b{font-size:11px}.analysis-rent-head>div small{font-size:9px;color:var(--muted);letter-spacing:.045em}
+.analysis-rent-state{margin-inline-start:auto;padding:5px 8px;border:1px solid var(--line);border-radius:999px;font-size:8px;color:#a8bed1;background:rgba(255,255,255,.025);white-space:nowrap}
+.analysis-rent-state.positive{color:#8ce4bf;border-color:rgba(78,214,163,.26);background:rgba(78,214,163,.07)}.analysis-rent-state.neutral{color:#f0d08a;border-color:rgba(231,199,123,.25);background:rgba(231,199,123,.07)}.analysis-rent-state.negative{color:#ff9baa;border-color:rgba(255,113,135,.25);background:rgba(255,113,135,.07)}
+.analysis-rent-main{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:12px 0 13px;padding:11px 12px;border:1px solid rgba(129,175,207,.12);border-radius:13px;background:linear-gradient(110deg,rgba(255,255,255,.035),rgba(255,255,255,.012))}
+.analysis-rent-copy{min-width:0;display:grid;gap:4px}.analysis-rent-copy>span{font-size:9px;color:#a0b3c9;letter-spacing:.06em}.analysis-rent-copy>strong{font:800 clamp(25px,4vw,32px) var(--mono);letter-spacing:-.06em;direction:ltr;unicode-bidi:isolate;color:#e8f7f6;text-shadow:0 0 20px rgba(105,227,211,.12)}.analysis-rent-copy>small{font-size:9px;color:var(--muted);line-height:1.65}
+.analysis-rent-ring{width:76px;height:76px;flex:0 0 76px;display:grid;place-items:center;border-radius:50%;background:conic-gradient(var(--cyan) 0deg,var(--cyan) var(--analysis-rent-angle),rgba(129,164,188,.12) var(--analysis-rent-angle),rgba(129,164,188,.12) 360deg);box-shadow:0 0 20px rgba(76,225,210,.07);position:relative}
+.analysis-rent-ring:before{content:"";position:absolute;inset:6px;border-radius:50%;background:#0b1828;border:1px solid rgba(127,181,199,.12)}.analysis-rent-ring>span{position:relative;display:grid;gap:0;text-align:center}.analysis-rent-ring b{font:800 12px var(--mono);direction:ltr}.analysis-rent-ring small{font-size:8px;color:var(--muted);letter-spacing:.1em}
+.analysis-rent-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.analysis-rent-stats>div{min-width:0;padding:9px;border:1px solid rgba(129,175,207,.11);border-radius:11px;background:rgba(255,255,255,.018)}.analysis-rent-stats small{display:block;color:var(--muted);font-size:8px;margin-bottom:5px}.analysis-rent-stats b{display:block;font:700 10px var(--mono);overflow-wrap:anywhere;direction:ltr;unicode-bidi:plaintext}
+.analysis-rent-occupancy{margin-top:11px}.analysis-rent-occupancy>div:first-child{display:flex;align-items:center;justify-content:space-between;font-size:9px;color:var(--muted);margin-bottom:6px}.analysis-rent-occupancy>div:first-child b{color:#e4d5a5;font:800 10px var(--mono)}.analysis-rent-track{height:5px;border-radius:99px;background:rgba(132,164,193,.13);overflow:hidden}.analysis-rent-track i{display:block;width:60%;height:100%;border-radius:99px;background:linear-gradient(90deg,#4a9ed1,#66dfca);box-shadow:0 0 12px rgba(76,225,210,.26);animation:yieldFill .85s cubic-bezier(.2,.75,.3,1) both}
+.analysis-rent-foot{display:flex;justify-content:space-between;gap:9px;margin-top:8px;color:var(--muted);font-size:8px;line-height:1.6}.analysis-rent-empty{display:grid;gap:3px;margin-top:12px;padding:13px;border:1px dashed rgba(139,174,205,.2);border-radius:13px;background:rgba(255,255,255,.016)}.analysis-rent-empty b{font-size:11px;color:#d4e5f4}.analysis-rent-empty span{font-size:10px;color:var(--muted);line-height:1.8}
+/* Collection rentals: visual cards, not compressed table rows. */
+#page-rent .rent-summary{overflow:visible;border-radius:23px!important;background:radial-gradient(ellipse at 100% 0,rgba(77,186,190,.08),transparent 36%),linear-gradient(150deg,rgba(14,27,45,.98),rgba(8,16,29,.98))!important}
+#page-rent .rent-gifts-head{padding:19px 18px 10px!important}
+#page-rent .rent-search-wrap{padding:8px 18px 15px!important}
+#page-rent .rent-collection-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;padding:0 14px 10px}
+.rent-collection-card{position:relative;isolation:isolate;display:flex;flex-direction:column;gap:12px;min-width:0;padding:13px;border:1px solid rgba(128,175,207,.15);border-radius:17px;text-align:start;color:var(--text);background:radial-gradient(ellipse at 100% 0,rgba(76,225,210,.07),transparent 45%),linear-gradient(145deg,rgba(17,32,51,.93),rgba(8,17,30,.96));box-shadow:0 9px 24px rgba(0,0,0,.15),inset 0 1px 0 rgba(255,255,255,.04);transition:transform .28s cubic-bezier(.2,.8,.2,1),border-color .28s,box-shadow .28s;animation:awardRise .45s ease both}
+.rent-collection-card.is-clickable{cursor:pointer}.rent-collection-card.is-clickable:hover,.rent-collection-card.is-clickable:focus-visible{transform:translateY(-3px);border-color:rgba(105,227,211,.35);box-shadow:0 16px 34px rgba(0,0,0,.23),0 0 26px rgba(76,225,210,.06),inset 0 1px 0 rgba(255,255,255,.06);outline:none}
+.rent-card-head{display:flex;align-items:center;gap:10px;min-width:0}.rent-collection-image{width:47px;height:47px;flex:0 0 47px;display:grid;place-items:center;overflow:hidden;border-radius:14px;border:1px solid rgba(127,186,205,.22);background:radial-gradient(circle at 35% 20%,rgba(76,225,210,.16),rgba(7,15,28,.94));box-shadow:0 7px 17px rgba(0,0,0,.2)}.rent-collection-image .gift-thumb{width:100%;height:100%;border:0;border-radius:12px;background:transparent;padding:3px;object-fit:contain}.rent-collection-fallback{color:#a7d6e5;font-size:17px;font-weight:800}.rent-card-identity{min-width:0;display:grid;gap:3px;flex:1}.rent-card-name{font-size:12px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rent-card-identity small{font-size:8px;color:var(--muted);line-height:1.5}.rent-card-identity i{font-style:normal;color:var(--cyan);padding-inline:2px}.rent-card-open{width:27px;height:27px;flex:0 0 27px;display:grid;place-items:center;border:1px solid rgba(125,181,208,.17);border-radius:9px;color:#90bddd;background:rgba(255,255,255,.025);font-size:14px}
+.rent-card-yield{display:flex;align-items:center;gap:11px;padding:10px 11px;border:1px solid rgba(127,177,200,.12);border-radius:14px;background:linear-gradient(110deg,rgba(255,255,255,.032),rgba(255,255,255,.008))}.rent-card-yield.tone-positive{border-color:rgba(78,214,163,.19);background:linear-gradient(110deg,rgba(78,214,163,.07),rgba(255,255,255,.01))}.rent-card-yield.tone-neutral{border-color:rgba(231,199,123,.18);background:linear-gradient(110deg,rgba(231,199,123,.06),rgba(255,255,255,.01))}.rent-card-yield.tone-negative{border-color:rgba(255,113,135,.18);background:linear-gradient(110deg,rgba(255,113,135,.06),rgba(255,255,255,.01))}
+.rent-apy-ring{--rent-apy-angle:0deg;position:relative;width:61px;height:61px;flex:0 0 61px;display:grid;place-items:center;border-radius:50%;background:conic-gradient(var(--cyan) 0deg,var(--cyan) var(--rent-apy-angle),rgba(125,160,188,.13) var(--rent-apy-angle),rgba(125,160,188,.13) 360deg);box-shadow:0 0 18px rgba(76,225,210,.07)}.rent-apy-ring:before{content:"";position:absolute;inset:5px;border-radius:50%;background:#0c1929;border:1px solid rgba(128,179,201,.12)}.rent-apy-ring>span{position:relative;display:grid;text-align:center;gap:0}.rent-apy-ring b{font:800 11px var(--mono);direction:ltr}.rent-apy-ring small{font-size:7px;letter-spacing:.11em;color:var(--muted)}.rent-apy-ring.positive b{color:#8ce4bf}.rent-apy-ring.neutral b{color:#f0d08a}.rent-apy-ring.negative b{color:#ff9baa}.rent-card-yield-copy{min-width:0;display:grid;gap:4px}.rent-card-overline{font-size:8px;letter-spacing:.045em;color:var(--muted)}.rent-card-yield-copy>b{font-size:10px;color:#e4edf7}.rent-card-yield-copy small{font-size:8px;line-height:1.55;color:var(--muted)}
+.rent-card-stat-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.rent-card-stat{min-width:0;padding:8px 8px 9px;border:1px solid rgba(128,175,207,.11);border-radius:11px;background:rgba(255,255,255,.018)}.rent-card-stat small{display:block;font-size:8px;color:var(--muted);line-height:1.4;margin-bottom:5px}.rent-card-stat b{display:block;direction:ltr;unicode-bidi:plaintext;font:700 9px var(--mono);color:#e6f0fb;overflow-wrap:anywhere}
+.rent-card-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:9px;border-top:1px solid rgba(128,175,207,.1);font-size:8px;color:var(--muted)}.rent-card-foot strong{font-size:8px;font-weight:800;letter-spacing:.03em;color:#9bded6;white-space:nowrap}.rent-grid-state{grid-column:1/-1;min-height:110px;display:flex;align-items:center;justify-content:center;gap:10px;padding:22px;border:1px dashed rgba(128,175,207,.18);border-radius:16px;color:var(--muted);font-size:11px;background:rgba(255,255,255,.012)}
+.rent-grid-state .spinner{width:14px;height:14px;border:2px solid rgba(115,183,255,.2);border-top-color:var(--cyan);border-radius:50%;animation:spin .8s linear infinite}
+#page-rent .rent-pagination{padding:13px 12px 16px}
+/* Consistent modal cards for the newly visual rental report. */
+.ux-modal-body .analysis-rent-card{margin:0 0 14px}.ux-modal-body .analysis-rent-card .analysis-rent-stats{grid-template-columns:repeat(3,minmax(0,1fr))}
+@keyframes awardOrbit{0%{transform:translate3d(0,0,0) rotate(-17deg);opacity:.65}100%{transform:translate3d(-12px,-8px,0) rotate(-12deg);opacity:1}}
+@keyframes awardRise{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+@keyframes yieldFill{from{width:0}to{width:60%}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(max-width:700px){#page-rent .rent-collection-grid{grid-template-columns:1fr;padding-inline:10px}.rent-collection-card{padding:12px}.selected-title.gift-hero{min-height:83px;padding:10px 11px}.selected-title.gift-hero>.gift-thumb,.selected-title.gift-hero>.fallback-initial{width:64px;height:64px;flex-basis:64px;border-radius:16px}.selected-title.gift-hero h2{font-size:17px}#page-analysis .chart-summary{padding-inline:13px}#page-analysis .chartwrap{padding-inline:7px}.analysis-rent-card{padding:11px}.analysis-rent-stats{gap:5px}.analysis-rent-stats>div{padding:8px 6px}.analysis-rent-stats b{font-size:9px}.rent-card-foot{font-size:7px}}
+@media(max-width:380px){.analysis-rent-main{gap:8px;padding:9px}.analysis-rent-ring{width:66px;height:66px;flex-basis:66px}.analysis-rent-copy>strong{font-size:24px}.rent-card-stat small{font-size:7px}.rent-card-stat b{font-size:8px}}
+@media(prefers-reduced-motion:reduce){.hero-main:before,.rent-collection-card,.analysis-rent-card,.analysis-rent-track i{animation:none!important}.panel,.home-jump,.rent-collection-card{transition:none!important}}
+</style>
+
 </head>
 <body>
 
@@ -931,7 +1005,7 @@ body{touch-action:pan-y;-webkit-tap-highlight-color:transparent}
       <div class="settings-row"><div><b data-menu-label="unit">واحد نمایش قیمت</b><small data-menu-label="unitSub">تغییر واحد قیمت‌های بازار</small></div><div class="seg unit-switch" id="unitSwitch" role="group" aria-label="Floor unit" data-i18n-aria="floorUnitAria"><button class="active" data-unit="GRAM">GRAM</button><button data-unit="USD">USD</button></div></div>
       <div class="settings-row"><div><b data-menu-label="language">زبان رابط</b><small data-menu-label="languageSub">فارسی یا انگلیسی</small></div><div class="seg language-switch" id="languageSwitch" role="group" aria-label="Interface language" data-i18n-aria="languageAria"><button data-lang="fa" class="active">فا</button><button data-lang="en">EN</button></div></div>
       <div class="settings-row"><div><b data-menu-label="refresh">به‌روزرسانی داده‌ها</b><small data-menu-label="refreshSub">دریافت تازه‌ترین اطلاعات بازار</small></div><button class="settings-action refresh-action" id="refreshBtn" title="Refresh data"><svg class="fa-icon" aria-hidden="true"><use href="#icon-refresh"/></svg><em data-menu-label="refreshButton">به‌روزرسانی</em></button></div>
-      <div class="settings-menu-foot"><span>GIFT//INTEL</span><span>PREMIUM MARKET VIEW · 1.7.1</span></div>
+      <div class="settings-menu-foot"><span>GIFT//INTEL</span><span>AWARD DESIGN · 1.8.0</span></div>
     </div>
   </header>
 
@@ -1020,6 +1094,7 @@ body{touch-action:pan-y;-webkit-tap-highlight-color:transparent}
               <div class="ux-investment-summary-head"><span class="ux-section-kicker" data-ux-fa="ارزیابی ساده خرید" data-ux-en="Purchase assessment">ارزیابی ساده خرید</span><span id="uxBuyTone" class="ux-decision-pill neutral">در انتظار داده</span></div>
               <h3 id="uxBuyTitle">برای دیدن ارزیابی، یک کالکشن انتخاب کن.</h3>
               <p id="uxBuySummary">نتیجه‌گیری بعد از دریافت داده‌های قابل اتکا نمایش داده می‌شود.</p>
+              <div id="analysisRentVisual" class="analysis-rent-visual" aria-live="polite"></div>
               <div class="ux-investment-foot"><span id="uxBuyConfidence">اطمینان داده: —</span><button class="ux-primary-action" type="button" data-ux-info="investment" data-ux-fa="چرا این نتیجه؟" data-ux-en="Why this result?">چرا این نتیجه؟</button></div>
             </div>
             <div class="investment-head"><span data-i18n="investmentHead">ارزیابی ارزش خرید و بازده اجاره</span><b id="investmentRating" class="neutral">در حال ارزیابی</b></div>
@@ -1175,7 +1250,7 @@ body{touch-action:pan-y;-webkit-tap-highlight-color:transparent}
         </select>
       </label></div>
       <div class="rent-search-wrap"><input id="rentGiftSearch" class="search" type="search" placeholder="جست‌وجوی کالکشن؛ مثلاً Plush Pepe…" data-i18n-placeholder="rentSearchPlaceholder" aria-label="جست‌وجوی کالکشن‌های اجاره" data-i18n-aria="rentSearchPlaceholder" autocomplete="off"></div>
-      <div class="rent-table-wrap"><table class="rent-table"><thead><tr><th data-i18n="rentThCollection">کالکشن</th><th data-i18n="rentThCurrent">اجاره فعلی · USD/روز</th><th data-i18n="rentThAvg7">میانگین روزانه ۷روزه</th><th data-i18n="rentThAvg30">میانگین روزانه ۳۰روزه</th><th data-i18n="rentThMonthly">درآمد ماهانه تخمینی</th><th data-i18n="rentThSamples">نمونه‌ها</th></tr></thead><tbody id="rentSummaryRows"><tr><td colspan="6"><span class="inline-loading"><i class="spinner"></i> <span data-i18n="rentDataWaiting">در انتظار دریافت داده…</span></span></td></tr></tbody></table></div>
+      <div id="rentSummaryRows" class="rent-collection-grid" aria-live="polite"><div class="rent-grid-state"><i class="spinner"></i><span data-i18n="rentDataWaiting">در انتظار دریافت داده…</span></div></div>
       <div id="rentCollectionPagination" class="rent-pagination" aria-label="Rental collection pagination"></div>
     </section>
     
@@ -1976,8 +2051,10 @@ function collectionRentMetrics(it){
  const avg30=rentHistoryWindow(history,30);
  const activeDailyGram=listings.map(rentPriceDay).filter(v=>v!==null&&v>0);
  const activeMedianGram=activeDailyGram.length?median(activeDailyGram):null;
+ const activeFloorGram=activeDailyGram.length?Math.min(...activeDailyGram):null;
  const historicalDailyGram=avg30.gramDaysCovered>=3&&avg30.medianGram>0?avg30.medianGram:null;
- const dailyRentGram=historicalDailyGram??activeMedianGram;
+ // Prefer observed 30-day contract medians; when history is sparse, use the cheapest active daily-rent offer.
+ const dailyRentGram=historicalDailyGram??activeFloorGram;
  const market=collectionMarketDataFor(it);
  // The purchase basis is the actual collection floor, never the median of unrelated model floors.
  const basisGram=market?.floorGram>0?market.floorGram:(it?.latest?.price>0?it.latest.price:null);
@@ -1988,8 +2065,8 @@ function collectionRentMetrics(it){
  return {listings:activeDailyGram.length,historyCount:avg30.count,historyDays:avg30.gramDaysCovered,
   historyMedianGram:historicalDailyGram,currentDailyGram:activeMedianGram,dailyRentGram,basisGram,basisSource,
   apy:apy100,apy100,apy60,annualGrossGram,payback60,
-  rentSource:historicalDailyGram!==null?'Marketapp · 30-day daily medians':'Marketapp · active listing median',
-  confidence:historicalDailyGram!==null?'medium':activeDailyGram.length>=3?'low':'limited'};
+  rentSource:historicalDailyGram!==null?'Marketapp · 30-day daily medians':'Marketapp · active rental floor',
+  activeFloorGram,confidence:historicalDailyGram!==null?'medium':activeDailyGram.length>=3?'low':'limited'};
 }
 function investmentMetricsForCollection(it){
  if(!it?.history?.length)return null;
@@ -2105,7 +2182,7 @@ function renderPlainCollectionAssessment(a,it){
 
 function renderInvestment(){
  const it=state.selected;
- if(!it){renderUxInvestmentSummary(null,null);renderPlainCollectionAssessment(null,null);$('investmentRating').textContent=t('investmentPending');$('buyValueHeadline').textContent=t('investmentPending');$('investmentRentSummary').textContent=t('investmentRentUnavailableBody');$('buyValueScore').textContent='—';$('buyValueBar').style.width='0';$('investmentFactors').innerHTML='';$('investmentReason').textContent='—';$('investmentTags').innerHTML='';['ciMarketFloor','ciMarketCap','ciMarketCapSub','ciSupply','ciVolume','ciVolumeSub','ciTurnover','ciDemand','ciDemandSub','ciHistoricalRef','ciHistoricalSub','ciDiscount','ciDiscountSub','ciTrend','ciCrypto','ciCryptoSub'].forEach(id=>{const el=$(id);if(el)el.textContent='—'});if($('ciStatus'))$('ciStatus').textContent=state.lang==='fa'?'در انتظار انتخاب کالکشن':'Select a collection';if($('ciNarrative'))$('ciNarrative').textContent=state.lang==='fa'?'پس از انتخاب کالکشن، شاخص‌های بازار در این بخش نمایش داده می‌شوند.':'Select a collection to view its market intelligence.';return}
+ if(!it){renderUxInvestmentSummary(null,null);if($('analysisRentVisual'))$('analysisRentVisual').innerHTML=renderAnalysisRentVisual(null,null);renderPlainCollectionAssessment(null,null);$('investmentRating').textContent=t('investmentPending');$('buyValueHeadline').textContent=t('investmentPending');$('investmentRentSummary').textContent=t('investmentRentUnavailableBody');$('buyValueScore').textContent='—';$('buyValueBar').style.width='0';$('investmentFactors').innerHTML='';$('investmentReason').textContent='—';$('investmentTags').innerHTML='';['ciMarketFloor','ciMarketCap','ciMarketCapSub','ciSupply','ciVolume','ciVolumeSub','ciTurnover','ciDemand','ciDemandSub','ciHistoricalRef','ciHistoricalSub','ciDiscount','ciDiscountSub','ciTrend','ciCrypto','ciCryptoSub'].forEach(id=>{const el=$(id);if(el)el.textContent='—'});if($('ciStatus'))$('ciStatus').textContent=state.lang==='fa'?'در انتظار انتخاب کالکشن':'Select a collection';if($('ciNarrative'))$('ciNarrative').textContent=state.lang==='fa'?'پس از انتخاب کالکشن، شاخص‌های بازار در این بخش نمایش داده می‌شوند.':'Select a collection to view its market intelligence.';return}
  const a=investmentAssessment(it),market=a.market,history=a.history,r=a.rent,macro=a.macro,fa=state.lang==='fa';renderPlainCollectionAssessment(a,it);
  $('investmentRating').textContent=a.label;$('investmentRating').className=a.tone;
  $('buyValueScore').textContent=a.score===null?'—':fmtNum(a.score,0);$('buyValueHeadline').textContent=a.headline;
@@ -2317,6 +2394,8 @@ async function loadNumberMarketFloor(){
  rentRender();
 }
 function rentApyFrom(daily,floor){return daily!==null&&daily>0&&floor!==null&&floor>0?(daily*365/floor)*100:null}
+function rentApyAtOccupancy(daily,floor,occupancy=.60){const gross=rentApyFrom(daily,floor);return gross===null?null:gross*clamp(Number(occupancy)||0,0,1)}
+function rentDisplayGram(value,d=2){if(value===null||value===undefined||!Number.isFinite(value))return '—';if(state.displayUnit==='USD'&&state.gramUsd>0)return usdFormat(value*state.gramUsd,d);return `${fmtNum(value,d)} ${gramUnit()}`}
 function timestampSeconds(x){let raw=x?.ts??x?.timestamp??x?.created_at??x?.rented_at??x?.event_date??x?.date_time??x?.date_ts??x?.date??null;let ts=Number(raw)||0;if(ts>1e12)ts/=1000;if(!ts&&raw!==null){const d=Date.parse(String(raw));if(Number.isFinite(d))ts=d/1000}return ts}
 function rentHistoryDailyPoints(rows,days=30){
  const cutoff=Date.now()/1000-days*86400,bins=new Map();
@@ -2399,10 +2478,23 @@ function rentRender(){
   const address=g.address||String(listings.map(x=>rentGet(x,['collection_address','collectionAddress','gift_collection_address','nft_collection_address','_collection_address'])||rentGet(x?.collection,['address','collection_address'])).find(Boolean)||'');
   const hist=address?(state.rentHistoryByCollection.get(address)||[]):[],avg7=rentHistoryWindow(hist,7),avg30=rentHistoryWindow(hist,30);
   const item=g.item||marketItems.get(slug)||[...marketItems.values()].find(it=>giftIdentity(it.name||it.slug)===slug)||null;
-  const floorUsd=null;
-  const apyNow=null,apy7=null,apy30=null,monthlyUsd=avg30.avgUsd!==null?avg30.avgUsd*30:null;
+  const marketFloor=collectionMarketDataFor(item);
+  const listingFloorGram=daily.length?Math.min(...daily):null;
+  const catalogFloorGram=listings.map(x=>rentNumber(x?._collection_floor??x?.collection_floor_gram)).find(v=>v!==null&&v>0)??null;
+  const basisGram=marketFloor?.floorGram>0?marketFloor.floorGram:(item?.latest?.price>0?item.latest.price:catalogFloorGram);
+  const activeMedianGram=daily.length?median(daily):null;
+  const rate7Gram=avg7.gramDaysCovered>=2&&avg7.medianGram>0?avg7.medianGram:listingFloorGram;
+  const rate30Gram=avg30.gramDaysCovered>=3&&avg30.medianGram>0?avg30.medianGram:listingFloorGram;
+  const apyNow=rentApyAtOccupancy(listingFloorGram,basisGram,.60);
+  const apy7=rentApyAtOccupancy(rate7Gram,basisGram,.60);
+  const apy30=rentApyAtOccupancy(rate30Gram,basisGram,.60);
+  const monthlyGram=rate30Gram!==null?rate30Gram*30*.60:null;
+  const monthlyUsd=monthlyGram!==null?rentUsdFromGram(monthlyGram):null;
+  const floorUsd=basisGram!==null?rentUsdFromGram(basisGram):null;
+  const apySource=avg30.gramDaysCovered>=3?tx('میانه روزانه قراردادهای ۳۰روزه','30-day contract median'):tx('کف آگهی‌های اجاره فعال','active rental-listing floor');
+  const basisSource=marketFloor?.floorGram>0?tx('کف چندبازاری','cross-market floor'):(item?.latest?.price>0?tx('کف TG Gifts / Fragment','TG Gifts / Fragment floor'):tx('کف ثبت‌شده در فهرست اجاره','floor from rental catalog'));
   const isLoading=!!address&&((state.rentCollectionScanning&&!state.rentHistoryByCollection.has(address))||(state.rentHistoryCollectionLoading?.has(address)||false)),historyLoaded=!!address&&state.rentHistoryByCollection.has(address);
-  rows.push({slug,name:item?.name||g.name,item,currentUsd,avg7Usd:avg7.avgUsd,avg30Usd:avg30.avgUsd,monthlyUsd,floorUsd,apyNow,apy7,apy30,sample7:avg7.usdCount,sample30:avg30.usdCount,days7:avg7.daysCovered,days30:avg30.daysCovered,listingCount:listings.length,address,isLoading,historyLoaded});
+  rows.push({slug,name:item?.name||g.name,item,currentUsd:rentUsdFromGram(activeMedianGram),avg7Usd:avg7.avgUsd,avg30Usd:avg30.avgUsd,monthlyUsd,monthlyGram,floorUsd,basisGram,basisSource,activeMedianGram,rate7Gram,rate30Gram,apyNow,apy7,apy30,apySource,sample7:avg7.usdCount,sample30:avg30.usdCount,days7:avg7.daysCovered,days30:avg30.daysCovered,listingCount:listings.length,address,isLoading,historyLoaded});
  }
  const searchRaw=(state.rentGiftSearch||'').trim(),searchTerm=giftIdentity(searchRaw);
  const visibleRows=rows.filter(r=>!searchRaw||giftIdentity(r.name).includes(searchTerm)||giftIdentity(r.slug).includes(searchTerm)||String(r.name||'').toLocaleLowerCase().includes(searchRaw.toLocaleLowerCase()));
@@ -2415,14 +2507,30 @@ function rentRender(){
   const image=r.item?`<span class="rent-collection-image">${giftImageMarkup(r.item,'',false)}</span>`:`<span class="rent-collection-image rent-collection-fallback">${escapeHTML((r.name||'?').slice(0,1).toUpperCase())}</span>`;
   const name=escapeHTML(r.name),analysisSlug=r.item?.slug||state.items.find(it=>slugify(it.name)===r.slug)?.slug||'';
   const pending=r.isLoading?loadingCell(state.rentCollectionScanning?tx('در حال بررسی آگهی‌ها','Scanning listings'):tx('در حال دریافت سابقه','Loading history')):'';
-  const historyMeta=state.rentHistoryCollectionMeta?.get(r.address)||null;const sample=r.sample30?`${fmtNum(r.sample30,0)} ${tx('قرارداد دلاری معتبر','valid USD contracts')} · ${fmtNum(r.days30,0)} ${tx('روز پوشش','covered days')}${historyMeta?.truncated?' · '+tx('سقف دریافت ۱۲۰۰ رکورد','1,200-record retrieval cap'):''}`:r.isLoading?pending:tx('بدون نمونه معتبر ۳۰روزه','No valid 30-day sample');
-  const avg7=r.avg7Usd===null?(r.isLoading?pending:tx('داده کافی نیست','Insufficient data')):usdFormat(r.avg7Usd,3);
-  const avg30=r.avg30Usd===null?(r.isLoading?pending:tx('داده کافی نیست','Insufficient data')):usdFormat(r.avg30Usd,3);
-  const monthly=r.monthlyUsd===null?(r.isLoading?pending:tx('قابل برآورد نیست','Cannot estimate')):usdFormat(r.monthlyUsd,2);
-  const current=r.currentUsd===null?'—':usdFormat(r.currentUsd,3);
-  const listingNote=r.listingCount?`${fmtNum(r.listingCount,0)} ${tx('آگهی فعال','active listings')}`:tx('بدون آگهی فعال','No active listings');
-  return `<tr class="rent-collection-row ${analysisSlug?'is-clickable':''}" ${analysisSlug?`data-collection-slug="${escapeHTML(analysisSlug)}" tabindex="0" role="button" aria-label="${tx('تحلیل','Analyze')} ${name}"`:''}><td><div class="rent-collection-cell">${image}<span class="rent-collection-title"><b>${name}</b><small>${listingNote} · ${r.isLoading?(state.rentCollectionScanning?tx('در حال بررسی آگهی‌ها','Scanning listings'):tx('در حال دریافت تاریخچه','Loading history')):r.historyLoaded?tx('تاریخچه بررسی شد','History checked'):tx('در صف دریافت','Queued')}${analysisSlug?' · '+tx('مشاهده تحلیل','View analysis')+' ↗':''}</small></span></div></td><td class="mono">${current}</td><td class="mono">${avg7}</td><td class="mono">${avg30}</td><td class="mono">${monthly}</td><td><span class="rent-sample">${sample}</span></td></tr>`;
- }).join('')||(state.rentLoading?`<tr><td colspan="6"><span class="inline-loading"><i class="spinner"></i> ${tx('در حال دریافت فهرست کالکشن‌ها…','Loading collection directory…')}</span></td></tr>`:searchTerm?`<tr><td colspan="6">${tx('کالکشنی با این نام در فهرست بازار پیدا نشد.','No collection with this name was found in the market directory.')}</td></tr>`:`<tr><td colspan="6">${tx('فهرست کالکشن‌ها هنوز دریافت نشده است.','The collection directory has not loaded yet.')}</td></tr>`);
+  const sample=r.sample30?`${fmtNum(r.sample30,0)} ${tx('نمونه معتبر','valid samples')} · ${fmtNum(r.days30,0)} ${tx('روز پوشش','covered days')}`:r.isLoading?pending:tx('تاریخچه کافی نیست','Limited history');
+  const apy=r.apy30===null? '—':formatPercent(r.apy30,1);
+  const apyAngle=r.apy30===null?0:Math.max(0,Math.min(100,r.apy30))*3.6;
+  const tone=r.apy30===null?'muted':r.apy30>=30?'positive':r.apy30>=12?'neutral':'negative';
+  const basis=r.basisGram===null?tx('ناموجود','Unavailable'):rentDisplayGram(r.basisGram,2);
+  const daily=r.rate30Gram===null?tx('داده کافی نیست','Insufficient data'):rentDisplayGram(r.rate30Gram,4);
+  const monthly=r.monthlyGram===null?tx('قابل برآورد نیست','Not available'):rentDisplayGram(r.monthlyGram,2);
+  const rateSource=r.apySource||tx('منبع نرخ نامشخص','Rate source unavailable');
+  const clickAttrs=analysisSlug?`data-collection-slug="${escapeHTML(analysisSlug)}" tabindex="0" role="button" aria-label="${tx('تحلیل کالکشن','Analyze collection')} ${name}"`:'aria-disabled="true"';
+  const listingNote=r.listingCount?`${fmtNum(r.listingCount,0)} ${tx('آگهی فعال','active listings')}`:tx('آگهی فعال ثبت نشده','No active listings');
+  return `<article class="rent-collection-card ${analysisSlug?'is-clickable':''}" ${clickAttrs} data-rent-name="${name}" data-rent-apy="${escapeHTML(apy)}" data-rent-floor="${escapeHTML(basis)}" data-rent-daily="${escapeHTML(daily)}" data-rent-monthly="${escapeHTML(monthly)}" data-rent-source="${escapeHTML(rateSource)}" title="${tx('بازده سالانه ساده با فرض اشغال ۶۰٪','Simple annualized yield at 60% occupancy')}">
+   <div class="rent-card-head">${image}<span class="rent-card-identity"><b class="rent-card-name">${name}</b><small>${listingNote} <i>·</i> ${escapeHTML(sample)}</small></span><span class="rent-card-open" aria-hidden="true">↗</span></div>
+   <div class="rent-card-yield tone-${tone}">
+    <div class="rent-apy-ring ${tone}" style="--rent-apy-angle:${apyAngle}deg"><span><b>${apy}</b><small>APY</small></span></div>
+    <div class="rent-card-yield-copy"><span class="rent-card-overline">${tx('بازده ناخالص تخمینی','ESTIMATED GROSS YIELD')}</span><b>${tx('با فرض اشغال ۶۰٪','60% occupancy assumption')}</b><small>${r.apy30===null?tx('برای محاسبه، کف خرید و نرخ اجاره معتبر لازم است.','A valid purchase floor and rental rate are required.'):`${escapeHTML(rateSource)} · ${escapeHTML(r.basisSource||'')}`}</small></div>
+   </div>
+   <div class="rent-card-stat-grid">
+    <div class="rent-card-stat"><small>${tx('کف خرید','BUY FLOOR')}</small><b data-rentmetric="floor">${basis}</b></div>
+    <div class="rent-card-stat"><small>${tx('نرخ اجاره روزانه','DAILY RENT')}</small><b data-rentmetric="daily">${daily}</b></div>
+    <div class="rent-card-stat"><small>${tx('درآمد ماهانه فرضی','EST. MONTHLY INCOME')}</small><b data-rentmetric="monthly">${monthly}</b></div>
+   </div>
+   <div class="rent-card-foot"><span>${r.apy30===null?tx('بازده فعلاً قابل محاسبه نیست','Yield unavailable'):tx('بازده ساده · ناخالص · پیش از کارمزد','Simple gross yield · before fees')}</span><strong>${analysisSlug?tx('مشاهده تحلیل','VIEW ANALYSIS')+' ↗':tx('اطلاعات محدود','LIMITED DATA')}</strong></div>
+  </article>`;
+ }).join('')||(state.rentLoading?`<div class="rent-grid-state"><i class="spinner"></i>${tx('در حال دریافت فهرست کالکشن‌ها…','Loading collection directory…')}</div>`:searchTerm?`<div class="rent-grid-state">${tx('کالکشنی با این نام در فهرست بازار پیدا نشد.','No collection with this name was found in the market directory.')}</div>`:`<div class="rent-grid-state">${tx('فهرست کالکشن‌ها هنوز دریافت نشده است.','The collection directory has not loaded yet.')}</div>`);
  const pager=$('rentCollectionPagination');if(pager){
   if(!visibleRows.length)pager.innerHTML='';
   else pager.innerHTML=`<button class="page-btn" data-rent-page="${Math.max(1,state.rentCollectionPage-1)}" ${state.rentCollectionPage===1?'disabled':''}>‹</button>`+Array.from({length:rentPages},(_,i)=>i+1).filter(n=>n===1||n===rentPages||Math.abs(n-state.rentCollectionPage)<=1).map((n,i,a)=>`${a[i-1]&&n-a[i-1]>1?'<span class="muted">…</span>':''}<button class="page-btn ${n===state.rentCollectionPage?'active':''}" data-rent-page="${n}">${fmtNum(n,0)}</button>`).join('')+`<button class="page-btn" data-rent-page="${Math.min(rentPages,state.rentCollectionPage+1)}" ${state.rentCollectionPage===rentPages?'disabled':''}>›</button><span class="page-range">${fmtNum(rentStart+1,0)}–${fmtNum(Math.min(rentStart+rentPageSize,visibleRows.length),0)} / ${fmtNum(visibleRows.length,0)}</span>`;
@@ -2527,7 +2635,7 @@ async function loadGiftRentHistoryByCollectionLegacy(){
  if($('rentHistoryStatus'))$('rentHistoryStatus').textContent=state.lang==='fa'?`${fmtNum(progress.done,0)} از ${fmtNum(progress.total,0)} کالکشن · ${fmtNum(progress.failed,0)} خطا · ${fmtNum(progress.truncated,0)} تاریخچه نیازمند صفحه بیشتر`:`${fmtNum(progress.done,0)} of ${fmtNum(progress.total,0)} collections · ${fmtNum(progress.failed,0)} errors · ${fmtNum(progress.truncated,0)} histories need more pages`;
 }
 async function loadMarketappRent(){
- if(state.rentLoading)return;state.rentLoading=true;state.rentError=null;setFeedStatus('Marketapp','loading');$('rentApiStatus').innerHTML=`<span class="inline-loading"><i class="spinner"></i> ${state.lang==='fa'?'دریافت شماره‌ها و فهرست کالکشن‌ها…':'Loading numbers and collection directory…'}</span>`;$('rentApiStatus').className='pill';$('rentSummaryRows').innerHTML=`<tr><td colspan="6"><span class="inline-loading"><i class="spinner"></i> ${state.lang==='fa'?'در حال دریافت شماره‌ها…':'Loading number listings…'}</span></td></tr>`;
+ if(state.rentLoading)return;state.rentLoading=true;state.rentError=null;setFeedStatus('Marketapp','loading');$('rentApiStatus').innerHTML=`<span class="inline-loading"><i class="spinner"></i> ${state.lang==='fa'?'دریافت شماره‌ها و فهرست کالکشن‌ها…':'Loading numbers and collection directory…'}</span>`;$('rentApiStatus').className='pill';$('rentSummaryRows').innerHTML=`<div class="rent-grid-state"><i class="spinner"></i>${state.lang==='fa'?'در حال دریافت شماره‌ها…':'Loading number listings…'}</div>`;
  const parsePayload=async(response,label)=>{const raw=await response.text();let payload;try{payload=JSON.parse(raw)}catch{throw new Error(`${label}: پاسخ JSON نامعتبر · HTTP ${response.status}`)}if(!response.ok)throw new Error(`${label}: HTTP ${response.status} · ${payload.error||'proxy_error'}`);return payload};
  const getRows=payload=>{if(Array.isArray(payload))return payload;const candidates=[payload?.items,payload?.results,payload?.listings,payload?.data?.items,payload?.data?.results,payload?.data?.listings,payload?.data?.data,payload?.data,payload?.collections,payload?.result];for(const v of candidates)if(Array.isArray(v))return v;if(payload&&typeof payload==='object'){const nested=payload.data&&typeof payload.data==='object'?payload.data:payload;const vals=Object.values(nested);if(vals.length&&vals.every(v=>v&&typeof v==='object'))return vals}return []};
  const pause=ms=>new Promise(resolve=>setTimeout(resolve,ms));
@@ -2600,13 +2708,13 @@ $('languageSwitch').addEventListener('click',e=>{const b=e.target.closest('butto
 
 $('rentRefreshBtn').addEventListener('click',()=>{loadMarketappRent();loadNumberMarketFloor();});
 $('rentSummaryRows').addEventListener('click',e=>{
- const row=e.target.closest('tr[data-collection-slug]');
+ const row=e.target.closest('[data-collection-slug]');
  if(!row)return;
  selectGift(row.dataset.collectionSlug);
 });
 $('rentSummaryRows').addEventListener('keydown',e=>{
  if(e.key!=='Enter'&&e.key!==' ')return;
- const row=e.target.closest('tr[data-collection-slug]');
+ const row=e.target.closest('[data-collection-slug]');
  if(!row)return;
  e.preventDefault();
  selectGift(row.dataset.collectionSlug);
@@ -2619,7 +2727,7 @@ $('systemClearErrors').addEventListener('click',()=>{state.apiErrors=[];renderSy
 
 
 
-// GIFT INTEL 1.7.0 — presentation-only decision layer and progressive disclosure.
+// GIFT INTEL 1.8.0 — Award UI, collection rent yield cards and analysis rent visual.
 function renderUxInvestmentSummary(a,it){
  const pill=$('uxBuyTone'),title=$('uxBuyTitle'),summary=$('uxBuySummary'),confidence=$('uxBuyConfidence'),card=$('uxInvestmentSummary');
  if(!pill||!title||!summary||!confidence)return;
@@ -2633,6 +2741,19 @@ function renderUxInvestmentSummary(a,it){
  if(card)card.className=`ux-investment-summary tone-${tone}`;pill.textContent=label;pill.className=`ux-decision-pill ${tone}`;title.textContent=a.headline||label;summary.textContent=copy;
  const c=a.confidence??0,conf=c>=75?tx('زیاد','High'):c>=50?tx('متوسط','Moderate'):tx('محدود','Limited');
  confidence.textContent=tx(`اطمینان داده: ${conf}` ,`Data confidence: ${conf}`);
+ const rentVisual=$('analysisRentVisual');if(rentVisual)rentVisual.innerHTML=renderAnalysisRentVisual(a.rent,it);
+}
+function renderAnalysisRentVisual(rent,it){
+ const fa=state.lang==='fa',tx=(f,e)=>fa?f:e;
+ if(!rent||rent.apy60===null||rent.basisGram===null||rent.dailyRentGram===null){
+  return `<section class=\"analysis-rent-card is-unavailable\"><div class=\"analysis-rent-head\"><span class=\"analysis-rent-icon\">↗</span><div><b>${tx('بازده اجاره کالکشن','Collection rental yield')}</b><small>${tx('در انتظار مبنای معتبر','Awaiting a valid basis')}</small></div><span class=\"analysis-rent-state\">${tx('داده ناکافی','LIMITED DATA')}</span></div><div class=\"analysis-rent-empty\"><b>${tx('فعلاً قابل محاسبه نیست','Not available yet')}</b><span>${tx('برای برآورد، کف خرید کالکشن و نرخ روزانه معتبر اجاره لازم است. نبود داده به معنی بازده صفر نیست.','A valid collection purchase floor and daily rent rate are required. Missing data does not mean zero yield.')}</span></div></section>`;
+ }
+ const apy=rent.apy60,angle=Math.max(0,Math.min(100,apy))*3.6,tone=apy>=30?'positive':apy>=12?'neutral':'negative';
+ const monthly=rent.dailyRentGram*30*.60;
+ const source=rent.rentSource==='Marketapp · 30-day daily medians'?tx('میانه تاریخچه ۳۰روزه Marketapp','Marketapp 30-day median'):tx('میانه آگهی‌های فعال Marketapp','Marketapp active-listing median');
+ const payback=rent.payback60!==null&&Number.isFinite(rent.payback60)?`${fmtNum(rent.payback60,1)} ${tx('سال','years')}`:'—';
+ const confidence=rent.confidence==='medium'?tx('تاریخچه مناسب','Good history'):rent.confidence==='low'?tx('نمونه محدود','Limited sample'):tx('اطمینان پایین','Low confidence');
+ return `<section class=\"analysis-rent-card tone-${tone}\"><div class=\"analysis-rent-head\"><span class=\"analysis-rent-icon\">↗</span><div><b>${tx('بازده اجاره کالکشن','Collection rental yield')}</b><small>${tx('بازده ساده و ناخالص · اشغال ۶۰٪','SIMPLE GROSS YIELD · 60% OCCUPANCY')}</small></div><span class=\"analysis-rent-state ${tone}\">${confidence}</span></div><div class=\"analysis-rent-main\"><div class=\"analysis-rent-copy\"><span>${tx('بازده سالانه سادهٔ تخمینی','ESTIMATED SIMPLE ANNUAL YIELD')}</span><strong>${formatPercent(apy,1)}</strong><small>${tx('نسبت نرخ اجاره به کف خرید؛ با فرض ثابت‌ماندن نرخ','Rent-to-floor ratio, assuming the rate remains stable')}</small></div><div class=\"analysis-rent-ring\" style=\"--analysis-rent-angle:${angle}deg\"><span><b>${formatPercent(apy,1)}</b><small>APY</small></span></div></div><div class=\"analysis-rent-stats\"><div><small>${tx('نرخ اجاره روزانه','DAILY RENT')}</small><b>${formatMarketGram(rent.dailyRentGram,4)}</b></div><div><small>${tx('کف خرید','PURCHASE FLOOR')}</small><b>${formatMarketGram(rent.basisGram,2)}</b></div><div><small>${tx('درآمد ماهانه فرضی','EST. MONTHLY')}</small><b>${formatMarketGram(monthly,2)}</b></div></div><div class=\"analysis-rent-occupancy\"><div><span>${tx('فرض اشغال','OCCUPANCY ASSUMPTION')}</span><b>۶۰٪</b></div><div class=\"analysis-rent-track\"><i></i></div></div><div class=\"analysis-rent-foot\"><span>${escapeHTML(source)} · ${fmtNum(rent.listings||0,0)} ${tx('آگهی فعال','active listings')}</span><span>${tx('بازگشت ساده','Simple payback')}: ${payback}</span></div><div class="analysis-rent-foot"><span>${tx('بازده ساده است؛ مرکب نیست و درآمد دوباره سرمایه‌گذاری‌شده فرض نمی‌شود.','Simple annualized yield; not compounded and assumes no reinvestment.')}</span></div></section>`;
 }
 function uxModalOpen(title,html){
  const modal=$('uxInfoModal'),heading=$('uxModalTitle'),body=$('uxModalBody');if(!modal||!heading||!body)return;
@@ -2676,7 +2797,7 @@ function uxOpenInfo(kind){
   const market=a.market||{},history=a.history||{},rent=a.rent||{};
   const metrics=[uxMetric(tx('قیمت فعلی','Current floor'),formatFloor(it.latest.price,2,it.latest.date)),uxMetric(tx('مرجع تاریخی کف','Historical reference'),history.reference!==null?formatMarketGram(history.reference,2):'—'),uxMetric(tx('تقاضا','Demand'),a.demandScore===null?'—':`${fmtNum(a.demandScore,0)}/100`),uxMetric(tx('بازده اجاره ناخالص · سناریوی ۶۰٪','Gross rental yield · 60% case'),rent.apy60===null?'—':formatPercent(rent.apy60,1)),uxMetric(tx('مارکت‌کپ مرجع','Reference market cap'),market.marketCapGram>0?formatMarketGram(market.marketCapGram,0):'—'),uxMetric(tx('اطمینان داده','Data confidence'),conf)].join('');
   const warning=tx('این ارزیابی یک ابزار غربالگری نسبی است؛ نه توصیه مالی، ارزش ذاتی یا احتمال سود. اجاره بر اساس اشغال فرضی و پیش از کارمزد و مالیات محاسبه می‌شود. شاخص‌های ناموجود از امتیاز حذف می‌شوند و اطمینان داده را کاهش می‌دهند.','This is a relative screening tool, not financial advice, intrinsic value or probability of profit. Rental yield uses an assumed occupancy rate before fees and taxes. Missing factors are excluded from the score and reduce data confidence.');
-  uxModalOpen(tx(`ارزیابی خرید · ${it.name}`,`Purchase view · ${it.name}`),`<div class="ux-modal-verdict"><span class="ux-decision-pill ${tone}">${escapeHTML(label)}</span><strong>${escapeHTML(a.headline||label)}</strong><p>${escapeHTML($('uxBuySummary')?.textContent||'')}</p></div><p class="ux-modal-lead">${tx('شاخص‌های اصلی در یک نگاه','Key factors at a glance')}</p><div class="ux-modal-grid">${metrics}</div>${uxAccordion(tx('چه شاخص‌هایی در نتیجه نقش دارند؟','Which factors shape the result?'),`<ul class="ux-modal-list">${factorRows}</ul>`,true)}${uxAccordion(tx('تفسیر داده‌های این کالکشن','Collection-specific interpretation'),`<ul class="ux-modal-list">${reasons}</ul>`)}${uxAccordion(tx('محدودیت‌ها و فرض‌ها','Limitations and assumptions'),`<p>${escapeHTML(warning)}</p><p>${escapeHTML(a.demandIsProxy?tx('شاخص تقاضا در این کالکشن جانشین مبتنی بر روند کف است و تعداد فروش واقعی نیست.','Demand for this collection is a floor-trend proxy, not actual sales volume.'):tx('شاخص تقاضا در صورت وجود از منبع منتشرشده یا تاریخچه فروش دریافت می‌شود.','Demand, when available, comes from the published feed or observed sales history.'))}</p>`)}`);
+  uxModalOpen(tx(`ارزیابی خرید · ${it.name}`,`Purchase view · ${it.name}`),`<div class="ux-modal-verdict"><span class="ux-decision-pill ${tone}">${escapeHTML(label)}</span><strong>${escapeHTML(a.headline||label)}</strong><p>${escapeHTML($('uxBuySummary')?.textContent||'')}</p></div>${renderAnalysisRentVisual(rent,it)}<p class="ux-modal-lead">${tx('شاخص‌های اصلی در یک نگاه','Key factors at a glance')}</p><div class="ux-modal-grid">${metrics}</div>${uxAccordion(tx('چه شاخص‌هایی در نتیجه نقش دارند؟','Which factors shape the result?'),`<ul class="ux-modal-list">${factorRows}</ul>`,true)}${uxAccordion(tx('تفسیر داده‌های این کالکشن','Collection-specific interpretation'),`<ul class="ux-modal-list">${reasons}</ul>`)}${uxAccordion(tx('محدودیت‌ها و فرض‌ها','Limitations and assumptions'),`<p>${escapeHTML(warning)}</p><p>${escapeHTML(a.demandIsProxy?tx('شاخص تقاضا در این کالکشن جانشین مبتنی بر روند کف است و تعداد فروش واقعی نیست.','Demand for this collection is a floor-trend proxy, not actual sales volume.'):tx('شاخص تقاضا در صورت وجود از منبع منتشرشده یا تاریخچه فروش دریافت می‌شود.','Demand, when available, comes from the published feed or observed sales history.'))}</p>`)}`);
   return;
  }
  if(kind==='analysis'){
@@ -2693,9 +2814,10 @@ function uxOpenInfo(kind){
   return;
  }
  if(kind==='rent-gifts'){
-  const rows=[...($('rentSummaryRows')?.querySelectorAll('tr')||[])].map(row=>[...row.cells].map(cell=>cell.textContent.trim()));
-  const details=rows.filter(cells=>cells.length>1).map(cells=>`<li><b>${escapeHTML(cells[0]||'—')}</b><p>${tx('اجاره فعلی','Current rent')}: ${escapeHTML(cells[1]||'—')} · ${tx('میانه ۷روزه','7-day median')}: ${escapeHTML(cells[2]||'—')} · ${tx('میانه ۳۰روزه','30-day median')}: ${escapeHTML(cells[3]||'—')}</p><p>${tx('درآمد ماهانه','Monthly income')}: ${escapeHTML(cells[4]||'—')} · ${tx('نمونه‌ها','Samples')}: ${escapeHTML(cells[5]||'—')}</p></li>`).join('');
-  uxModalOpen(tx('راهنمای داده اجاره گیفت‌ها','Gift rental data guide'),`<p class="ux-modal-lead">${tx('در جدول اصلی فقط نرخ فعلی و میانه ۳۰روزه نمایش داده می‌شود. در این پنجره می‌توانی جزئیات بیشتری از ردیف‌های همین صفحه را ببینی.','The main table shows only the current rate and 30-day median. This panel reveals more detail for the rows currently on screen.')}</p><p>${tx('APY کالکشن‌های گیفت نمایش داده نمی‌شود، چون برای آن به مبنای خرید معتبر و هم‌سطح با خود کالکشن نیاز است. نرخ اجاره به‌تنهایی برای محاسبه بازده کافی نیست. نبود داده معتبر هم به معنی بازده صفر نیست.','Gift collection APY is not shown because it requires a valid purchase basis matched to the collection. A rental rate alone is not enough to calculate yield. Missing data also does not mean zero yield.')}</p>${uxAccordion(tx('جزئیات ردیف‌های این صفحه','Details for rows on this page'),`<ul class="ux-modal-list">${details||`<li>${tx('داده‌ای برای نمایش موجود نیست.','No data available.')}</li>`}</ul>`,true)}`);
+  const cards=[...($('rentSummaryRows')?.querySelectorAll('.rent-collection-card')||[])];
+  const details=cards.map(card=>{const pick=k=>card.querySelector(`[data-rentmetric=\"${k}\"]`)?.textContent?.trim()||'—';const name=card.querySelector('.rent-card-name')?.textContent?.trim()||'—';const apy=card.dataset.rentApy||'—';const source=card.dataset.rentSource||'';return `<li><b>${escapeHTML(name)}</b><div class=\"ux-modal-grid\">${uxMetric(tx('APY تخمینی · اشغال ۶۰٪','Estimated APY · 60% occupancy'),apy)}${uxMetric(tx('کف خرید','Purchase floor'),pick('floor'))}${uxMetric(tx('نرخ اجاره روزانه مبنا','Daily rent basis'),pick('daily'))}${uxMetric(tx('درآمد ماهانه فرضی','Estimated monthly income'),pick('monthly'))}</div><small>${escapeHTML(source)}</small></li>`}).join('');
+  const formula=tx('بازده سالانه ساده = (نرخ اجاره روزانه × ۳۶۵ × ۰٫۶ ÷ کف خرید کالکشن) × ۱۰۰. نرخ اجاره و کف خرید هر دو در واحد گرام محاسبه می‌شوند؛ بنابراین تبدیل ارز روی نسبت اثر نمی‌گذارد. در صورت وجود حداقل ۳ روز پوشش، میانه تاریخچه ۳۰روزه مبناست؛ در غیر این صورت کف آگهی‌های اجاره فعال استفاده می‌شود. این عدد سود مرکب نیست.','Simple annualized yield = (daily rent × 365 × 0.60 ÷ collection purchase floor) × 100. Rent and purchase floor are both measured in GRAM, so FX conversion does not affect the ratio. With at least 3 covered days, the 30-day historical median is used; otherwise the cheapest active rental listing is used. This is not compounded yield.');
+  uxModalOpen(tx('جزئیات بازده اجاره کالکشن‌ها','Collection rental yield details'),`<p class=\"ux-modal-lead\">${tx('اعداد اصلی هر کارت خلاصه شده‌اند؛ اینجا می‌توانی مبنای خرید، نرخ اجاره و فرض‌های بازده را دقیق‌تر ببینی.','Each card contains the key figures; this panel explains the purchase basis, rent rate and yield assumptions.')}</p>${uxAccordion(tx('روش محاسبه APY با اشغال ۶۰٪','How 60% occupancy APY is calculated'),`<p>${escapeHTML(formula)}</p><p>${tx('این عدد بازده سالانه ساده و ناخالص است، نه APY مرکب؛ فرض می‌کند نرخ روزانه ثابت بماند و درآمد دوباره سرمایه‌گذاری نشود. کارمزد مارکت، انتقال، مالیات، ریسک قرارداد و افت قیمت خرید نیز کسر نشده‌اند. درآمد ماهانه تضمین‌شده نیست.','This is a simple gross annualized yield, not compounded APY. It assumes a stable daily rate and no reinvestment. Marketplace and transfer fees, taxes, contract risk and purchase-price depreciation are excluded. Monthly income is not guaranteed.')}</p>`,true)}${uxAccordion(tx('جزئیات کالکشن‌های همین صفحه','Collections on this page'),`<ul class=\"ux-modal-list\">${details||`<li>${tx('هنوز کارتی برای نمایش وجود ندارد.','No collection cards are available yet.')}</li>`}</ul>`)}`);
   return;
  }
  if(kind==='system-guide'){
