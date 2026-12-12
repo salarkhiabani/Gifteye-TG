@@ -592,7 +592,7 @@ async function loadMarketappRent(){
  async function fetchAll(path, extra=''){
   let cursor=null, all=[], pages=0;const seenCursors=new Set();
   do{
-   const q=new URLSearchParams({limit:'100',sort_by:'price_per_day'});
+   const q=new URLSearchParams({limit:'25',sort_by:'price_per_day'});
    if(extra) for(const [k,v] of new URLSearchParams(extra)) q.set(k,v);
    if(cursor) q.set('cursor',cursor);
    const response=await fetch(`${MARKETAPP_PROXY}${path}?${q.toString()}`,{method:'GET',headers:{'Accept':'application/json'}});
@@ -603,7 +603,7 @@ async function loadMarketappRent(){
    if(Array.isArray(rows)) all.push(...rows);
    const next=payload.next_cursor||payload.nextCursor||payload.cursor||payload.pagination?.next_cursor||null;
    pages++;
-   if(!next||seenCursors.has(next)) break;
+   if(!next||seenCursors.has(next)||pages>=3) break;
    seenCursors.add(next);cursor=next;
   }while(cursor);
   return all;
