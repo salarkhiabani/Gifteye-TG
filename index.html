@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<title>GIFT//INTEL — Telegram NFT Intelligence · 1.6.1 Runtime Guard</title>
+<title>GIFT//INTEL — Telegram NFT Intelligence · 1.6.2 Runtime Guard</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
 :root{color-scheme:dark;--bg:#070b14;--bg2:#0a1020;--panel:#0d1525;--panel2:#101b2e;--line:rgba(143,169,207,.14);--line2:rgba(143,169,207,.24);--text:#eaf1ff;--muted:#7f91ac;--blue:#5ca7ff;--cyan:#4ce1d2;--gold:#e7c77b;--green:#4ed6a3;--red:#ff7187;--shadow:0 18px 55px rgba(0,0,0,.28);--radius:18px;--mono:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;--sans:Vazirmatn,Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
@@ -1031,7 +1031,23 @@ function canonicalGiftName(s){return giftIdentity(s)==='plushpepe'?'Plush Pepe':
 function slugify(s){return giftIdentity(s).slice(0,80)}
 function parseFloorRows(rows,source){const out=[];for(const r of rows){const date=r.date||r.day||r.snapshot_date||r.observed_at;const rawSlug=r.collection_slug||r.slug||r.collection||r.collection_name||r.name||r.title;const slug=slugify(rawSlug);const price=num(r.floor_gram??r.floor??r.price_gram??r.floor_price??r.price);if(!slug||!date||!price||price<=0)continue;const sales=num(r.recent_sales??r.sales??r.sales_count??r.sale_count);const rawName=r.collection_name||r.name||r.title||String(rawSlug).replace(/[-_]/g,' ');out.push({slug,name:canonicalGiftName(rawName),date:String(date).slice(0,10),price,sales,source})}return out}
 function parseFloorJsonRows(obj,source='TG Gifts JSON'){const out=[];const collections=obj?.collections&&typeof obj.collections==='object'?obj.collections:{};for(const [slugRaw,c] of Object.entries(collections)){const slug=slugify(slugRaw),name=canonicalGiftName(c?.name||slugRaw),days=Array.isArray(c?.days)?c.days:[];for(const d of days){const date=String(Array.isArray(d)?d[0]:(d?.date||d?.day||'')).slice(0,10),price=num(Array.isArray(d)?d[1]:(d?.floor_gram??d?.floor??d?.price));const sales=num(Array.isArray(d)?d[2]:(d?.recent_sales??d?.sales));if(slug&&/^\d{4}-\d{2}-\d{2}$/.test(date)&&price!==null&&price>0)out.push({slug,name,date,price,sales,source})}}return out}
-function normalizeDemand(obj){const map=new Map();const visit=(v,key='')=>{if(Array.isArray(v)){v.forEach(x=>visit(x,key));return}if(!v||typeof v!=='object')return;const slug=slugify(v.collection_slug||v.slug||v.collection||v.handle||v.name||key);const score=num(v.demand_score??v.score??v.demand??v.hunt_score);const sales=num(v.sales_per_day??v.sales_per_24h??v.sales_day??v.sales_per_day_72h);if(slug&&score!==null)map.set(slug,{score:clamp(score,0,100),sales});for(const [k,x] of Object.entries(v)){if(x&&typeof x==='object')visit(x,k)}};visit(obj);return map}
+function normalizeDemand(obj){
+ const map=new Map(),seen=new WeakSet(),stack=[{value:obj,key:'',depth:0}];let visited=0;
+ while(stack.length&&visited<50000){
+  const current=stack.pop(),v=current?.value,key=current?.key||'',depth=current?.depth||0;
+  if(!v||typeof v!=='object'||seen.has(v)||depth>48)continue;
+  seen.add(v);visited++;
+  if(!Array.isArray(v)){
+   const slug=slugify(v.collection_slug||v.slug||v.collection||v.handle||v.name||key);
+   const score=num(v.demand_score??v.score??v.demand??v.hunt_score);
+   const sales=num(v.sales_per_day??v.sales_per_24h??v.sales_day??v.sales_per_day_72h);
+   if(slug&&score!==null)map.set(slug,{score:clamp(score,0,100),sales});
+  }
+  const entries=Array.isArray(v)?v.map(x=>['',x]):Object.entries(v);
+  for(let i=entries.length-1;i>=0;i--){const [k,x]=entries[i];if(x&&typeof x==='object'&&!seen.has(x))stack.push({value:x,key:k||key,depth:depth+1});}
+ }
+ return map;
+}
 function pctRatio(v){const n=num(v);return n===null?null:n/100}
 function normalizeIndex(obj){
  if(!obj||typeof obj!=='object')return null;const latest=obj.latest||obj.current||{};
