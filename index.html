@@ -1011,179 +1011,100 @@ async function fetchCrypto(){
 }
 function loadIndexMetric(obj){const idx=normalizeIndex(obj);if(idx)state.index=idx}
 function normalizeModelRows(obj){
- const out=[],seenRows=new Set(),seenObjects=new WeakSet();
- const dateRe=/^\d{4}-\d{2}-\d{2}$/;
- const fields=Array.isArray(obj?.fields)?obj.fields:(Array.isArray(obj?.columns)?obj.columns:null);
- const toRow=(raw,columns)=>{
-  if(Array.isArray(raw)&&Array.isArray(columns)){
-   const row={};for(let i=0;i<columns.length;i++)row[String(columns[i]).trim()]=raw[i];return row;
-  }
-  return raw&&typeof raw==='object'&&!Array.isArray(raw)?raw:null;
+ // TG Gifts models-daily.json has a fixed, nested schema:
+ // collections -> collection slug -> models -> model -> days
+ // Each day is [date, floor_gram, buy_now_listings].
+ // Parse that schema directly: no recursive tree walk, no Object.entries()
+ // over every observation, and never confuse model.slug with collection slug.
+ const out=[];
+ const validDate=value=>{
+  let s=String(value??'').trim().slice(0,10);
+  if(/^\d{4}-\d{2}-\d{2}$/.test(s))return s;
+  // Tolerate date strings printed without the second separator.
+  const compact=s.match(/^(\d{4})-(\d{2})(\d{2})$/);
+  if(compact)return `${compact[1]}-${compact[2]}-${compact[3]}`;
+  return '';
  };
- const add=(raw,ctx)=>{
-  const row=raw||{};
-  // In the nested TG Gifts schema, ctx.collectionSlug is authoritative.
-  // A model's own `slug` must never be mistaken for its collection slug.
-  const slug=slugify(
-   row.collection_slug||row.collectionSlug||
-   ctx.collectionSlug||
-   row.gift_slug||row.giftSlug||
-   row.collection_id||row.collectionId||
-   (!ctx.model ? row.slug : '')||
-   ctx.slug||''
-  );
-  const collectionName=String(
-   row.collection_name||row.collectionName||
-   row.gift_name||row.giftName||
-   ctx.collectionName||''
-  );
-  const model=String(
-   row.model||row.model_name||row.modelName||
-   row.variant||row.model_title||row.modelTitle||
-   row.attribute||ctx.model||''
-  ).trim();
-  const rawDate=row.date||row.day||row.snapshot_date||
-   row.snapshotDate||row.timestamp||ctx.date||'';
-  const date=String(rawDate).slice(0,10);
-  const floor=num(
-   row.floor_gram??row.floorGram??
-   row.model_floor_gram??row.modelFloorGram??
-   row.floor_price_gram??row.floorPriceGram??
-   row.floor_price??row.floorPrice??
-   row.floor??row.price_gram??row.priceGram
-  );
-  if(!slug||!model||!dateRe.test(date)||floor===null||floor<=0)return;
-  const key=[slug,normalizeGiftName(model),date].join('|');
-  if(seenRows.has(key))return;
-  seenRows.add(key);
+ const toNumber=value=>{
+  if(value===null||value===undefined||value==='')return null;
+  const n=Number(String(value).replace(/,/g,'').trim());
+  return Number.isFinite(n)?n:null;
+ };
+ const addDay=(collectionSlug,collectionName,modelName,model,day)=>{
+  let date='',floor=null,listings=null,thin=false;
+  if(Array.isArray(day)){
+   date=validDate(day[0]);
+   floor=toNumber(day[1]);
+   listings=toNumber(day[2]);
+  }else if(day&&typeof day==='object'){
+   date=validDate(day.date||day.day||day.snapshot_date||day.timestamp);
+   floor=toNumber(day.floor_gram??day.floorGram??day.floor_price??day.floorPrice??day.floor);
+   listings=toNumber(day.buy_now_listings??day.buyNowListings??day.listings??day.count);
+   thin=day.thin===true||day.thin===1||day.thin==='1'||String(day.thin||'').toLowerCase()==='true';
+  }
+  if(!date||floor===null||floor<=0)return;
   out.push({
-   slug,collectionName,model,date,floor,
-   rarity:num(row.rarity_permille??row.rarityPermille??row.rarity),
-   listings:num(row.buy_now_listings??row.buyNowListings??row.listings??row.count),
-   thin:(row.thin===true||String(row.thin||'').trim().toLowerCase()==='true'||row.thin===1||row.thin==='1')
+   slug:collectionSlug,
+   collectionName,
+   model:modelName,
+   modelSlug:slugify(model?.slug||modelName),
+   date,
+   floor,
+   rarity:num(model?.rarity_permille??model?.rarityPermille??model?.rarity),
+   listings,
+   thin:thin||model?.thin===true
   });
  };
- if(obj&&typeof obj==='object'&&Array.isArray(obj.rows)&&fields){
-  for(const item of obj.rows){const row=toRow(item,fields);if(row)add(row,{});}
- }
- const stack=[{node:obj,ctx:{},key:'',depth:0}];
- let visited=0;
- const MAX_NODES=300000,MAX_DEPTH=80;
- while(stack.length&&visited<MAX_NODES){
-  const entry=stack.pop(),node=entry.node;visited++;
-  if(node===null||node===undefined||typeof node!=='object')continue;
-  if(entry.depth>MAX_DEPTH||seenObjects.has(node))continue;
-  seenObjects.add(node);
-  const local={...entry.ctx};
-  if(dateRe.test(String(entry.key)))local.date=String(entry.key);
 
-  if(Array.isArray(node)){
-   for(let i=node.length-1;i>=0;i--){
-    const item=node[i];
-    // TG Gifts days are compact tuples: [date, floor_gram, buy_now_listings].
-    const row=toRow(item,fields);
-    if(row)add(row,local);
-    else if(item&&typeof item==='object'){
-     stack.push({node:item,ctx:local,key:'',depth:entry.depth+1});
+ const collections=obj&&typeof obj==='object'?obj.collections:null;
+ if(collections&&typeof collections==='object'&&!Array.isArray(collections)){
+  for(const [collectionKey,collection] of Object.entries(collections)){
+   if(!collection||typeof collection!=='object')continue;
+   const collectionSlug=slugify(collectionKey);
+   const collectionName=String(collection.name||collection.title||collectionKey);
+   const models=collection.models;
+   if(!models||typeof models!=='object')continue;
+   for(const [modelKey,model] of Object.entries(models)){
+    if(!model||typeof model!=='object')continue;
+    const modelName=String(model.name||model.title||modelKey).trim();
+    const days=Array.isArray(model.days)?model.days:[];
+    for(let i=0;i<days.length;i++){
+     addDay(collectionSlug,collectionName,modelName,model,days[i]);
     }
    }
-   continue;
   }
-
-  local.date=String(
-   node.date||node.day||node.snapshot_date||
-   node.snapshotDate||local.date||''
-  ).slice(0,10);
-
-  // Collection identity comes from the collection container/key.
-  // Model-level `slug` is retained separately and cannot overwrite it.
-  const explicitCollectionSlug=
-   node.collection_slug||node.collectionSlug||
-   node.gift_slug||node.giftSlug||
-   node.collection_id||node.collectionId;
-
-  if(explicitCollectionSlug){
-   local.collectionSlug=slugify(explicitCollectionSlug);
-  } else if(!local.collectionSlug && !local.model && node.slug){
-   local.collectionSlug=slugify(node.slug);
-  }
-
-  if(node.slug && local.model){
-   local.modelSlug=slugify(node.slug);
-  }
-
-  local.collectionName=
-   node.collection_name||node.collectionName||
-   node.gift_name||node.giftName||
-   local.collectionName||node.name||'';
-
-  local.model=
-   node.model||node.model_name||node.modelName||
-   node.variant||node.model_title||node.modelTitle||
-   local.model||'';
-
-  if(
-   (node.floor_gram!==undefined||
-    node.floorGram!==undefined||
-    node.model_floor_gram!==undefined||
-    node.modelFloorGram!==undefined||
-    node.floor_price_gram!==undefined||
-    node.floorPriceGram!==undefined||
-    node.floor_price!==undefined||
-    node.floorPrice!==undefined||
-    node.floor!==undefined||
-    node.price_gram!==undefined||
-    node.priceGram!==undefined)&&local.model
-  ){
-   add(node,local);
-  }
-
-  const entries=Object.entries(node);
-  for(let i=entries.length-1;i>=0;i--){
-   const [key,value]=entries[i];
-   if(!value||typeof value!=='object')continue;
-   const child={...local};
-
-   if(['collections','by_collection','collection_data'].includes(key)&&!Array.isArray(value)){
-    const pairs=Object.entries(value);
-    for(let j=pairs.length-1;j>=0;j--){
-     const [collectionSlug,childNode]=pairs[j];
-     if(childNode&&typeof childNode==='object'){
-      stack.push({
-       node:childNode,
-       ctx:{...child,collectionSlug:slugify(collectionSlug)},
-       key:collectionSlug,
-       depth:entry.depth+1
-      });
-     }
-    }
-   } else if(['models','by_model','model_floors','variants'].includes(key)&&!Array.isArray(value)){
-    const pairs=Object.entries(value);
-    for(let j=pairs.length-1;j>=0;j--){
-     const [modelName,childNode]=pairs[j];
-     if(childNode&&typeof childNode==='object'){
-      stack.push({
-       node:childNode,
-       ctx:{...child,model:modelName},
-       key:modelName,
-       depth:entry.depth+1
-      });
-     }
-    }
-   } else {
-    stack.push({
-     node:value,
-     ctx:child,
-     key,
-     depth:entry.depth+1
-    });
-   }
-  }
+  return out;
  }
- if(stack.length)console.warn(
-  'Model-floor JSON traversal reached safety limit',
-  {visited,remaining:stack.length,rows:out.length}
- );
+
+ // Compatibility for daily CSV/flat JSON fallback. No recursive traversal.
+ const fields=Array.isArray(obj?.fields)?obj.fields:(Array.isArray(obj?.columns)?obj.columns:null);
+ const rows=Array.isArray(obj)?obj:
+  Array.isArray(obj?.rows)?obj.rows:
+  Array.isArray(obj?.records)?obj.records:
+  Array.isArray(obj?.observations)?obj.observations:[];
+ for(const raw of rows){
+  let row=raw;
+  if(Array.isArray(raw)&&fields){
+   row={};
+   for(let i=0;i<fields.length;i++)row[String(fields[i]).trim()]=raw[i];
+  }
+  if(!row||typeof row!=='object'||Array.isArray(row))continue;
+  const slug=slugify(row.collection_slug||row.collectionSlug||row.gift_slug||row.giftSlug||row.collection_id||row.collectionId||row.slug||'');
+  const model=String(row.model||row.model_name||row.modelName||row.variant||row.model_title||row.modelTitle||row.attribute||'').trim();
+  const date=validDate(row.date||row.day||row.snapshot_date||row.snapshotDate||row.timestamp);
+  const floor=toNumber(row.floor_gram??row.floorGram??row.model_floor_gram??row.modelFloorGram??row.floor_price_gram??row.floorPriceGram??row.floor_price??row.floorPrice??row.floor??row.price_gram??row.priceGram);
+  if(!slug||!model||!date||floor===null||floor<=0)continue;
+  out.push({
+   slug,
+   collectionName:String(row.collection_name||row.collectionName||row.gift_name||row.giftName||''),
+   model,
+   date,
+   floor,
+   rarity:num(row.rarity_permille??row.rarityPermille??row.rarity),
+   listings:num(row.buy_now_listings??row.buyNowListings??row.listings??row.count),
+   thin:row.thin===true||row.thin===1||row.thin==='1'
+  });
+ }
  return out;
 }
 function normalizeGiftModels(payload){
