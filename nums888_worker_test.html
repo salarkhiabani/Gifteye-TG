@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GIFT INTEL · NUMS888 Connection Test</title>
+<style>
+:root{color-scheme:dark;--bg:#090d18;--panel:#111a2b;--line:#253550;--text:#eaf1ff;--muted:#91a2bd;--accent:#70e1c1;--bad:#ff7d91}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#1d3152 0,transparent 55%),var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh;padding:24px}
+main{max-width:760px;margin:6vh auto}.eyebrow{color:var(--accent);font-size:12px;letter-spacing:1.5px;font-weight:700}
+h1{font-size:clamp(25px,5vw,38px);margin:10px 0}.sub{color:var(--muted);line-height:1.9;margin-bottom:24px}
+.card{background:rgba(17,26,43,.94);border:1px solid var(--line);border-radius:18px;padding:20px;margin:14px 0;box-shadow:0 16px 50px #0005}
+.meta{display:grid;grid-template-columns:110px 1fr;gap:10px;font-size:13px;margin:10px 0}.meta span:first-child{color:var(--muted)}
+code{direction:ltr;unicode-bidi:plaintext;overflow-wrap:anywhere;color:#b9d8ff}
+button{border:0;border-radius:12px;background:var(--accent);color:#071710;font-weight:800;font-size:15px;padding:14px 20px;cursor:pointer;width:100%;margin-top:14px}
+button:disabled{opacity:.55;cursor:wait}.status{display:inline-flex;align-items:center;gap:8px;font-weight:700}.dot{width:9px;height:9px;border-radius:50%;background:#718096}.ok{color:var(--accent)}.fail{color:var(--bad)}
+pre{direction:ltr;text-align:left;white-space:pre-wrap;overflow-wrap:anywhere;background:#080e19;border:1px solid var(--line);border-radius:12px;padding:14px;max-height:430px;overflow:auto;font:12px/1.65 ui-monospace,monospace;color:#c9dcf5}
+.small{font-size:12px;color:var(--muted);line-height:1.8}.foot{color:var(--muted);font-size:11px;text-align:center;margin-top:25px}
+</style>
+</head>
+<body>
+<main>
+<div class="eyebrow">GIFT INTEL / DIAGNOSTICS</div>
+<h1>تست اتصال NUMS888</h1>
+<p class="sub">این صفحه از داخل GitHub Pages به Worker درخواست می‌فرستد تا خطای Origin مشخص شود. نیازی به واردکردن توکن یا اطلاعات محرمانه نیست.</p>
+<section class="card">
+  <div class="status" id="status"><i class="dot" id="dot"></i><span id="statusText">آماده تست</span></div>
+  <div class="meta"><span>Origin صفحه</span><code id="origin"></code></div>
+  <div class="meta"><span>آدرس تست</span><code id="endpoint"></code></div>
+  <button id="test">اجرای تست اتصال</button>
+</section>
+<section class="card">
+  <strong>نتیجه</strong>
+  <p class="small" id="hint">برای شروع، دکمه بالا را بزن.</p>
+  <pre id="result">هنوز درخواستی ارسال نشده است.</pre>
+</section>
+<p class="foot">GIFT INTEL · NUMS888 diagnostic page</p>
+</main>
+<script>
+const WORKER = "https://gift-intel-marketapp.salarkhiabani76.workers.dev";
+const endpoint = WORKER + "/debug/nums888";
+const $ = id => document.getElementById(id);
+$("origin").textContent = location.origin || "(no origin)";
+$("endpoint").textContent = endpoint;
+$("test").addEventListener("click", async () => {
+  const btn = $("test");
+  btn.disabled = true;
+  $("status").className = "status";
+  $("dot").style.background = "#e7bd65";
+  $("statusText").textContent = "در حال ارسال درخواست…";
+  $("hint").textContent = "درخواست از مبدأ همین صفحه به Worker ارسال شده است.";
+  $("result").textContent = "در حال دریافت پاسخ…";
+  try {
+    const response = await fetch(endpoint, {
+      method: "GET",
+      headers: { "Accept": "application/json" },
+      cache: "no-store"
+    });
+    const raw = await response.text();
+    let data;
+    try { data = JSON.parse(raw); } catch { data = raw; }
+    $("result").textContent = typeof data === "string" ? data : JSON.stringify(data, null, 2);
+    if (response.ok && data && !data.error) {
+      $("status").className = "status ok";
+      $("dot").style.background = "var(--accent)";
+      $("statusText").textContent = "اتصال موفق · HTTP " + response.status;
+      $("hint").textContent = "پاسخ Worker دریافت شد. همین خروجی را برای بررسی ساختار داده بفرست.";
+    } else {
+      $("status").className = "status fail";
+      $("dot").style.background = "var(--bad)";
+      $("statusText").textContent = "پاسخ خطادار · HTTP " + response.status;
+      $("hint").textContent = "متن خطا را همین‌طور که هست برای بررسی بفرست.";
+    }
+  } catch (error) {
+    $("status").className = "status fail";
+    $("dot").style.background = "var(--bad)";
+    $("statusText").textContent = "خطای اتصال مرورگر";
+    $("hint").textContent = "ممکن است Origin در Worker مجاز نباشد یا CORS مانع درخواست شده باشد.";
+    $("result").textContent = String(error && (error.stack || error.message) || error);
+  } finally {
+    btn.disabled = false;
+  }
+});
+</script>
+</body>
+</html>
