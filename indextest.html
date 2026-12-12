@@ -1,0 +1,746 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover" />
+<meta name="theme-color" content="#070b14" />
+<meta name="description" content="Telegram Gifts quantitative intelligence terminal — live market data, historical floors and scenario-based valuation." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<title>GIFT//INTEL — Telegram NFT Intelligence · v1.5</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+:root{color-scheme:dark;--bg:#070b14;--bg2:#0a1020;--panel:#0d1525;--panel2:#101b2e;--line:rgba(143,169,207,.14);--line2:rgba(143,169,207,.24);--text:#eaf1ff;--muted:#7f91ac;--blue:#5ca7ff;--cyan:#4ce1d2;--gold:#e7c77b;--green:#4ed6a3;--red:#ff7187;--shadow:0 18px 55px rgba(0,0,0,.28);--radius:18px;--mono:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;--sans:Vazirmatn,Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+*{box-sizing:border-box}html{background:var(--bg);scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 9% -10%,rgba(40,105,185,.18),transparent 32%),radial-gradient(ellipse at 95% 15%,rgba(30,170,165,.10),transparent 28%),linear-gradient(180deg,#070b14 0%,#080e19 48%,#070b14 100%);color:var(--text);font-family:var(--sans);min-height:100vh;overflow-x:hidden}body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.14;background-image:linear-gradient(rgba(111,147,195,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(111,147,195,.08) 1px,transparent 1px);background-size:44px 44px;mask-image:linear-gradient(to bottom,black,transparent 82%);z-index:0}.app{position:relative;z-index:1;max-width:1600px;margin:auto;padding:calc(20px + env(safe-area-inset-top,0px)) 24px calc(44px + env(safe-area-inset-bottom,0px))}.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}.muted{color:var(--muted)}.tiny{font-size:10px;letter-spacing:.08em;text-transform:uppercase}.small{font-size:12px}.ltr{direction:ltr;unicode-bidi:plaintext}.topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:22px}.brand{display:flex;align-items:center;gap:13px}.brandmark{width:44px;height:44px;border:1px solid rgba(92,167,255,.4);border-radius:14px;display:grid;place-items:center;background:linear-gradient(145deg,rgba(92,167,255,.19),rgba(76,225,210,.05));box-shadow:0 0 28px rgba(52,137,231,.12);position:relative;overflow:hidden}.brandmark:after{content:"";position:absolute;width:60px;height:1px;background:var(--cyan);transform:rotate(-45deg);opacity:.7}.brandmark svg{width:23px;height:23px;z-index:1}.brandname{font:700 17px var(--mono);letter-spacing:.08em}.brandname span{color:var(--cyan)}.brandtag{font-size:10px;color:var(--muted);letter-spacing:.12em;margin-top:3px}.topright{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.chip,.status,.btn{border:1px solid var(--line2);background:rgba(14,24,41,.78);color:var(--text);border-radius:999px;padding:8px 12px;font-size:11px;display:inline-flex;align-items:center;gap:7px}.status .dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 10px rgba(78,214,163,.65)}.status.partial .dot{background:var(--gold);box-shadow:0 0 10px rgba(231,199,123,.55)}.status.loading .dot{background:var(--gold);box-shadow:0 0 10px rgba(231,199,123,.6);animation:pulse 1s infinite}.status.error .dot{background:var(--red);box-shadow:0 0 10px rgba(255,113,135,.4)}@keyframes pulse{50%{opacity:.35}}.btn{cursor:pointer;transition:.2s ease;font-family:inherit}.btn:hover{border-color:rgba(92,167,255,.65);background:rgba(22,39,65,.95);transform:translateY(-1px)}.btn.primary{background:linear-gradient(135deg,#237bd2,#1b9eaa);border-color:transparent;color:#fff;font-weight:700}.btn.icon{width:36px;height:36px;justify-content:center;padding:0;border-radius:11px}.langbtn{min-width:56px;justify-content:center}.hero{display:grid;grid-template-columns:1.55fr .85fr;gap:14px;margin-bottom:14px}.panel{background:linear-gradient(145deg,rgba(15,25,43,.96),rgba(10,18,32,.96));border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);position:relative;overflow:hidden}.panel:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,rgba(255,255,255,.018),transparent 35%)}.hero-main{padding:21px 23px;min-height:182px}.eyebrow{display:flex;align-items:center;gap:9px;color:var(--cyan);font:10px var(--mono);letter-spacing:.16em;text-transform:uppercase}.eyebrow:before{content:"";width:22px;height:1px;background:var(--cyan)}h1{font-size:clamp(23px,3vw,34px);line-height:1.22;margin:13px 0 8px;letter-spacing:-.04em}.hero-main p{max-width:780px;color:#91a2bc;font-size:12px;line-height:1.9;margin:0}.hero-metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}.metric-mini{border-top:1px solid var(--line);padding-top:10px}.metric-mini b{display:block;font:600 16px var(--mono);margin-top:5px}.metric-mini span{font-size:10px;color:var(--muted)}.hero-side{padding:19px;display:flex;flex-direction:column;justify-content:space-between;background:radial-gradient(circle at 90% 10%,rgba(76,225,210,.12),transparent 40%),linear-gradient(145deg,#101d31,#0b1423)}.side-head{display:flex;align-items:center;justify-content:space-between}.indexvalue{font:600 clamp(26px,3vw,35px) var(--mono);letter-spacing:-.05em;margin:12px 0 0}.indexdelta{font:12px var(--mono);margin-top:6px}.indexfoot{font-size:10px;color:var(--muted);display:flex;justify-content:space-between;gap:8px;margin-top:16px}.kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:14px}.kpi{padding:16px 17px;min-height:98px}.kpi-top{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:10px}.kpi-icon{width:27px;height:27px;border:1px solid var(--line);border-radius:9px;display:grid;place-items:center;color:var(--blue);font-size:13px}.kpi-value{font:600 21px var(--mono);margin-top:10px;letter-spacing:-.04em}.kpi-sub{font-size:10px;color:var(--muted);margin-top:4px}.layout{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(300px,.85fr);gap:14px;align-items:start}.leftcol,.rightcol{display:grid;gap:14px;min-width:0}.panelhead{padding:17px 19px 0;display:flex;align-items:center;justify-content:space-between;gap:12px}.paneltitle{font-size:13px;font-weight:700;letter-spacing:.01em}.panelsub{font-size:10px;color:var(--muted);margin-top:4px}.chartpanel{padding-bottom:14px}.charttools{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.seg{display:inline-flex;padding:3px;background:#080f1c;border:1px solid var(--line);border-radius:10px;gap:2px}.seg button{border:0;background:transparent;color:var(--muted);font-size:10px;padding:6px 9px;border-radius:7px;cursor:pointer;font-family:inherit}.seg button.active{background:#1b3555;color:#dcecff;box-shadow:inset 0 0 0 1px rgba(92,167,255,.22)}.chart-summary{display:flex;align-items:flex-end;justify-content:space-between;padding:15px 19px 0;gap:12px}.pricebig{font:600 27px var(--mono);letter-spacing:-.05em}.pricechange{font:12px var(--mono);margin-top:6px}.chartwrap{height:250px;padding:10px 12px 0;position:relative}.chartwrap canvas{width:100%;height:100%;display:block}.chart-foot{display:flex;justify-content:space-between;padding:6px 19px 0;color:var(--muted);font-size:10px;gap:8px}.forecastpanel{padding-bottom:16px}.horizonrow{display:flex;gap:5px;flex-wrap:wrap;padding:13px 19px 0}.horizon{border:1px solid var(--line);color:var(--muted);background:#09111e;border-radius:8px;padding:7px 10px;font:10px var(--mono);cursor:pointer}.horizon.active{background:rgba(46,125,183,.22);color:#eaf5ff;border-color:rgba(92,167,255,.4)}.forecastbig{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:17px 19px 13px}.forecastmid{font:600 24px var(--mono);letter-spacing:-.04em}.forecast-caption{font-size:10px;color:var(--muted);margin-top:4px}.confidence{border:1px solid rgba(76,225,210,.24);background:rgba(76,225,210,.06);color:var(--cyan);padding:8px 10px;border-radius:10px;font:11px var(--mono);text-align:center;min-width:92px}.scenario-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:0 19px}.scenario{border:1px solid var(--line);border-radius:12px;padding:11px;background:rgba(5,11,20,.36)}.scenario span{font-size:10px;color:var(--muted)}.scenario b{display:block;font:600 14px var(--mono);margin-top:7px}.scenario.bear b{color:var(--red)}.scenario.base b{color:var(--blue)}.scenario.bull b{color:var(--green)}.scenario-note{font-size:10px;color:var(--muted);line-height:1.7;padding:11px 19px 0}.tablepanel{padding-bottom:6px}.tabletools{display:flex;gap:7px;align-items:center}.search{width:180px;max-width:45vw;padding:8px 10px;border-radius:9px;background:#080f1c;border:1px solid var(--line);color:var(--text);font:11px var(--sans);outline:none}.search:focus{border-color:rgba(92,167,255,.6)}.tablewrap{overflow:auto;margin-top:13px}.asset-table{border-collapse:collapse;width:100%;min-width:600px;font-size:11px}.asset-table th{text-align:start;color:var(--muted);font-size:9px;font-weight:500;letter-spacing:.08em;padding:11px 17px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);white-space:nowrap}.asset-table td{padding:12px 17px;border-bottom:1px solid rgba(143,169,207,.08);white-space:nowrap}.asset-table tr{cursor:pointer;transition:.15s}.asset-table tbody tr:hover{background:rgba(92,167,255,.06)}.asset-table tr.selected{background:rgba(42,113,179,.13)}.asset-name{display:flex;align-items:center;gap:9px;font-weight:650}.asset-icon{width:29px;height:29px;display:grid;place-items:center;border:1px solid var(--line);border-radius:9px;color:var(--gold);background:rgba(231,199,123,.05);font-size:13px}.pill{display:inline-flex;padding:4px 7px;border:1px solid var(--line);border-radius:7px;color:var(--muted);font:9px var(--mono)}.positive{color:var(--green)!important}.negative{color:var(--red)!important}.neutral{color:var(--gold)!important}.sidepanel{padding-bottom:15px}.sidebody{padding:15px 18px 0}.selected-title{display:flex;align-items:center;gap:11px}.bigicon{width:48px;height:48px;border-radius:14px;background:linear-gradient(145deg,rgba(231,199,123,.16),rgba(92,167,255,.08));border:1px solid rgba(231,199,123,.23);display:grid;place-items:center;font-size:20px}.selected-title h2{font-size:16px;margin:0}.selected-title p{margin:5px 0 0;color:var(--muted);font-size:10px}.detailstats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px}.detailstat{border:1px solid var(--line);border-radius:11px;padding:10px;background:rgba(5,11,20,.3)}.detailstat span{font-size:9px;color:var(--muted)}.detailstat b{display:block;font:600 13px var(--mono);margin-top:6px}.scoreline{margin-top:15px}.scorehead{display:flex;justify-content:space-between;font-size:10px;margin-bottom:7px}.scoretrack{height:5px;border-radius:9px;background:#1a293c;overflow:hidden}.scorefill{height:100%;background:linear-gradient(90deg,#397dde,#4ce1d2);border-radius:9px;width:0;transition:width .5s}.featurelist{display:grid;gap:9px;margin-top:15px}.feature{display:flex;justify-content:space-between;gap:10px;font-size:10px}.feature span{color:var(--muted)}.feature b{font:11px var(--mono)}.enginepanel{padding:0 18px 16px}.engine-list{display:grid;gap:10px;margin-top:15px}.engineitem{display:flex;gap:10px;align-items:flex-start}.engine-num{width:23px;height:23px;border:1px solid rgba(92,167,255,.28);background:rgba(92,167,255,.08);color:var(--blue);border-radius:7px;display:grid;place-items:center;font:10px var(--mono);flex:none}.engineitem b{font-size:10px;display:block;margin-bottom:3px}.engineitem span{font-size:9px;color:var(--muted);line-height:1.6}.sources{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px}.sourcebadge{font-size:9px;color:#a6bad6;padding:6px 8px;background:rgba(92,167,255,.06);border:1px solid var(--line);border-radius:7px;text-decoration:none}.sourcebadge:hover{border-color:rgba(92,167,255,.5)}.footnote{font-size:9px;color:var(--muted);line-height:1.8;margin-top:13px;border-top:1px solid var(--line);padding-top:12px}.notice{padding:12px 14px;border:1px solid rgba(231,199,123,.2);background:rgba(231,199,123,.05);border-radius:12px;color:#c7b98e;font-size:10px;line-height:1.8;margin:0 0 14px}.empty{padding:26px 18px;text-align:center;color:var(--muted);font-size:11px;line-height:1.9}.skeleton{height:10px;border-radius:8px;background:linear-gradient(90deg,#101d30,#192a41,#101d30);background-size:200%;animation:shimmer 1.5s infinite}@keyframes shimmer{to{background-position:-200% 0}}.datafooter{margin-top:16px;padding:14px 4px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:9px}.datafooter a{color:#8cbcff;text-decoration:none}.toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,20px);padding:10px 14px;background:#14253b;border:1px solid var(--line2);border-radius:12px;color:var(--text);font-size:11px;opacity:0;pointer-events:none;transition:.25s;z-index:20;max-width:90vw;text-align:center}.toast.show{opacity:1;transform:translate(-50%,0)}.hidden{display:none!important}.rtl{text-align:right}.ltrtext{text-align:left}
+.gift-thumb{width:34px;height:34px;flex:0 0 34px;object-fit:contain;border-radius:10px;background:radial-gradient(circle,rgba(92,167,255,.13),rgba(8,15,28,.8));border:1px solid rgba(143,169,207,.18);padding:2px}.collection-chip{display:inline-flex;align-items:center;gap:7px}.collection-chip .gift-thumb{width:25px;height:25px;flex-basis:25px;border-radius:8px}.selected-title.gift-hero>.gift-thumb{width:58px;height:58px;flex:0 0 58px;border-radius:16px;padding:3px}.asset-icon .fallback-initial{width:100%;height:100%;display:grid;place-items:center;border-radius:8px;background:rgba(92,167,255,.12);font-size:12px;color:#a9d0ff}.selected-title.gift-hero>.fallback-initial{width:58px;height:58px;flex:0 0 58px;border-radius:16px;display:grid;place-items:center;background:rgba(92,167,255,.12);font-size:20px;color:#a9d0ff}.asset-icon:empty{display:none}.asset-icon{width:36px;height:36px;flex:0 0 36px;padding:1px;border-radius:10px;overflow:hidden}.asset-icon .gift-thumb{width:100%;height:100%;border:0;padding:0;background:transparent;border-radius:8px}.asset-name{gap:10px}.collection-chip .fallback-initial{width:25px;height:25px;flex:0 0 25px;border-radius:8px;display:grid;place-items:center;background:rgba(92,167,255,.12);font-size:10px;color:#a9d0ff}.gift-credit{color:#93a9c7;font-size:9px;margin-top:8px;line-height:1.7}.gift-credit a{color:#8cbcff;text-decoration:none}.collection-menu{padding:15px 18px;margin-bottom:14px}.collection-menu-head{display:flex;align-items:center;justify-content:space-between;gap:12px}.collection-menu-controls{display:flex;align-items:center;gap:8px}.collection-select{max-width:min(48vw,340px);min-width:190px;background:#080f1c;color:var(--text);border:1px solid var(--line2);border-radius:9px;padding:9px 11px;font:11px var(--sans);outline:none}.collection-select:focus{border-color:rgba(92,167,255,.65)}.collection-quicklist{display:flex;gap:7px;overflow-x:auto;padding:13px 0 2px;scrollbar-width:thin;scrollbar-color:#29415f transparent}.collection-chip{flex:0 0 auto;border:1px solid var(--line);border-radius:9px;background:#09111e;color:var(--muted);padding:8px 11px;font:10px var(--sans);cursor:pointer;white-space:nowrap;transition:.18s}.collection-chip:hover{border-color:rgba(92,167,255,.5);color:var(--text)}.collection-chip.active{background:linear-gradient(135deg,rgba(35,123,210,.25),rgba(27,158,170,.15));border-color:rgba(76,225,210,.42);color:#eaf7ff;box-shadow:inset 0 0 0 1px rgba(76,225,210,.06)}
+@media(max-width:600px){.collection-menu{padding:13px}.collection-menu-head{align-items:flex-start;flex-direction:column}.collection-menu-controls{width:100%}.collection-select{flex:1;max-width:none;min-width:0}.collection-quicklist{margin-inline:-2px}}
+@media(max-width:1050px){.hero{grid-template-columns:1fr}.layout{grid-template-columns:minmax(0,1.4fr) minmax(270px,.8fr)}}
+@media(max-width:780px){.app{padding:calc(12px + env(safe-area-inset-top,0px)) 12px calc(30px + env(safe-area-inset-bottom,0px))}.topbar{align-items:flex-start}.brandname{font-size:14px}.brandtag{font-size:8px}.topright{gap:6px}.chip{display:none}.hero-main{padding:18px}.hero-side{min-height:145px}.kpi-grid{grid-template-columns:repeat(2,1fr);gap:8px}.kpi{padding:13px;min-height:88px}.kpi-value{font-size:18px}.layout{grid-template-columns:1fr}.rightcol{grid-template-columns:1fr 1fr}.chartwrap{height:220px}.search{width:140px}.panelhead{padding:14px 14px 0}.chart-summary,.scenario-grid{padding-left:14px;padding-right:14px}.horizonrow,.scenario-note{padding-left:14px;padding-right:14px}.sidebody{padding-left:14px;padding-right:14px}}
+@media(max-width:520px){.app{padding:10px 9px 28px}.topbar{margin-bottom:13px}.brandmark{width:38px;height:38px;border-radius:12px}.topright .status{font-size:9px;padding:7px 9px}.btn{font-size:10px;padding:8px 10px}.hero{gap:9px;margin-bottom:9px}.hero-main{min-height:auto}.hero-main p{font-size:11px}.hero-metrics{gap:7px}.metric-mini b{font-size:14px}.kpi-grid{margin-bottom:9px}.kpi{min-height:82px}.layout{gap:9px}.leftcol,.rightcol{gap:9px}.rightcol{grid-template-columns:1fr}.chartwrap{height:195px;padding:8px 5px 0}.pricebig{font-size:23px}.forecastmid{font-size:20px}.scenario{padding:9px}.scenario b{font-size:12px}.charttools .seg button{padding:5px 7px}.paneltitle{font-size:12px}.asset-table td{padding:10px 12px}.asset-table th{padding:10px 12px}.tabletools{max-width:52%}.search{width:110px}.datafooter{font-size:8px}}
+
+.page{display:none}.page.active{display:block}
+.unit-switch{border-radius:11px}.unit-switch button{font-weight:700;min-width:48px}
+.gift-thumb{width:30px;height:30px;object-fit:contain;display:block;border-radius:8px;flex:0 0 auto;background:rgba(255,255,255,.035)}.gift-hero .gift-thumb{width:54px;height:54px;border-radius:14px}.asset-icon{padding:0;overflow:hidden}.asset-icon .gift-thumb{width:29px;height:29px}.collection-chip .gift-thumb{width:26px;height:26px;border-radius:7px}.hidden{display:none!important}
+.investment-card{margin-top:14px;border:1px solid rgba(92,167,255,.2);border-radius:13px;padding:12px;background:linear-gradient(145deg,rgba(27,54,83,.32),rgba(8,15,27,.45))}.investment-head{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:11px;font-weight:700}.investment-head b{font-size:11px}.investment-head b.positive{color:var(--green)}.investment-head b.negative{color:var(--red)}.investment-head b.neutral{color:var(--gold)}.investment-card p{font-size:10px;line-height:1.9;color:#b8c6da;margin:8px 0}.investment-tags{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:8px}.investment-card small{display:block;color:var(--muted);font-size:9px;line-height:1.7}
+.bottom-nav{position:fixed;z-index:50;left:50%;bottom:calc(10px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:min(420px,calc(100% - 24px));display:grid;grid-template-columns:repeat(4,1fr);gap:5px;padding:7px;border:1px solid rgba(143,169,207,.22);border-radius:18px;background:rgba(8,14,25,.92);backdrop-filter:blur(20px);box-shadow:0 12px 45px rgba(0,0,0,.45)}.nav-item{border:0;border-radius:12px;background:transparent;color:var(--muted);font:600 10px var(--sans);padding:8px 5px;display:flex;align-items:center;justify-content:center;gap:7px;cursor:pointer}.nav-item.active{color:#eaf4ff;background:linear-gradient(135deg,rgba(45,126,207,.34),rgba(31,157,166,.18));box-shadow:inset 0 0 0 1px rgba(92,167,255,.2)}.nav-ico{font-size:17px;line-height:1}
+.app{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px))}
+@media(max-width:520px){.topright{gap:5px}.unit-switch button{min-width:42px;padding:5px 7px}.bottom-nav{bottom:calc(7px + env(safe-area-inset-bottom,0px))}.nav-item{font-size:10px}.app{padding-bottom:calc(100px + env(safe-area-inset-bottom,0px))}}
+
+
+/* v1.5 visual refinement: Persian typography, tighter hierarchy and data panels */
+html[lang="fa"],html[lang="fa"] body{font-family:"Vazirmatn",Tahoma,sans-serif;font-kerning:normal;text-rendering:optimizeLegibility}
+html[lang="fa"] .rtl *,html[lang="fa"] .rtl *::before,html[lang="fa"] .rtl *::after{letter-spacing:normal!important;word-spacing:0!important}
+html[lang="fa"] .rtl{font-feature-settings:"kern" 1,"liga" 1,"calt" 1;text-rendering:optimizeLegibility}
+html[lang="fa"] .rtl .mono,html[lang="fa"] .rtl .brandname{font-variant-numeric:tabular-nums}
+html[lang="fa"] .rtl h1{line-height:1.55;font-weight:800}
+html[lang="fa"] .rtl p,html[lang="fa"] .rtl .panelsub,html[lang="fa"] .rtl .investment-card p{line-height:2}
+html[lang="fa"] .rtl .tiny{letter-spacing:normal!important}
+.panel{border-color:rgba(143,169,207,.17);background:linear-gradient(145deg,rgba(17,29,49,.97),rgba(9,17,31,.98));box-shadow:0 16px 48px rgba(0,0,0,.26),inset 0 1px 0 rgba(255,255,255,.025)}
+.paneltitle{font-size:13px;font-weight:750}.panelhead{padding-inline:20px}.panelsub{line-height:1.9}.period-card,.sales-stat,.record-box,.model-card{box-shadow:inset 0 1px 0 rgba(255,255,255,.025)}.record-placeholder,.data-explain{line-height:2}.model-art{background:radial-gradient(circle at 50% 45%,rgba(73,134,196,.16),rgba(8,15,27,.4));display:grid;place-items:center}.model-art-fallback{height:100%;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:#8da9c9}.model-art-fallback b{font:700 23px var(--mono);letter-spacing:normal}.model-art-fallback small{font-size:9px;text-align:center;padding:0 6px;line-height:1.6}
+.page{animation:pageIn .24s ease both}@keyframes pageIn{from{opacity:.55;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+.table-pagination{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;padding:14px 12px 12px;border-top:1px solid var(--line)}
+.page-btn{min-width:34px;height:34px;border:1px solid var(--line);border-radius:10px;background:#0a1424;color:var(--muted);font:11px var(--mono);cursor:pointer;padding:0 9px}
+.page-btn.active{background:linear-gradient(135deg,rgba(35,123,210,.35),rgba(27,158,170,.2));color:#fff;border-color:rgba(76,225,210,.42)}
+.page-btn:disabled{opacity:.35;cursor:not-allowed}
+.deep-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;padding:14px 18px 18px}
+.period-card{border:1px solid var(--line);border-radius:13px;padding:13px;background:linear-gradient(145deg,rgba(9,18,32,.8),rgba(15,26,43,.76));min-width:0}
+.period-card .period-name{font-size:11px;color:var(--muted);margin-bottom:10px}
+.period-card .period-value{font:650 16px var(--mono);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.period-card .period-sub{font-size:10px;color:var(--muted);margin-top:5px;line-height:1.7}
+.models-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:10px;padding:14px 18px 18px}
+.model-card{border:1px solid var(--line);border-radius:14px;background:rgba(7,14,25,.58);padding:11px;min-width:0;transition:.18s}
+.model-card:hover{border-color:rgba(92,167,255,.42);transform:translateY(-2px)}
+.model-art{height:92px;display:grid;place-items:center;margin-bottom:9px;border-radius:11px;background:radial-gradient(circle,rgba(92,167,255,.12),rgba(7,14,25,.65) 70%);overflow:hidden}
+.model-art img{width:88px;height:88px;object-fit:contain;filter:drop-shadow(0 5px 12px rgba(0,0,0,.3))}
+.model-name{font-size:11px;font-weight:700;line-height:1.6;min-height:35px;overflow-wrap:anywhere}
+.model-meta{font-size:9px;color:var(--muted);line-height:1.8;margin-top:5px}
+.model-price{font:600 11px var(--mono);margin-top:7px;color:#dcecff;direction:ltr;text-align:start}
+.model-thin{display:inline-block;margin-top:5px;font-size:9px;color:var(--gold)}
+.data-explain{margin:0 18px 16px;border:1px solid rgba(231,199,123,.2);background:rgba(231,199,123,.045);border-radius:12px;padding:12px 13px;color:#c5d0e0;font-size:10px;line-height:1.9}
+.sales-stat-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;padding:14px 18px}
+.sales-stat{border:1px solid var(--line);border-radius:12px;padding:12px;background:rgba(7,14,25,.48)}
+.sales-stat b{display:block;font:650 15px var(--mono);margin-top:6px}
+.sales-stat span{font-size:10px;color:var(--muted)}
+.sales-actions{display:flex;gap:8px;flex-wrap:wrap;padding:0 18px 16px}
+.record-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 18px 16px}
+.record-box{border:1px solid var(--line);border-radius:12px;padding:12px;background:rgba(7,14,25,.45);min-width:0}
+.record-box h4{font-size:11px;margin:0 0 8px}
+.record-box .record-placeholder{font-size:10px;color:var(--muted);line-height:1.9}
+.model-loading{padding:20px;text-align:center;color:var(--muted);font-size:11px}
+@media(max-width:850px){.deep-grid,.sales-stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.deep-grid,.sales-stat-grid{grid-template-columns:repeat(2,minmax(0,1fr));padding-inline:12px}.models-grid{grid-template-columns:repeat(2,minmax(0,1fr));padding-inline:12px}.record-grid{grid-template-columns:1fr;padding-inline:12px}.data-explain{margin-inline:12px}.sales-actions{padding-inline:12px}.period-card{padding:10px}.period-card .period-value{font-size:14px}}
+
+
+.rent-hero{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:22px;margin-bottom:14px;background:radial-gradient(circle at 90% 15%,rgba(76,225,210,.13),transparent 35%),linear-gradient(145deg,#10213a,#0a1424)}
+.rent-hero h1{margin:12px 0 7px}.rent-hero p{margin:0;color:var(--muted);font-size:12px;line-height:1.9}
+.rent-hero-stat{min-width:120px;padding:14px;border:1px solid var(--line2);border-radius:14px;background:rgba(4,10,19,.4);text-align:center}
+.rent-hero-stat span,.rent-hero-stat small{display:block;color:var(--muted);font-size:10px}.rent-hero-stat b{display:block;font:700 24px var(--mono);margin:7px 0}
+
+.rent-controls{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:12px 0;flex-wrap:wrap}.rent-sort{display:flex;align-items:center;gap:8px}.rent-sort label{font-size:10px;color:var(--muted)}.rent-sort select{background:#0b1525;border:1px solid var(--line2);border-radius:9px;color:var(--text);padding:8px;font:11px var(--sans)}
+.rent-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:12px}.rent-kpi{padding:14px}.rent-kpi span,.rent-kpi small{display:block;color:var(--muted);font-size:10px}.rent-kpi b{display:block;font:700 18px var(--mono);margin:9px 0 4px}
+.rent-history{margin:12px 0 16px}.rent-history-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}.rent-history-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.rent-history-card{padding:13px}.rent-history-card span,.rent-history-card small{display:block;color:var(--muted);font-size:10px}.rent-history-values{display:flex;justify-content:space-between;gap:8px;margin-top:9px}.rent-history-values b{font:700 15px var(--mono)}.rent-history-values small{margin-top:3px}@media(max-width:760px){.rent-history-grid{grid-template-columns:1fr}.rent-history-values{justify-content:flex-start;gap:26px}}
+.rent-disclaimer{font-size:10px;line-height:1.9;color:#b8c5d8;border:1px solid rgba(231,199,123,.2);background:rgba(231,199,123,.05);border-radius:12px;padding:12px 14px;margin-bottom:13px}
+.rent-listings{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.rent-card{padding:15px;display:grid;grid-template-columns:72px minmax(0,1fr);gap:13px;min-width:0}.rent-art{width:72px;height:72px;border-radius:14px;background:linear-gradient(145deg,#172b43,#0a1423);border:1px solid var(--line2);display:grid;place-items:center;overflow:hidden;color:var(--cyan);font-size:25px}.rent-art img{width:100%;height:100%;object-fit:cover}.rent-main{min-width:0}.rent-card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:7px}.rent-name{font-size:13px;font-weight:700;overflow-wrap:anywhere}.rent-sub{font-size:10px;color:var(--muted);margin-top:4px;overflow-wrap:anywhere}.rent-anon{color:#f0d28b;border:1px solid rgba(231,199,123,.32);background:rgba(231,199,123,.08);border-radius:6px;padding:3px 6px;font-size:9px;white-space:nowrap}.rent-values{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:12px}.rent-value{background:rgba(3,9,17,.42);border:1px solid var(--line);border-radius:9px;padding:8px}.rent-value span{display:block;color:var(--muted);font-size:9px}.rent-value b{display:block;font:600 12px var(--mono);margin-top:5px}.rent-capital-input{width:100%;min-width:0;margin-top:5px;padding:5px 6px;border-radius:6px;border:1px solid var(--line2);background:#07101d;color:var(--text);font:11px var(--mono)}.rent-explain{font-size:10px;line-height:1.7;color:var(--muted);margin-top:9px}.rent-score{margin-top:9px;display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:10px}.rent-empty{padding:22px;display:flex;flex-direction:column;gap:7px;color:var(--muted);font-size:11px}.rent-empty b{color:var(--text);font-size:13px}.rent-card-actions{display:flex;gap:7px;margin-top:10px;flex-wrap:wrap}.rent-card-actions a{font-size:10px;text-decoration:none}
+@media(max-width:760px){.rent-listings{grid-template-columns:1fr}.rent-kpis{grid-template-columns:repeat(2,1fr)}.rent-hero{align-items:flex-start}.rent-hero-stat{min-width:94px}rent-controls{align-items:stretch}.rent-sort{flex-wrap:wrap}.rent-sort select{flex:1;min-width:130px}}
+@media(max-width:420px){.nav-item{gap:4px;font-size:9px}.nav-ico{font-size:15px}.rent-card{grid-template-columns:60px minmax(0,1fr)}.rent-art{width:60px;height:60px}.rent-value b{font-size:10px}}
+
+
+.rent-live-strip{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 16px;margin:14px 0 18px;border:1px solid rgba(76,225,210,.22);border-radius:15px;background:rgba(12,28,43,.78)}
+.rent-live-strip .live-dot{width:9px;height:9px;border-radius:50%;background:#4ed6a3;box-shadow:0 0 12px rgba(78,214,163,.65)}
+.rent-live-strip .muted{margin-inline-start:auto}
+@media(max-width:600px){.rent-live-strip{gap:8px}.rent-live-strip .muted{width:100%;margin:0}.rent-live-strip #rentRefreshBtn{margin-inline-start:auto}}
+
+</style>
+</head>
+<body>
+<div class="app" id="app">
+  <header class="topbar">
+    <div class="brand">
+      <div class="brandmark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 17.5 9 12l3 2.5L20 6"/><path d="M15 6h5v5"/><circle cx="4" cy="17.5" r="1" fill="currentColor"/><circle cx="9" cy="12" r="1" fill="currentColor"/><circle cx="12" cy="14.5" r="1" fill="currentColor"/></svg></div>
+      <div><div class="brandname">GIFT<span>//</span>INTEL</div><div class="brandtag" data-i18n="brandtag">TELEGRAM NFT QUANT TERMINAL</div></div>
+    </div>
+    <div class="topright">
+      <div class="status loading" id="connectionStatus"><i class="dot"></i><span id="connectionText" data-i18n="connecting">CONNECTING TO MARKET FEEDS</span></div>
+      <div class="seg unit-switch" id="unitSwitch" role="group" aria-label="Floor unit"><button class="active" data-unit="GRAM">GRAM</button><button data-unit="USDT">USDT</button></div>
+      <span class="chip mono" id="clock">--:--:-- UTC</span>
+      <button class="btn icon" id="refreshBtn" title="Refresh data" aria-label="Refresh data">↻</button>
+      <button class="btn langbtn" id="langBtn">EN</button>
+    </div>
+  </header>
+
+  <section id="page-market" class="page active">
+  <section class="hero">
+    <div class="panel hero-main">
+      <div class="eyebrow" data-i18n="eyebrow">QUANTITATIVE MARKET INTELLIGENCE</div>
+      <h1 data-i18n="heroTitle">Telegram Gifts, decoded by data.</h1>
+      <p data-i18n="heroText">Historical floor tracking, cross-market signals and scenario-based valuation — built for research, not certainty. Every estimate is labeled with its data coverage and uncertainty.</p>
+      <div class="hero-metrics">
+        <div class="metric-mini"><span data-i18n="metricModel">MODEL STACK</span><b>HYBRID / QUANT</b></div>
+        <div class="metric-mini"><span data-i18n="metricCoverage">COLLECTION COVERAGE</span><b id="heroCoverage">—</b></div>
+        <div class="metric-mini"><span data-i18n="metricHorizon">FORECAST HORIZON</span><b>7D → 365D</b></div>
+      </div>
+    </div>
+    <div class="panel hero-side">
+      <div class="side-head"><span class="tiny muted" data-i18n="marketIndex">TG GIFTS MARKET INDEX</span><span class="pill" id="indexLabel">TGGI</span></div>
+      <div><div class="indexvalue mono" id="indexValue">—</div><div class="indexdelta muted" id="indexChange">—</div></div>
+      <div class="indexfoot"><span data-i18n="indexSource">Source index · daily close</span><span class="mono" id="indexDate">—</span></div>
+    </div>
+  </section>
+
+  <div class="notice" id="dataNotice" data-i18n="notice">Data note: public gift feeds are daily snapshots and report asking floors, not guaranteed sale prices. Real-time listing feeds may require paid API access. Forecast bands are model scenarios, not investment advice.</div>
+
+  <section class="kpi-grid">
+    <div class="panel kpi"><div class="kpi-top"><span data-i18n="kpiCollections">TRACKED COLLECTIONS</span><i class="kpi-icon">◇</i></div><div class="kpi-value mono" id="kpiCollections">—</div><div class="kpi-sub" data-i18n="kpiCollectionsSub">Visible in connected daily feed</div></div>
+    <div class="panel kpi"><div class="kpi-top"><span data-i18n="kpiGram">GRAM / USDT</span><i class="kpi-icon">⌁</i></div><div class="kpi-value mono" id="kpiGram">—</div><div class="kpi-sub" id="kpiGramSub">Crypto market feed</div></div>
+    <div class="panel kpi"><div class="kpi-top"><span data-i18n="kpiBTC">BTC / USD</span><i class="kpi-icon">₿</i></div><div class="kpi-value mono" id="kpiBTC">—</div><div class="kpi-sub" id="kpiBTCSub">—</div></div>
+    <div class="panel kpi"><div class="kpi-top"><span data-i18n="kpiData">LATEST GIFT SNAPSHOT</span><i class="kpi-icon">◷</i></div><div class="kpi-value mono" id="kpiDate">—</div><div class="kpi-sub" id="kpiAge">—</div></div>
+  </section>
+  </section>
+
+  <section id="page-collections" class="page">
+  <section class="panel collection-menu" aria-label="Collection navigation">
+    <div class="collection-menu-head">
+      <div><div class="paneltitle" data-i18n="collectionMenuTitle">COLLECTION DIRECTORY</div><div class="panelsub" data-i18n="collectionMenuSub">Browse and select a gift collection</div></div>
+      <div class="collection-menu-controls"><span class="pill mono" id="collectionMenuCount">0</span><select id="collectionSelect" class="collection-select" aria-label="Select collection"><option value="all">All collections</option></select></div>
+    </div>
+    <div class="collection-quicklist" id="collectionQuicklist"><button class="collection-chip active" data-collection="all" data-i18n="allCollections">All collections</button></div>
+  </section>
+
+
+
+      <section class="panel tablepanel">
+        <div class="panelhead"><div><div class="paneltitle" data-i18n="universeTitle">GIFT UNIVERSE</div><div class="panelsub" id="universeCount">—</div></div><div class="tabletools"><input class="search" id="giftSearch" type="search" placeholder="Search collections…" aria-label="Search collections"/><button class="btn icon" id="sortBtn" title="Sort by latest change">↕</button></div></div>
+        <div class="tablewrap"><table class="asset-table"><thead><tr><th data-i18n="thCollection">COLLECTION</th><th id="floorHeader" data-i18n="thFloor">FLOOR · GRAM</th><th data-i18n="thChange">7D CHANGE</th><th data-i18n="thSales">RECENT SALES</th><th data-i18n="thSignal">SIGNAL</th></tr></thead><tbody id="giftRows"><tr><td colspan="5" class="empty" data-i18n="waitingData">Waiting for public market data…</td></tr></tbody></table></div>
+        <div class="table-pagination" id="tablePagination" aria-label="Collection pages"></div>
+      </section>
+  </section>
+
+  <section id="page-analysis" class="page">
+  <main class="layout">
+    <div class="leftcol">
+      <section class="panel chartpanel">
+        <div class="panelhead">
+          <div><div class="paneltitle" data-i18n="priceHistory">PRICE HISTORY</div><div class="panelsub" id="chartSubtitle">—</div></div>
+          <div class="charttools"><div class="seg" id="rangeButtons"><button data-range="7">7D</button><button data-range="30" class="active">30D</button><button data-range="90">90D</button><button data-range="all">ALL</button></div></div>
+        </div>
+        <div class="chart-summary"><div><div class="pricebig mono" id="selectedPrice">—</div><div class="pricechange muted" id="selectedFiat">USD ≈ —</div><div class="pricechange muted" id="selectedChange">—</div></div><div class="pill" id="priceUnit">GRAM FLOOR</div></div>
+        <div class="chartwrap"><canvas id="historyChart"></canvas></div>
+        <div class="chart-foot"><span id="chartStart">—</span><span data-i18n="chartAsking">DAILY ASKING FLOOR · FRAGMENT SNAPSHOT</span><span id="chartEnd">—</span></div>
+      </section>
+
+      <section class="panel forecastpanel">
+        <div class="panelhead"><div><div class="paneltitle" data-i18n="forecastTitle">HYBRID PRICE OUTLOOK</div><div class="panelsub" data-i18n="forecastSub">Trend blend · volatility envelope · market regime adjustment</div></div><span class="pill mono" id="modelTag">HQUANT v1.0</span></div>
+        <div class="horizonrow" id="horizonButtons"><button class="horizon active" data-horizon="7">7 DAYS</button><button class="horizon" data-horizon="30">30 DAYS</button><button class="horizon" data-horizon="90">90 DAYS</button><button class="horizon" data-horizon="180">180 DAYS</button><button class="horizon" data-horizon="365">1 YEAR</button></div>
+        <div class="forecastbig"><div><div class="tiny muted" data-i18n="baseProjection">BASE-CASE PROJECTION</div><div class="forecastmid mono" id="baseForecast">—</div><div class="forecast-caption" id="forecastMove">—</div><div class="forecast-caption mono" id="baseForecastFiat">USD ≈ —</div></div><div class="confidence"><div class="tiny" data-i18n="confidence">CONFIDENCE</div><div id="confidenceValue" style="font-size:16px;margin-top:5px">—</div></div></div>
+        <div class="scenario-grid"><div class="scenario bear"><span data-i18n="bearCase">BEAR CASE</span><b id="bearForecast">—</b></div><div class="scenario base"><span data-i18n="baseCase">BASE CASE</span><b id="baseRange">—</b></div><div class="scenario bull"><span data-i18n="bullCase">BULL CASE</span><b id="bullForecast">—</b></div></div>
+        <div class="scenario-note" id="scenarioNote">—</div>
+      </section>
+
+
+    </div>
+
+    <aside class="rightcol">
+      <section class="panel sidepanel">
+        <div class="panelhead"><div><div class="paneltitle" data-i18n="assetProfile">ASSET PROFILE</div><div class="panelsub" data-i18n="collectionLevel">Collection-level market view</div></div><span class="pill" id="assetBadge">FRAGMENT</span></div>
+        <div class="sidebody">
+          <div class="selected-title"><div class="bigicon">✧</div><div><h2 id="selectedName">—</h2><p class="mono" id="selectedSlug">—</p></div></div>
+          <div class="detailstats"><div class="detailstat"><span data-i18n="allTimeHigh">OBSERVED HIGH</span><b id="statHigh">—</b></div><div class="detailstat"><span data-i18n="allTimeLow">OBSERVED LOW</span><b id="statLow">—</b></div><div class="detailstat"><span data-i18n="volatility">ANNUALIZED VOL.</span><b id="statVol">—</b></div><div class="detailstat"><span data-i18n="sampleSize">HISTORY POINTS</span><b id="statPoints">—</b></div></div>
+          <div class="scoreline"><div class="scorehead"><span data-i18n="compositeSignal">COMPOSITE SIGNAL</span><b class="mono" id="signalScore">—</b></div><div class="scoretrack"><div class="scorefill" id="signalBar"></div></div></div>
+          <div class="investment-card" id="investmentCard"><div class="investment-head"><span data-i18n="investmentView">ارزیابی قابل‌فهم</span><b id="investmentRating">—</b></div><p id="investmentReason">—</p><div class="investment-tags" id="investmentTags"></div><small data-i18n="investmentDisclaimer">این رتبه‌بندی فقط ابزار غربالگری است، نه توصیه خرید یا تضمین بازده.</small></div>
+          <div class="featurelist">
+            <div class="feature"><span data-i18n="momentumLabel">Momentum</span><b id="fMomentum">—</b></div>
+            <div class="feature"><span data-i18n="trendLabel">Trend quality</span><b id="fTrend">—</b></div>
+            <div class="feature"><span data-i18n="demandLabel">Demand score</span><b id="fDemand">—</b></div>
+            <div class="feature"><span data-i18n="salesLabel">Recent sales / day</span><b id="fSales">—</b></div>
+            <div class="feature"><span data-i18n="drawdownLabel">30D drawdown</span><b id="fDrawdown">—</b></div>
+            <div class="feature"><span data-i18n="rarityLabel">Rarity / serial data</span><b class="neutral" data-i18n="notAvailable">NOT AVAILABLE</b></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel enginepanel">
+        <div class="panelhead" style="padding:16px 0 0"><div><div class="paneltitle" data-i18n="engineTitle">MODEL DIAGNOSTICS</div><div class="panelsub" data-i18n="engineSub">What the engine actually uses</div></div><span class="pill" id="featureCount">—</span></div>
+        <div class="engine-list">
+          <div class="engineitem"><div class="engine-num">01</div><div><b data-i18n="engineTrend">Multi-window trend</b><span data-i18n="engineTrendSub">Log returns, regression slopes, EMA and momentum across available windows.</span></div></div>
+          <div class="engineitem"><div class="engine-num">02</div><div><b data-i18n="engineRisk">Risk & volatility</b><span data-i18n="engineRiskSub">Rolling dispersion, drawdown, range position and forecast uncertainty scaling.</span></div></div>
+          <div class="engineitem"><div class="engine-num">03</div><div><b data-i18n="engineDemand">Observed demand</b><span data-i18n="engineDemandSub">Published demand score and recorded recent sales, where available.</span></div></div>
+          <div class="engineitem"><div class="engine-num">04</div><div><b data-i18n="engineMacro">Crypto regime</b><span data-i18n="engineMacroSub">BTC / ETH daily market direction; GRAM quote used only for fiat conversion.</span></div></div>
+        </div>
+        <div class="sources"><a class="sourcebadge" href="https://tggifts.com/data" target="_blank" rel="noopener">TG GIFTS · CC BY 4.0 ↗</a><a class="sourcebadge" href="https://developers.binance.com/docs/binance-spot-api-docs" target="_blank" rel="noopener">BINANCE MARKET DATA ↗</a><a class="sourcebadge" href="https://github.com/Atlannn/telegram-gifts-floor-price" target="_blank" rel="noopener">OPEN DATASET ↗</a></div>
+        <div class="footnote" data-i18n="modelDisclosure">The model is quantitative, not a trained deep-learning system. No rarity, serial-level sales, buyer counts or full order book are inferred when the free feed does not publish them. Scenario bands are not calibrated confidence intervals.</div>
+      </section>
+    </aside>
+  </main>
+
+  <section class="panel" style="margin-top:14px" id="periodPanel">
+    <div class="panelhead"><div><div class="paneltitle" data-i18n="periodTitle">HISTORICAL PRICE BENCHMARKS</div><div class="panelsub" id="periodSubtitle">Average daily asking floor · not realized sale price</div></div><span class="pill" id="periodUnit">GRAM</span></div>
+    <div class="deep-grid" id="periodAverageGrid"><div class="model-loading">Waiting for collection data…</div></div>
+    <div class="data-explain" id="periodDisclosure">These values are averages of recorded daily floor listings. They are not average completed sale prices. Historical gaps remain gaps; no missing days are filled.</div>
+  </section>
+
+  <section class="panel" style="margin-top:14px" id="salesPanel">
+    <div class="panelhead"><div><div class="paneltitle" data-i18n="salesHistoryTitle">REALIZED SALES INTELLIGENCE</div><div class="panelsub" id="salesHistorySubtitle">Completed transactions · serial-level evidence</div></div><span class="pill" id="salesFeedStatus">—</span></div>
+    <div class="sales-stat-grid" id="saleAverageGrid"><div class="sales-stat"><span>30-day average sale</span><b>—</b></div><div class="sales-stat"><span>90-day average sale</span><b>—</b></div><div class="sales-stat"><span>180-day average sale</span><b>—</b></div><div class="sales-stat"><span>1-year average sale</span><b>—</b></div></div>
+    <div class="record-grid">
+      <div class="record-box"><h4 data-i18n="topSalesTitle">۱۰ فروش گران‌تر</h4><div class="record-placeholder" id="topSalesPlaceholder">برای رتبه‌بندی معاملات، فید عمومی فروش شماره‌ای لازم است.</div></div>
+      <div class="record-box"><h4 data-i18n="bottomSalesTitle">۱۰ فروش ارزان‌تر</h4><div class="record-placeholder" id="bottomSalesPlaceholder">برای رتبه‌بندی معاملات، فید عمومی فروش شماره‌ای لازم است.</div></div>
+    </div>
+    <div class="data-explain" id="salesDataDisclosure">Free public floor feeds do not expose the full transaction rows with serial, model and backdrop. The app will not substitute asking floors for completed sales or fabricate the missing trade list.</div>
+    <div class="sales-actions"><a class="btn primary" id="salesTrackerLink" href="https://salestracker.tg/sales" target="_blank" rel="noopener">Open filterable sales history ↗</a><a class="btn" id="collectionSalesLink" href="https://salestracker.tg/gifts" target="_blank" rel="noopener">Collection reference ↗</a></div>
+  </section>
+
+  <section class="panel" style="margin-top:14px" id="modelsPanel">
+    <div class="panelhead"><div><div class="paneltitle" data-i18n="modelsTitle">COLLECTION MODELS</div><div class="panelsub" id="modelsSubtitle">Visual variants with rarity and model floor where published</div></div><span class="pill" id="modelsCount">—</span></div>
+    <div class="models-grid" id="collectionModels"><div class="model-loading">Select a collection to load its models…</div></div>
+    <div class="data-explain">Model artwork powered by <a href="https://api.changes.tg/" target="_blank" rel="noopener">@GiftChanges</a>. Thanks to @GiftChanges for the free API. Model floors are separate from collection floors and may be absent when no listing was recorded.</div>
+  </section>
+  </section>
+
+
+  <section id="page-rent" class="page">
+    <section class="panel rent-hero">
+      <div class="rent-hero-copy">
+        <div class="eyebrow">RENTAL YIELD INTELLIGENCE</div>
+        <h1 data-i18n="rentTitle">تحلیل بازار اجاره NFT</h1>
+        <p data-i18n="rentIntro">آگهی‌های اجاره شماره‌های Anonymous و گیفت‌های کلکسیونی، کف اجاره و بازده بالقوه.</p>
+      </div>
+      <div class="rent-hero-stat"><span data-i18n="rentListings">آگهی‌های فعال</span><b id="rentTotal">—</b><small id="rentUpdated">—</small></div>
+    </section>
+
+    <section class="rent-live-strip">
+      <span class="live-dot"></span>
+      <b>داده زنده Marketapp</b>
+      <span id="rentApiStatus" class="pill">در حال دریافت…</span>
+      <span id="rentLastUpdated" class="muted small">با باز شدن صفحه به‌صورت خودکار بارگذاری می‌شود</span>
+      <button class="btn" id="rentRefreshBtn" type="button">به‌روزرسانی</button>
+    </section>
+
+    <section class="rent-controls">
+      <div class="seg" id="rentTypeSwitch">
+        <button class="active" data-rent-type="numbers" data-i18n="anonymousFirst">Anonymous / Numbers</button>
+        <button data-rent-type="gifts" data-i18n="giftRentals">Gift NFTs</button>
+      </div>
+      <div class="rent-sort">
+        <label for="rentSort" data-i18n="sortBy">مرتب‌سازی</label>
+        <select id="rentSort">
+          <option value="apy">بالاترین APY</option>
+          <option value="price">کمترین کف اجاره</option>
+          <option value="duration">مدت اجاره</option>
+          <option value="anonymous">Anonymous در اولویت</option>
+        </select>
+      </div>
+    </section>
+
+    <section class="rent-kpis">
+      <article class="panel rent-kpi"><span data-i18n="rentFloorKpi">کف اجاره روزانه</span><b id="rentFloor">—</b><small data-i18n="rentFloorUnit">GRAM / روز</small></article>
+      <article class="panel rent-kpi"><span data-i18n="rentMedianKpi">میانه اجاره روزانه</span><b id="rentMedian">—</b><small data-i18n="rentFloorUnit">GRAM / روز</small></article>
+      <article class="panel rent-kpi"><span data-i18n="rentAnonymousKpi">آگهی Anonymous</span><b id="rentAnonymousCount">—</b><small data-i18n="priorityLabel">اولویت نمایش</small></article>
+      <article class="panel rent-kpi"><span data-i18n="rentApyKpi">بالاترین APY قابل محاسبه</span><b id="rentBestApy">—</b><small data-i18n="grossApy">بازده ناخالص سالانه</small></article>
+    </section>
+
+    <section class="rent-history">
+      <div class="rent-history-head"><b data-i18n="rentHistoryTitle">میانگین اجاره‌های ثبت‌شده</b><span id="rentHistoryStatus" class="muted small">در انتظار تاریخچه…</span></div>
+      <div class="rent-history-grid" id="rentHistoryGrid">
+        <article class="panel rent-history-card"><span>Numbers</span><div class="rent-history-values"><div><b>—</b><small>۷ روز</small></div><div><b>—</b><small>۳۰ روز</small></div></div></article>
+        <article class="panel rent-history-card"><span>Gifts</span><div class="rent-history-values"><div><b>—</b><small>۷ روز</small></div><div><b>—</b><small>۳۰ روز</small></div></div></article>
+        <article class="panel rent-history-card"><span>Usernames</span><div class="rent-history-values"><div><b>—</b><small>۷ روز</small></div><div><b>—</b><small>۳۰ روز</small></div></div></article>
+      </div>
+    </section>
+
+    <div class="rent-disclaimer" data-i18n="apyDisclosure">APY گیفت‌ها بر اساس کف قیمت همان مدل از فید مدل‌ها و نرخ اجاره Marketapp محاسبه می‌شود. در صورت نبود تطبیق معتبر مدل، APY نمایش داده نمی‌شود. محاسبه ناخالص است و کارمزد، خالی‌ماندن روزها، مالیات و ریسک قیمت را لحاظ نمی‌کند.</div>
+    <div id="rentListings" class="rent-listings">
+      <div class="panel rent-empty"><b data-i18n="rentNotLoaded">آگهی‌های اجاره به‌صورت خودکار از Marketapp دریافت می‌شوند.</b><span>اتصال امن از طریق Cloudflare Worker انجام می‌شود؛ بازدیدکننده نیازی به وارد کردن آدرس یا توکن ندارد.</span></div>
+    </div>
+    <div class="data-explain" id="rentSourceNote">Source: Marketapp public rent endpoints · data availability and CORS depend on browser access.</div>
+  </section>
+
+  <nav class="bottom-nav" aria-label="Main navigation">
+    <button class="nav-item active" data-page="market"><span class="nav-ico">⌂</span><span data-i18n="navMarket">بازار</span></button>
+    <button class="nav-item" data-page="collections"><span class="nav-ico">▦</span><span data-i18n="navCollections">کالکشن‌ها</span></button>
+    <button class="nav-item" data-page="analysis"><span class="nav-ico">⌁</span><span data-i18n="navAnalysis">تحلیل</span></button>
+    <button class="nav-item" data-page="rent"><span class="nav-ico">⇄</span><span data-i18n="navRent">رنت NFT</span></button>
+  </nav>
+
+  <footer class="datafooter"><span id="lastUpdated">—</span><span><a href="https://tggifts.com" target="_blank" rel="noopener">Data: TG Gifts (tggifts.com)</a> · <a href="https://salestracker.tg" target="_blank" rel="noopener">Sales Tracker · transaction references</a> · <a href="https://balticassets.eu" target="_blank" rel="noopener">Telegram gifts floor prices, Baltic Assets</a> · <a href="https://api.changes.tg/" target="_blank" rel="noopener">Gift images & model artwork: thanks to @GiftChanges (api.changes.tg)</a> · CC BY 4.0</span><span data-i18n="footerDisclaimer">Research terminal v1.5 · No database required</span></footer>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+(() => {
+'use strict';
+const API={tgCsv:'https://tggifts.com/data/floors-daily.csv',tgDemand:'https://tggifts.com/data/demand.json',tgIndex:'https://tggifts.com/data/index.json',tgModels:'https://tggifts.com/data/models-daily.json',ghCsv:'https://raw.githubusercontent.com/Atlannn/telegram-gifts-floor-price/main/data/floor_prices.csv',ghRates:'https://raw.githubusercontent.com/Atlannn/telegram-gifts-floor-price/main/data/rates.csv',giftImageMap:'https://cdn.changes.tg/gifts/id-to-name.json',modelsDaily:'https://tggifts.com/data/models-daily.json',giftApi:'https://api.changes.tg',salesTracker:'https://salestracker.tg',binance:'https://data-api.binance.vision/api/v3'};
+const $=id=>document.getElementById(id);
+const MARKETAPP_PROXY='https://gift-intel-marketapp.salarkhiabani76.workers.dev';
+const state={lang:'fa',items:[],selected:null,activeCollection:'all',range:30,horizon:7,sortDesc:true,displayUnit:'GRAM',gramUsd:null,btc:null,eth:null,cryptoSeries:{},giftIds:new Map(),demand:new Map(),index:null,sourceErrors:[],lastFetch:null,featureCount:0,collectionPage:1,pageSize:10,modelFloors:new Map(),modelCache:new Map(),models:[],modelLoading:false,salesCache:new Map(),salesLoading:false,salesSummary:null,marketappToken:'',rentType:'numbers',rentNumbers:[],rentGifts:[],rentLoading:false,rentError:null,rentLastFetch:null,rentHistory:{numbers:[],gifts:[],usernames:[]},rentHistoryLoading:false,rentHistoryUpdated:null,rentHistoryError:null,rentCapitalOverrides:{}};
+const I18N={
+fa:{brandtag:'ترمینال کمی بازار گیفت تلگرام',connecting:'در حال اتصال به منابع بازار',connected:'داده بازار دریافت شد',partial:'اتصال ناقص · بخشی از داده‌ها',offline:'منبع داده در دسترس نیست',eyebrow:'هوشمندی کمی بازار',heroTitle:'بازار گیفت تلگرام؛ با زبان داده.',heroText:'ردیابی تاریخی قیمت کف، سیگنال‌های بین‌بازاری و ارزش‌گذاری سناریومحور؛ برای تحقیق، نه قطعیت. هر تخمین با پوشش داده و میزان عدم‌قطعیت همراه است.',metricModel:'ترکیب مدل',metricCoverage:'پوشش کالکشن',metricHorizon:'افق پیش‌بینی',marketIndex:'شاخص بازار گیفت تلگرام',indexSource:'شاخص روزانه · قیمت کف',notice:'نکته داده: فید رایگان قیمت کف را به GRAM منتشر می‌کند. در حالت USDT، تاریخچه با نرخ بسته‌شدن GRAM/USDT همان روز و قیمت آخرین اسنپ‌شات با نرخ متناظر آن تاریخ تبدیل می‌شود؛ این قیمت آگهی مستقل بازار USDT نیست. کف‌ها قیمت درخواستی‌اند، نه فروش قطعی.',kpiCollections:'کالکشن‌های ردیابی‌شده',kpiCollectionsSub:'کالکشن‌های موجود در فید روزانه',kpiGram:'GRAM / تتر',kpiBTC:'بیت‌کوین / دلار',kpiData:'آخرین اسنپ‌شات گیفت',priceHistory:'تاریخچه قیمت',forecastTitle:'چشم‌انداز قیمت ترکیبی',forecastSub:'ترکیب روند · دامنه نوسان · تعدیل رژیم بازار',baseProjection:'سناریوی پایه',confidence:'کیفیت مدل · امتیاز ابتکاری',bearCase:'سناریوی نزولی',baseCase:'سناریوی پایه',bullCase:'سناریوی صعودی',universeTitle:'جهان گیفت‌ها',thCollection:'کالکشن',thFloor:'قیمت کف',thChange:'تغییر ۷ روزه',thSales:'فروش اخیر',thSignal:'سیگنال',waitingData:'در انتظار دریافت داده عمومی بازار…',assetProfile:'پروفایل دارایی',collectionLevel:'نمای بازار در سطح کالکشن',allTimeHigh:'بیشترین مقدار مشاهده‌شده',allTimeLow:'کمترین مقدار مشاهده‌شده',volatility:'نوسان سالانه‌شده',sampleSize:'نقاط تاریخچه',compositeSignal:'سیگنال ترکیبی',momentumLabel:'مومنتوم',trendLabel:'کیفیت روند',demandLabel:'امتیاز تقاضا',salesLabel:'فروش ثبت‌شده / روز',drawdownLabel:'افت از سقف ۳۰روزه',rarityLabel:'داده کمیابی / شماره',notAvailable:'در دسترس نیست',engineTitle:'تشخیص‌گرهای مدل',engineSub:'ورودی‌هایی که واقعاً استفاده می‌شوند',engineTrend:'روند چندبازه‌ای',engineTrendSub:'بازده لگاریتمی، شیب رگرسیون، EMA و مومنتوم در پنجره‌های موجود.',engineRisk:'ریسک و نوسان',engineRiskSub:'پراکندگی متحرک، افت قیمت، موقعیت در دامنه و مقیاس عدم‌قطعیت.',engineDemand:'تقاضای مشاهده‌شده',engineDemandSub:'امتیاز تقاضای منتشرشده و تعداد فروش ثبت‌شده، در صورت وجود.',engineMacro:'رژیم بازار کریپتو',engineMacroSub:'جهت روزانه BTC و ETH؛ قیمت GRAM فقط برای تبدیل ارز استفاده می‌شود.',modelDisclosure:'این مدل کمی است و شبکه یادگیری عمیق آموزش‌دیده نیست. امتیاز کیفیت، شاخص ابتکاری پوشش داده و ثبات مدل است، نه احتمال موفقیت. در صورت نبود داده رایگان، کمیابی، فروش در سطح شماره سریال، تعداد خریدار یا دفتر سفارش کامل حدس زده نمی‌شود. دامنه سناریوها فاصله اطمینان کالیبره‌شده نیست.',footerDisclaimer:'ترمینال پژوهشی v1.5 · بدون دیتابیس · نه توصیه مالی',chartAsking:'کف درخواستی روزانه · اسنپ‌شات Fragment',baseCaseLabel:'سناریوی پایه',forecastDisclaimer:'دامنه سناریو بر پایه نوسان تاریخی و شیب روند ساخته شده و احتمال آماری تضمین‌شده نیست.',noHistory:'برای این کالکشن تاریخچه کافی وجود ندارد.',dataUnavailable:'داده قابل‌استفاده دریافت نشد. منبع، CORS یا شبکه را بررسی کنید.',search:'جست‌وجوی کالکشن…',sortChange:'مرتب‌سازی بر اساس تغییر',updated:'آخرین به‌روزرسانی',coverageUnit:'کالکشن',historyPoints:'نقطه',daysAgo:'روز قبل',freshToday:'به‌روز امروز',stale:'قدیمی',fresh:'به‌روز',noSales:'—',signalBull:'صعودی',signalBear:'نزولی',signalNeutral:'خنثی',signalNone:'داده ناکافی',range7:'۷ روز',range30:'۳۰ روز',range90:'۹۰ روز',rangeAll:'کل تاریخچه',forecastMove:'تغییر سناریوی پایه در افق انتخابی',marketMood:'حال‌وهوای بازار',cryptoUnavailable:'داده کریپتو در دسترس نیست',priceOnly:'فقط داده قیمت کف',featureSignals:'سیگنال مشتق‌شده',currencyGram:'GRAM',currencyUsd:'USD',from:'از',to:'تا',dataError:'برخی منابع پاسخ ندادند',allCollections:'همه کالکشن‌ها',collectionMenuTitle:'فهرست کالکشن‌ها',collectionMenuSub:'کالکشن موردنظر را انتخاب یا مرور کنید',selectCollection:'انتخاب کالکشن',noResults:'نتیجه‌ای پیدا نشد',floorUnit:'قیمت کف بر حسب GRAM',sample:'نمونه',featureSignalsCount:'سیگنال مشتق‌شده محاسبه شد',navMarket:'بازار',navCollections:'کالکشن‌ها',navAnalysis:'تحلیل',investmentView:'ارزیابی قابل‌فهم',investmentDisclaimer:'این رتبه‌بندی ابزار غربالگری است، نه توصیه خرید یا تضمین بازده.',unitGram:'کف به گرم',unitUsdt:'معادل تتر',usdtEquivalentNote:'معادل تتر با تبدیل کف GRAM به نرخ لحظه‌ای GRAM/USDT؛ قیمت آگهی مستقل USDT نیست.',ratingInsufficient:'داده ناکافی',ratingResearch:'ارزش بررسی بیشتر',ratingWatch:'نیازمند رصد',ratingWeak:'شرایط فعلاً ضعیف',ratingRisk:'ریسک بالا',reasonTrendUp:'روند اخیر مثبت است',reasonTrendDown:'روند اخیر منفی است',reasonTrendUnknown:'روند کوتاه‌مدت داده کافی ندارد',reasonDemand:'تقاضای ثبت‌شده وجود دارد',reasonNoDemand:'داده تقاضا موجود نیست',reasonHistory:'تاریخچه برای ارزیابی محدود است',reasonVolatile:'نوسان تاریخی بالاست',reasonSales:'فعالیت فروش پایین است',reasonBalanced:'نشانه‌ها ترکیبی‌اند',periodTitle:'میانگین تاریخی قیمت کف',salesHistoryTitle:'تحلیل معاملات واقعی',modelsTitle:'مدل‌های این کالکشن',topSalesTitle:'رکورد بالاترین فروش ثبت‌شده',bottomSalesTitle:'فهرست ۱۰ فروش گران‌تر و ارزان‌تر',navRent:'رنت NFT',rentTitle:'تحلیل بازار اجاره NFT',rentIntro:'آگهی‌های اجاره شماره‌های Anonymous و گیفت‌های کلکسیونی، کف اجاره و بازده بالقوه.',rentListings:'آگهی‌های فعال',marketappConnect:'اتصال Marketapp',marketappTokenNote:'اتصال امن از طریق Cloudflare Worker.',connectLoad:'اتصال و دریافت آگهی‌ها',marketappSecurity:'توکن فقط در Secretهای Cloudflare نگهداری می‌شود و هرگز به مرورگر ارسال نمی‌شود.',anonymousFirst:'Anonymous / Numbers',giftRentals:'Gift NFTs',sortBy:'مرتب‌سازی',refreshRent:'به‌روزرسانی',rentFloorKpi:'کف اجاره روزانه',rentMedianKpi:'میانه اجاره روزانه',rentAnonymousKpi:'آگهی Anonymous',rentApyKpi:'بالاترین APY قابل محاسبه',rentFloorUnit:'GRAM / روز',priorityLabel:'اولویت نمایش',grossApy:'بازده ناخالص سالانه',apyDisclosure:'APY گیفت‌ها بر اساس کف قیمت همان مدل از فید مدل‌ها و نرخ اجاره Marketapp محاسبه می‌شود؛ اگر مدل یا کف آن مشخص نباشد، APY نمایش داده نمی‌شود. محاسبه ناخالص است و خالی‌ماندن روزها، کارمزد، ریسک قیمت، مالیات و پایان زودهنگام اجاره را لحاظ نمی‌کند.',rentNotLoaded:'آگهی‌های اجاره به‌صورت خودکار از Marketapp دریافت می‌شوند.',rentTokenRequired:'منابع رایگان هستند اما احراز هویت با API token لازم است.',rentNoListings:'در حال حاضر آگهی اجاره‌ای از API دریافت نشد.',rentApiReady:'اتصال موفق',rentApiError:'خطا در اتصال API',rentLoading:'در حال دریافت آگهی‌ها…',rentTokenMissing:'اتصال خودکار Marketapp در دسترس نیست.',rentPriceDay:'قیمت روزانه',rentMinTotal:'حداقل هزینه اجاره',rentDuration:'مدت اجاره',rentAssetValue:'کف قیمت مدل',rentApy:'APY ناخالص',rentAnnualGross:'درآمد ناخالص سالانه',rentInvestment:'ارزیابی اجاره',rentStrong:'بازده بالقوه جذاب',rentModerate:'بازده متوسط',rentWeak:'بازده پایین',rentNoValue:'کف قیمت مدل موجود نیست؛ APY محاسبه نشد',rentNoDuration:'مدت اجاره نامشخص',rentAnonymousTag:'ANONYMOUS · اولویت',rentOtherNumber:'شماره قابل اجاره',rentGiftTag:'گیفت قابل اجاره',rentSource:'اجاره: Marketapp · کف مدل: TG Gifts',rentCors:'اگر درخواست مرورگر با CORS مسدود شد، این endpoint از هاست استاتیک قابل فراخوانی نیست و به proxy امن نیاز دارد.',rentKeyWarning:'کلید API را در مخزن عمومی GitHub قرار ندهید. توکن واردشده در این صفحه ذخیره نمی‌شود.',sortApy:'بالاترین APY',sortPrice:'کمترین کف اجاره',sortDuration:'مدت اجاره',sortAnonymous:'Anonymous در اولویت',rentUnavailable:'اطلاعات کافی برای محاسبه بازده وجود ندارد.',rentHistoryTitle:'میانگین نرخ اجاره ثبت‌شده',rentHistoryLoading:'در حال دریافت تاریخچه…',rentHistoryReady:'تاریخچه به‌روز شد',rentHistoryError:'تاریخچه در دسترس نیست',rentHistoryEmpty:'داده‌ای در این بازه ثبت نشده',rentHistoryDaily:'GRAM / روز',rentHistory7d:'۷ روز',rentHistory30d:'۳۰ روز'},
+en:{brandtag:'TELEGRAM NFT QUANT TERMINAL',connecting:'CONNECTING TO MARKET FEEDS',connected:'MARKET DATA RECEIVED',partial:'PARTIAL CONNECTION · SOME FEEDS',offline:'MARKET FEED UNAVAILABLE',eyebrow:'QUANTITATIVE MARKET INTELLIGENCE',heroTitle:'Telegram Gifts, decoded by data.',heroText:'Historical floor tracking, cross-market signals and scenario-based valuation — built for research, not certainty. Every estimate is labeled with its data coverage and uncertainty.',metricModel:'MODEL STACK',metricCoverage:'COLLECTION COVERAGE',metricHorizon:'FORECAST HORIZON',marketIndex:'TG GIFTS MARKET INDEX',indexSource:'Daily index · floor prices',notice:'Data note: the free floor feed is quoted in GRAM. In USDT mode, historical chart points use that day’s GRAM/USDT close and the latest snapshot uses its matching dated rate; this is not an independent USDT-market listing. Floors are asking prices, not completed sales.',kpiCollections:'TRACKED COLLECTIONS',kpiCollectionsSub:'Collections in connected daily feed',kpiGram:'GRAM / USDT',kpiBTC:'BTC / USD',kpiData:'LATEST GIFT SNAPSHOT',priceHistory:'PRICE HISTORY',forecastTitle:'HYBRID PRICE OUTLOOK',forecastSub:'Trend blend · volatility envelope · market regime adjustment',baseProjection:'BASE-CASE PROJECTION',confidence:'MODEL QUALITY · HEURISTIC',bearCase:'BEAR CASE',baseCase:'BASE CASE',bullCase:'BULL CASE',universeTitle:'GIFT UNIVERSE',thCollection:'COLLECTION',thFloor:'FLOOR',thChange:'7D CHANGE',thSales:'RECENT SALES',thSignal:'SIGNAL',waitingData:'Waiting for public market data…',assetProfile:'ASSET PROFILE',collectionLevel:'Collection-level market view',allTimeHigh:'OBSERVED HIGH',allTimeLow:'OBSERVED LOW',volatility:'ANNUALIZED VOL.',sampleSize:'HISTORY POINTS',compositeSignal:'COMPOSITE SIGNAL',momentumLabel:'Momentum',trendLabel:'Trend quality',demandLabel:'Demand score',salesLabel:'Recent sales / day',drawdownLabel:'30D drawdown',rarityLabel:'Rarity / serial data',notAvailable:'NOT AVAILABLE',engineTitle:'MODEL DIAGNOSTICS',engineSub:'What the engine actually uses',engineTrend:'Multi-window trend',engineTrendSub:'Log returns, regression slopes, EMA and momentum across available windows.',engineRisk:'Risk & volatility',engineRiskSub:'Rolling dispersion, drawdown, range position and forecast uncertainty scaling.',engineDemand:'Observed demand',engineDemandSub:'Published demand score and recorded recent sales, where available.',engineMacro:'Crypto regime',engineMacroSub:'BTC / ETH daily market direction; GRAM quote used only for fiat conversion.',modelDisclosure:'This is a quantitative model, not a trained deep-learning system. Model quality is a heuristic data-coverage/stability score, not a probability of success. No rarity, serial-level sales, buyer counts or full order book are inferred when the free feed does not publish them. Scenario bands are not calibrated confidence intervals.',footerDisclaimer:'Research terminal v1.5 · No database required',chartAsking:'DAILY ASKING FLOOR · FRAGMENT SNAPSHOT',baseCaseLabel:'Base case',forecastDisclaimer:'Scenario envelope uses historical volatility and trend slope; it is not a guaranteed statistical probability.',noHistory:'Not enough history is available for this collection.',dataUnavailable:'No usable data received. Check source, CORS or network.',search:'Search collections…',sortChange:'Sort by change',updated:'Last updated',coverageUnit:'collections',historyPoints:'points',daysAgo:'days ago',freshToday:'updated today',stale:'stale',fresh:'fresh',noSales:'—',signalBull:'Bullish',signalBear:'Bearish',signalNeutral:'Neutral',signalNone:'Insufficient data',range7:'7 days',range30:'30 days',range90:'90 days',rangeAll:'All history',forecastMove:'Base-case change over selected horizon',marketMood:'Market regime',cryptoUnavailable:'Crypto data unavailable',priceOnly:'Floor price data only',featureSignals:'derived signals',currencyGram:'GRAM',currencyUsd:'USD',from:'From',to:'To',dataError:'Some sources did not respond',allCollections:'All collections',collectionMenuTitle:'COLLECTION DIRECTORY',collectionMenuSub:'Browse and select a gift collection',selectCollection:'Select a collection',noResults:'No matches found',floorUnit:'Floor in GRAM',sample:'Sample',featureSignalsCount:'derived signals calculated',navMarket:'Market',navCollections:'Collections',navAnalysis:'Analysis',investmentView:'Plain-language assessment',investmentDisclaimer:'Screening aid only — not a buy recommendation or return guarantee.',unitGram:'GRAM floor',unitUsdt:'USDT equivalent',usdtEquivalentNote:'Converted from the GRAM floor at the live GRAM/USDT rate; not a separate USDT marketplace listing.',ratingInsufficient:'Insufficient data',ratingResearch:'Worth researching',ratingWatch:'Monitor closely',ratingWeak:'Weak conditions',ratingRisk:'High risk',reasonTrendUp:'Recent trend is positive',reasonTrendDown:'Recent trend is negative',reasonTrendUnknown:'Recent trend data is unavailable',reasonDemand:'Recorded demand is present',reasonNoDemand:'Demand data is unavailable',reasonHistory:'History is too limited for a firm view',reasonVolatile:'Historical volatility is high',reasonSales:'Trading activity is low',reasonBalanced:'Signals are mixed',periodTitle:'Historical floor benchmarks',salesHistoryTitle:'Realized sales intelligence',modelsTitle:'Collection models',topSalesTitle:'Highest recorded sale',bottomSalesTitle:'Top / bottom 10 by period',navRent:'NFT Rent',rentTitle:'NFT rental intelligence',rentIntro:'Rental listings for Anonymous numbers and collectible gifts, daily rent floors and potential yield.',rentListings:'Active listings',marketappConnect:'Marketapp connection',marketappTokenNote:'Secure connection through your Cloudflare Worker.',connectLoad:'Connect & load listings',marketappSecurity:'The Marketapp token stays in Cloudflare Secrets and is never sent to the browser.',anonymousFirst:'Anonymous / Numbers',giftRentals:'Gift NFTs',sortBy:'Sort',refreshRent:'Refresh',rentFloorKpi:'Daily rent floor',rentMedianKpi:'Median daily rent',rentAnonymousKpi:'Anonymous listings',rentApyKpi:'Highest calculable APY',rentFloorUnit:'GRAM / day',priorityLabel:'Display priority',grossApy:'Gross annualized yield',apyDisclosure:'Gift APY uses the model floor from the model-price feed and the rental rate from Marketapp. If the model or its floor cannot be matched, APY is not shown. Gross calculation excludes vacancy, fees, price risk, taxes and early termination.',rentNotLoaded:'Rental listings load automatically from Marketapp.',rentTokenRequired:'The endpoints are free to call but require API-token authentication.',rentNoListings:'No rental listings were returned by the API.',rentApiReady:'Connected',rentApiError:'API connection error',rentLoading:'Loading rental listings…',rentTokenMissing:'Automatic Marketapp connection is unavailable.',rentPriceDay:'Daily rent',rentMinTotal:'Minimum rent cost',rentDuration:'Rental duration',rentAssetValue:'Model floor',rentApy:'Gross APY',rentAnnualGross:'Gross annual income',rentInvestment:'Rental assessment',rentStrong:'Attractive potential yield',rentModerate:'Moderate yield',rentWeak:'Low yield',rentNoValue:'Model floor unavailable; APY not calculated',rentNoDuration:'Rental duration unavailable',rentAnonymousTag:'ANONYMOUS · PRIORITY',rentOtherNumber:'Number available to rent',rentGiftTag:'Gift available to rent',rentSource:'Rent: Marketapp · Model floor: TG Gifts',rentCors:'If browser requests are blocked by CORS, this endpoint cannot be called from static hosting and requires a secure proxy.',rentKeyWarning:'Never put your API key in a public GitHub repository. The token entered here is not persisted.',sortApy:'Highest APY',sortPrice:'Lowest rent floor',sortDuration:'Rental duration',sortAnonymous:'Prioritize Anonymous',rentUnavailable:'Not enough data to calculate yield.',rentHistoryTitle:'Historical rental rate averages',rentHistoryLoading:'Loading rental history…',rentHistoryReady:'History updated',rentHistoryError:'History unavailable',rentHistoryEmpty:'No records in this period',rentHistoryDaily:'GRAM / day',rentHistory7d:'7 days',rentHistory30d:'30 days'}
+};
+function t(key){return (I18N[state.lang]&&I18N[state.lang][key])||I18N.en[key]||key}
+function setLanguage(){document.documentElement.lang=state.lang;document.documentElement.dir=state.lang==='fa'?'rtl':'ltr';document.body.classList.toggle('rtl',state.lang==='fa');document.querySelectorAll('[data-i18n]').forEach(el=>{const key=el.dataset.i18n;if(I18N[state.lang][key])el.textContent=t(key)});$('langBtn').textContent=state.lang==='fa'?'EN':'فا';$('giftSearch').placeholder=t('search');$('giftSearch').setAttribute('aria-label',t('search'));$('sortBtn').title=t('sortChange');$('refreshBtn').title=state.lang==='fa'?'به‌روزرسانی داده':'Refresh data';renderAll();if(state.selected){renderPeriodSummary(state.selected);renderSalesSummary(state.selected);renderModels(state.selected)}}
+function num(v){if(v===null||v===undefined||v==='')return null;const n=Number(String(v).replace(/[,\s]/g,''));return Number.isFinite(n)?n:null}
+function clamp(x,a,b){return Math.max(a,Math.min(b,x))}
+function mean(a){return a.length?a.reduce((s,x)=>s+x,0)/a.length:0}
+function median(a){if(!a.length)return 0;const b=[...a].sort((x,y)=>x-y),m=Math.floor(b.length/2);return b.length%2?b[m]:(b[m-1]+b[m])/2}
+function stdev(a){if(a.length<2)return 0;const m=mean(a);return Math.sqrt(a.reduce((s,x)=>s+(x-m)**2,0)/(a.length-1))}
+function parseCSV(text){const rows=[];let row=[],cell='',q=false;for(let i=0;i<text.length;i++){const c=text[i];if(c==='"'){if(q&&text[i+1]==='"'){cell+='"';i++}else q=!q}else if(c===','&&!q){row.push(cell);cell=''}else if((c==='\n'||c==='\r')&&!q){if(c==='\r'&&text[i+1]==='\n')i++;row.push(cell);if(row.some(x=>x!==''))rows.push(row);row=[];cell=''}else cell+=c}if(cell.length||row.length){row.push(cell);rows.push(row)}if(!rows.length)return[];const headers=rows.shift().map(x=>x.trim().toLowerCase().replace(/^\ufeff/,''));return rows.map(r=>Object.fromEntries(headers.map((h,i)=>[h,(r[i]||'').trim()])))}
+async function fetchText(url){const controller=new AbortController();const timer=setTimeout(()=>controller.abort(),14000);try{const r=await fetch(url,{signal:controller.signal,cache:'default',headers:{'Accept':'application/json,text/csv;q=0.9,*/*;q=0.8'}});if(!r.ok)throw new Error(`${r.status} ${r.statusText}`);return await r.text()}finally{clearTimeout(timer)}}
+async function fetchJSON(url){return JSON.parse(await fetchText(url))}
+function slugify(s){return String(s||'').toLowerCase().trim().replace(/[^a-z0-9]+/g,'').slice(0,80)}
+function parseFloorRows(rows,source){const out=[];for(const r of rows){const date=r.date||r.day||r.snapshot_date||r.observed_at;const rawSlug=r.collection_slug||r.slug||r.collection||r.collection_name||r.name||r.title;const slug=slugify(rawSlug);const price=num(r.floor_gram??r.floor??r.price_gram??r.floor_price??r.price);if(!slug||!date||!price||price<=0)continue;const sales=num(r.recent_sales??r.sales??r.sales_count??r.sale_count);out.push({slug,name:r.collection_name||r.name||r.title||String(rawSlug).replace(/[-_]/g,' '),date:String(date).slice(0,10),price,sales,source})}return out}
+function normalizeDemand(obj){const map=new Map();const visit=(v,key='')=>{if(Array.isArray(v)){v.forEach(x=>visit(x,key));return}if(!v||typeof v!=='object')return;const slug=slugify(v.collection_slug||v.slug||v.collection||v.handle||v.name||key);const score=num(v.demand_score??v.score??v.demand??v.hunt_score);const sales=num(v.sales_per_day??v.sales_per_24h??v.sales_day??v.sales_per_day_72h);if(slug&&score!==null)map.set(slug,{score:clamp(score,0,100),sales});for(const [k,x] of Object.entries(v)){if(x&&typeof x==='object')visit(x,k)}};visit(obj);return map}
+function normalizeIndex(obj){if(!obj||typeof obj!=='object')return null;const latest=obj.latest||obj.current||{};let value=num(latest.value??latest.close??obj.value??obj.close),date=latest.date||obj.date||obj.generated||null,change=num(latest.change_1d_pct??latest.change_pct??obj.change_1d_pct??obj.change_pct);if(change!==null&&Math.abs(change)>1)change/=100;if(value===null&&Array.isArray(obj.history)&&obj.history.length){const row=obj.history.at(-1);value=num(row.value??row.close);date=date||row.date;change=change??num(row.change_pct);if(change!==null&&Math.abs(change)>1)change/=100}return value===null?null:{value,date:date?String(date).slice(0,10):null,change}}
+function indexFloorRows(obj){const date=obj?.latest?.date||obj?.date||null;const list=Array.isArray(obj?.constituents)?obj.constituents:[];if(!date)return[];return list.map(c=>({slug:slugify(c.slug||c.collection_slug||c.name),name:c.name||c.collection_name||c.slug,date,price:num(c.floor_gram),sales:num(c.recent_sales),source:'TG Gifts Index'})).filter(x=>x.slug&&x.price>0)}
+function mergeRows(primary,secondary){const m=new Map();for(const r of secondary)m.set(`${r.slug}|${r.date}`,r);for(const r of primary)m.set(`${r.slug}|${r.date}`,r);return [...m.values()]}
+function buildItems(rows){const map=new Map();for(const r of rows){if(!map.has(r.slug))map.set(r.slug,{slug:r.slug,name:r.name,history:[],source:r.source});const it=map.get(r.slug);if(r.name&&(!/^[a-z0-9_-]+$/i.test(r.name)||!it.name))it.name=r.name;it.history.push({date:r.date,price:r.price,sales:r.sales});if(r.source==='TG Gifts')it.source='TG Gifts'}for(const it of map.values()){const uniq=new Map();for(const p of it.history)uniq.set(p.date,p);it.history=[...uniq.values()].sort((a,b)=>a.date.localeCompare(b.date));it.latest=it.history[it.history.length-1];it.demand=state.demand.get(it.slug)||null;it.metrics=analyze(it)}return [...map.values()].filter(x=>x.latest).sort((a,b)=>a.name.localeCompare(b.name))}
+function getWindow(arr,n){return arr.slice(Math.max(0,arr.length-n))}
+function regressionSlope(points){if(points.length<3)return 0;const x=points.map(p=>(new Date(p.date+'T00:00:00Z').getTime()-new Date(points[0].date+'T00:00:00Z').getTime())/86400000);const y=points.map(p=>Math.log(p.price));const xm=mean(x),ym=mean(y);let nume=0,den=0;for(let i=0;i<x.length;i++){nume+=(x[i]-xm)*(y[i]-ym);den+=(x[i]-xm)**2}return den?nume/den:0}
+function ema(values,period){if(!values.length)return 0;const k=2/(period+1);let x=values[0];for(let i=1;i<values.length;i++)x=values[i]*k+x*(1-k);return x}
+function rsi(prices){if(prices.length<3)return 50;const diffs=[];for(let i=1;i<prices.length;i++)diffs.push(prices[i]/prices[i-1]-1);const w=diffs.slice(-14);const gains=w.filter(x=>x>0),loss=w.filter(x=>x<0).map(Math.abs);const avgG=mean(gains),avgL=mean(loss);if(avgL===0)return 100;if(avgG===0)return 0;return 100-(100/(1+avgG/avgL))}
+function analyze(it){const h=it.history,p=h.map(x=>x.price),n=p.length,last=it.latest?.price||p.at(-1)||0;const ret=(days)=>{if(n<2)return null;const end=h[n-1],endTime=new Date(end.date+'T00:00:00Z').getTime(),target=endTime-days*86400000;let ix=-1;for(let i=n-2;i>=0;i--){if(new Date(h[i].date+'T00:00:00Z').getTime()<=target){ix=i;break}}if(ix<0)return null;const span=(endTime-new Date(h[ix].date+'T00:00:00Z').getTime())/86400000;if(span<days-2||span>days+3)return null;return last/h[ix].price-1};const returns=[];for(let i=1;i<n;i++){const d=(new Date(h[i].date+'T00:00:00Z')-new Date(h[i-1].date+'T00:00:00Z'))/86400000;if(d>0&&d<=7)returns.push(Math.log(p[i]/p[i-1])/d)}const dailyVol=stdev(returns);const windows=[3,5,7,10,14,21,30,45,60,90,120,180];const features={};let count=0;for(const w of windows){if(n>=w){const wp=getWindow(h,w),wprices=wp.map(x=>x.price),slope=regressionSlope(wp);features[`ret_${w}`]=wp.length>1?wprices.at(-1)/wprices[0]-1:0;features[`slope_${w}`]=slope;features[`vol_${w}`]=stdev(wprices.slice(1).map((v,i)=>Math.log(v/wprices[i])));features[`ema_gap_${w}`]=last/ema(wprices,Math.min(w,21))-1;features[`range_pos_${w}`]=(last-Math.min(...wprices))/(Math.max(...wprices)-Math.min(...wprices)||1);features[`rsi_${w}`]=rsi(wprices);count+=6}}
+ const recent7=getWindow(h,7),recent30=getWindow(h,30),recent90=getWindow(h,90);const r7=ret(7),r30=ret(30),r90=ret(90);const slope7=regressionSlope(recent7),slope30=regressionSlope(recent30),slope90=regressionSlope(recent90);const hi30=Math.max(...recent30.map(x=>x.price)),lo30=Math.min(...recent30.map(x=>x.price));const dd30=hi30?last/hi30-1:0;const sales7=recent7.map(x=>x.sales).filter(x=>x!==null&&x!==undefined);const salesDay=sales7.length?mean(sales7):it.demand?.sales??null;const demandScore=it.demand?.score??null;const momentum=clamp(50+(((r7??0)*.65+(r30??0)*.35)*100*1.6),0,100);const trend=clamp(50+(slope30/(dailyVol||.012))*9,0,100);const demand=demandScore===null?(salesDay===null?null:clamp(20+Math.log1p(Math.max(0,salesDay))*14,0,100)):demandScore;const activity=salesDay===null?null:clamp(Math.log1p(Math.max(0,salesDay))*20,0,100);const quality=clamp((Math.min(n,45)/45)*65+(salesDay!==null?20:0)+(n>=14?15:0),0,100);const scoreParts=[[momentum,.27],[trend,.28],[demand,.20],[activity,.10],[quality,.15]].filter(x=>x[0]!==null);const score=scoreParts.length?scoreParts.reduce((s,x)=>s+x[0]*x[1],0)/scoreParts.reduce((s,x)=>s+x[1],0):null;const drift=clamp(.48*slope7+.37*slope30+.15*slope90,-.004,.004);const vol=dailyVol||Math.max(.008,stdev(recent30.map(x=>x.price).slice(1).map((v,i)=>Math.log(v/recent30[i].price))));count+=18;return {n,r7,r30,r90,slope7,slope30,slope90,dailyVol:vol,annualVol:vol*Math.sqrt(365),hi30,lo30,dd30,salesDay,demandScore,momentum,trend,demand,activity,quality,score,drift,features,featureCount:count,rsi:rsi(getWindow(p,15)),rangePos:(last-lo30)/(hi30-lo30||1)}}
+function marketSentiment(){const rows=[];for(const key of ['BTC','ETH']){const h=state.cryptoSeries[key]||[];if(h.length>2){const a=h.at(-1).close,b=h[Math.max(0,h.length-8)].close;rows.push(a/b-1)}}return rows.length?mean(rows):0}
+function forecast(it,horizon){const m=it.metrics;if(!it.latest||m.n<3)return null;const h=m.n,last=it.latest.price;const macro=marketSentiment();const macroAdj=clamp(macro*.10,-.0012,.0012);const shrink=clamp((h-2)/24,0.12,1);const mu=(m.drift+macroAdj)*shrink;const sigma=Math.max(m.dailyVol,.008);const growth=mu*horizon;const spread=1.28*sigma*Math.sqrt(horizon)*(.78+Math.min(1.2,45/Math.max(h,4))*.35);const base=last*Math.exp(growth);const bear=last*Math.exp(growth-spread);const bull=last*Math.exp(growth+spread);const age=(Date.now()-new Date(it.latest.date+'T23:59:59Z').getTime())/86400000;let confidence=35+Math.min(24,h*1.3)+Math.min(15,Math.abs(m.r30)*100*.45);confidence-=Math.min(25,sigma*150);confidence-=Math.max(0,age-1)*7;confidence=clamp(confidence,15,82);return {base,bear,bull,change:base/last-1,confidence,mu,sigma,spread,age,macroAdj}}
+function fmtNum(x,d=2){if(x===null||x===undefined||!Number.isFinite(x))return '—';return new Intl.NumberFormat(state.lang==='fa'?'fa-IR':'en-US',{maximumFractionDigits:d,minimumFractionDigits:0}).format(x)}
+function fmtPrice(gram){if(gram===null||gram===undefined||!Number.isFinite(gram))return '—';if(state.lang==='fa')return fmtNum(gram,2)+' GRAM';return fmtNum(gram,2)+' GRAM'}
+function fmtPct(x){if(x===null||x===undefined||!Number.isFinite(x))return '—';const v=x*100;return `${v>0?'+':''}${fmtNum(v,2)}%`}
+function formatDate(s){if(!s)return '—';try{return new Date(s+'T00:00:00Z').toLocaleDateString(state.lang==='fa'?'fa-IR':'en-GB',{day:'2-digit',month:'short',year:'2-digit',timeZone:'UTC'})}catch{return s}}
+function setStatus(type,text){$('connectionStatus').className='status '+type;$('connectionText').textContent=text}
+function setToast(text){const el=$('toast');el.textContent=text;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),2800)}
+async function fetchBinanceSymbol(symbol){const url=`${API.binance}/klines?symbol=${symbol}&interval=1d&limit=1000`;const data=await fetchJSON(url);return data.map(x=>({date:new Date(Number(x[0])).toISOString().slice(0,10),open:Number(x[1]),high:Number(x[2]),low:Number(x[3]),close:Number(x[4]),volume:Number(x[5])})).filter(x=>x.close>0)}
+async function fetchCrypto(){
+ const names=['BTCUSDT','ETHUSDT','GRAMUSDT'];
+ const results=await Promise.allSettled(names.map(fetchBinanceSymbol));
+ const keys=['BTC','ETH','GRAM'];
+ for(let i=0;i<keys.length;i++){
+  if(results[i].status==='fulfilled')state.cryptoSeries[keys[i]]=results[i].value;
+ }
+ state.gramUsd=state.cryptoSeries.GRAM?.at(-1)?.close||null;
+ state.gramPair=state.gramUsd?'GRAMUSDT':null;
+ state.btc=state.cryptoSeries.BTC?.at(-1)?.close||null;
+ state.eth=state.cryptoSeries.ETH?.at(-1)?.close||null;
+ return Boolean(state.btc||state.eth||state.gramUsd);
+}
+function loadIndexMetric(obj){const idx=normalizeIndex(obj);if(idx)state.index=idx}
+function normalizeModelRows(obj){
+ const out=[];const seen=new Set();
+ const add=(row,ctx={})=>{
+  const slug=slugify(row.collection_slug||row.collectionSlug||row.slug||row.gift_slug||ctx.slug);
+  const collectionName=row.collection_name||row.collectionName||row.gift||ctx.collectionName||'';
+  const model=String(row.model||row.model_name||row.modelName||row.variant||ctx.model||'').trim();
+  const date=String(row.date||row.day||row.snapshot_date||'').slice(0,10);
+  const floor=num(row.floor_gram??row.floorGram??row.model_floor_gram??row.floor);
+  if(slug&&model&&date&&floor>0){const key=[slug,model,date].join('|');if(!seen.has(key)){seen.add(key);out.push({slug,collectionName,model,date,floor,rarity:num(row.rarity_permille??row.rarityPermille??row.rarity),listings:num(row.buy_now_listings??row.listings),thin:row.thin===true})}}
+ };
+ const walk=(node,ctx={},key='')=>{
+  if(!node||typeof node!=='object')return;
+  if(Array.isArray(node)){for(const item of node)if(item&&typeof item==='object')walk(item,ctx);return}
+  const local={...ctx};
+  local.slug=slugify(node.collection_slug||node.collectionSlug||node.slug||node.gift_slug||local.slug||'');
+  local.collectionName=node.collection_name||node.collectionName||node.gift||local.collectionName||'';
+  local.model=node.model||node.model_name||node.modelName||node.variant||local.model||'';
+  if((node.floor_gram!==undefined||node.floorGram!==undefined||node.model_floor_gram!==undefined)&&local.model)add(node,local);
+  for(const [k,v] of Object.entries(node)){
+   if(!v||typeof v!=='object')continue;
+   if(k==='collections'||k==='by_collection'){
+    if(Array.isArray(v))for(const x of v)walk(x,local);
+    else for(const [slug,child] of Object.entries(v))walk(child,{...local,slug:slugify(slug)});
+   }else if(k==='models'||k==='by_model'){
+    if(Array.isArray(v))for(const x of v)walk(x,{...local,model:local.model||''});
+    else for(const [model,child] of Object.entries(v))walk(child,{...local,model});
+   }else walk(v,local,k);
+  }
+ };
+ walk(obj);return out;
+}
+function normalizeGiftModels(payload){
+ let list=Array.isArray(payload)?payload:(payload?.models||payload?.items||payload?.data||[]);
+ if(!Array.isArray(list)&&list&&typeof list==='object')list=Object.entries(list).map(([name,v])=>typeof v==='object'?{name,...v}:{name,rarity:v});
+ if(!Array.isArray(list))return [];
+ const result=[];for(const raw of list){const m=typeof raw==='string'?{name:raw}:raw||{};const name=String(m.telegramName||m.name||m.model||m.title||'').trim();if(!name)continue;const rarity=num(m.rarity_permille??m.rarityPermille??m.rarity??m.permille);const key=String(m.documentId||m.document_id||'');if(!result.some(x=>x.name===name&&x.key===key))result.push({name,rarity,key,documentIds:m.documentIds||m.document_ids||[]})}
+ return result;
+}
+function modelFloorFor(slug,model){const rows=state.modelFloors.get(slug)||[];const found=rows.filter(x=>normalizeGiftName(x.model)===normalizeGiftName(model)&&!x.thin).sort((a,b)=>a.date.localeCompare(b.date));return found.at(-1)||null}
+function imageModelCandidates(it,m){const gift=encodeURIComponent(it.name);const model=encodeURIComponent(m.name);return [`${API.giftApi}/model/${gift}/${model}.svg`,`${API.giftApi}/model/${gift}/${model}.png?size=128`]}
+function modelImageFallback(img){let list=[];try{list=JSON.parse(img.dataset.candidates||'[]')}catch{}const next=Number(img.dataset.candidateIndex||0)+1;if(next<list.length){img.dataset.candidateIndex=String(next);img.src=list[next];return}img.hidden=true;if(img.nextElementSibling)img.nextElementSibling.hidden=false}
+async function loadSelectedModels(it){
+ if(!it)return;const cached=state.modelCache.get(it.slug);if(cached){state.models=cached;renderModels(it);return}
+ state.modelLoading=true;state.models=[];renderModels(it);
+ try{const payload=await fetchJSON(`${API.giftApi}/models/${encodeURIComponent(it.name)}?sorted`);const found=normalizeGiftModels(payload);state.modelCache.set(it.slug,found);if(state.selected?.slug!==it.slug)return;state.models=found}catch(e){if(state.selected?.slug!==it.slug)return;state.models=[];state.sourceErrors.push('Gift model API')}
+ state.modelLoading=false;renderModels(it);
+}
+function renderModels(it){
+ const host=$('collectionModels');if(!host)return;
+ if(!it){host.innerHTML=`<div class="model-loading">${escapeHTML(state.lang==='fa'?'ابتدا یک کالکشن را انتخاب کنید.':'Select a collection first.')}</div>`;return}
+ if(state.modelLoading){host.innerHTML=`<div class="model-loading">${escapeHTML(state.lang==='fa'?'در حال دریافت مدل‌ها…':'Loading collection models…')}</div>`;return}
+ const models=state.models||[];$('modelsCount').textContent=fmtNum(models.length,0);
+ if(!models.length){host.innerHTML=`<div class="model-loading">${escapeHTML(state.lang==='fa'?'فهرست مدل‌ها از منبع عمومی دریافت نشد.':'Model list is unavailable from the public source.')}</div>`;return}
+ host.innerHTML=models.map(m=>{const f=modelFloorFor(it.slug,m.name);const rarity=m.rarity===null?'—':(m.rarity>1?`${fmtNum(m.rarity/10,2)}%`:`${fmtNum(m.rarity,2)}%`);const floor=f?formatFloor(f.floor):'—';const fallback=escapeHTML(m.name.trim().slice(0,2).toUpperCase());const imageCandidates=imageModelCandidates(it,m);return `<article class="model-card"><div class="model-art"><img src="${imageCandidates[0]}" data-candidates="${escapeHTML(JSON.stringify(imageCandidates))}" data-candidate-index="0" alt="${escapeHTML(it.name+' · '+m.name)}" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="modelImageFallback(this)"><div class="model-art-fallback" hidden><b>${fallback}</b><small>${state.lang==='fa'?'تصویر مدل در منبع موجود نیست':'Artwork unavailable'}</small></div></div><div class="model-name">${escapeHTML(m.name)}</div><div class="model-meta">${state.lang==='fa'?'کمیابی':'Rarity'}: ${rarity}</div><div class="model-price">${floor}</div>${f?.thin?`<span class="model-thin">${state.lang==='fa'?'بازار کم‌عمق':'Thin market'}</span>`:''}</article>`}).join('');
+}
+function periodFloor(it,days){const cutoff=Date.now()-days*86400000;const rows=it.history.filter(p=>new Date(p.date+'T23:59:59Z').getTime()>=cutoff&&p.price>0);const usdtRows=rows.map(p=>({p,rate:rateForDate(p.date)})).filter(x=>x.rate>0);return {avg:rows.length?mean(rows.map(x=>x.price)):null,avgUsdt:usdtRows.length?mean(usdtRows.map(x=>x.p.price*x.rate)):null,count:rows.length,usdtCount:usdtRows.length,start:rows[0]?.date||null,end:rows.at(-1)?.date||null}}
+function renderPeriodSummary(it){
+ const host=$('periodAverageGrid');if(!host||!it)return;
+ const defs=[['1M',30],['3M',90],['6M',180],['1Y',365]];
+ host.innerHTML=defs.map(([label,days])=>{const v=periodFloor(it,days);const gram=v.avg===null?'—':`${fmtNum(v.avg,2)} GRAM`;const usdt=v.avgUsdt===null?'—':`${fmtNum(v.avgUsdt,2)} USDT`;const sub=state.lang==='fa'?`${fmtNum(v.count,0)} نقطه روزانه · ${fmtNum(v.usdtCount,0)} نرخ تبدیل معتبر`:`${fmtNum(v.count,0)} daily points · ${fmtNum(v.usdtCount,0)} valid FX rates`;return `<div class="period-card"><div class="period-name">${label} · ${state.lang==='fa'?'میانگین کف روزانه':'Average daily floor'}</div><div class="period-value">${gram}</div><div class="period-sub">${usdt}</div><div class="period-sub">${sub}</div></div>`}).join('');
+ $('periodUnit').textContent='GRAM + USDT';$('periodSubtitle').textContent=state.lang==='fa'?'میانگین کف روزانه در هر دو واحد؛ نه میانگین فروش قطعی':'Average daily asking floor in both units · not realized sale price';
+ $('periodDisclosure').textContent=state.lang==='fa'?'GRAM از قیمت کف روزانه محاسبه شده است. معادل USDT برای هر روز با نرخ بسته‌شدن GRAM/USDT همان روز تبدیل می‌شود؛ اگر نرخ تاریخی موجود نباشد آن نقطه از میانگین تتر حذف می‌شود. این آمار، میانگین فروش معامله‌شده نیست.':'GRAM uses the recorded daily floor. USDT is converted point-by-point using that date’s GRAM/USDT close; points without a historical FX rate are excluded from the USDT average. These are not realized sale averages.';
+}
+async function loadSalesTrackerSummary(it){
+ if(!it)return;const host=$('saleAverageGrid');const cached=state.salesCache.get(it.slug);if(cached){state.salesSummary=cached;renderSalesSummary(it);return}
+ state.salesLoading=true;renderSalesSummary(it);
+ try{
+  const html=await fetchText(`${API.salesTracker}/gifts/${encodeURIComponent(it.slug)}`);
+  const doc=new DOMParser().parseFromString(html,'text/html');const txt=(doc.body?.innerText||doc.body?.textContent||'')+' '+html;
+  let avg30=null,count30=null,record=null;
+  let m=txt.match(/Over the last 30 days\s+([\d,]+)\s+sold at an average of\s+([\d,.]+)\s+GRAM/i);
+  if(m){count30=num(m[1]);avg30=num(m[2])}
+  if(avg30===null){m=txt.match(/Sales,\s*30 days\s*\|\s*([\d,]+),?\s*average\s*([\d,.]+)\s*GRAM/i);if(m){count30=num(m[1]);avg30=num(m[2])}}
+  m=txt.match(/Record sale\s*\|\s*(#[\d,]+)\s*\(([^)]+)\)\s*for\s*([\d,.]+)\s*GRAM\s*on\s*([^\n<]+)/i);
+  if(m)record={serial:m[1],trait:m[2],price:num(m[3]),date:m[4].trim()};
+  const parsed={avg30,count30,record,ok:avg30!==null||record!==null};state.salesCache.set(it.slug,parsed);if(state.selected?.slug!==it.slug)return;state.salesSummary=parsed;
+ }catch(e){if(state.selected?.slug!==it.slug)return;state.salesSummary={ok:false,avg30:null,count30:null,record:null}}
+ state.salesLoading=false;renderSalesSummary(it);
+}
+function meanGramRate(days){const cutoff=Date.now()-days*86400000;const rows=(state.cryptoSeries.GRAM||[]).filter(x=>new Date(x.date+'T23:59:59Z').getTime()>=cutoff&&x.close>0);return rows.length?mean(rows.map(x=>x.close)):null}
+function renderSalesSummary(it){
+ const host=$('saleAverageGrid');if(!host||!it)return;const x=state.salesSummary;
+ const avg30=x?.avg30??null;const rate30=meanGramRate(30);const usdt30=avg30!==null&&rate30!==null?avg30*rate30:null;
+ const noData=state.lang==='fa'?'در فید عمومی منتشر نشده':'Not published in public feed';
+ const items=[['1M',avg30,usdt30],['3M',null,null],['6M',null,null],['1Y',null,null]];
+ host.innerHTML=items.map(([label,gram,usdt])=>`<div class="sales-stat"><span>${label} · ${state.lang==='fa'?'میانگین فروش انجام‌شده':'Realized sale average'}</span><b>${gram===null?'—':`${fmtNum(gram,2)} GRAM`}</b><small>${usdt===null?noData:`≈ ${fmtNum(usdt,2)} USDT`}</small></div>`).join('');
+ const msg=state.salesLoading?(state.lang==='fa'?'در حال بررسی آمار عمومی Sales Tracker…':'Checking public Sales Tracker statistics…'):(x?.ok?(state.lang==='fa'?'فقط میانگین ۳۰روزه در صفحه عمومی کالکشن دیده می‌شود. بازه‌های ۳، ۶ و ۱۲ماهه و ردیف کامل معاملات از API رایگانِ مستندشده در دسترس نیست. معادل تترِ میانگین ۳۰روزه تقریبی است و از میانگین نرخ روزانه GRAM/USDT محاسبه شده.':'The public collection page exposes only its 30-day sale average. 3-, 6- and 12-month averages and full transaction rows are not available through a documented free API. The 30-day USDT figure is an approximation using the period-average GRAM/USDT rate.'):(state.lang==='fa'?'صفحه عمومی معاملات مستقیماً قابل خواندن نبود (احتمال محدودیت CORS). لینک مرجع را باز کنید؛ داده‌ای حدس زده نشده است.':'The public sales page could not be read directly (CORS may be restricted). Open the reference page; no values are inferred.'));
+ $('salesFeedStatus').textContent=x?.ok?'30D PARTIAL':'NO PUBLIC FEED';$('salesHistorySubtitle').textContent=msg;
+ $('topSalesPlaceholder').style.color='';
+ if(x?.record){const recordDate=new Date(x.record.date);const iso=Number.isNaN(recordDate.getTime())?null:recordDate.toISOString().slice(0,10);const fx=iso?rateForDate(iso):null;const usdt=fx?` · ≈ ${fmtNum(x.record.price*fx,2)} USDT`:'';$('topSalesPlaceholder').textContent=`${state.lang==='fa'?'رکورد کل تاریخچه':'All-time record'} · ${x.record.serial} · ${x.record.trait} · ${fmtNum(x.record.price,2)} GRAM${usdt} · ${x.record.date}`}else $('topSalesPlaceholder').textContent=state.lang==='fa'?'رکورد فروش از صفحه عمومی قابل استخراج نشد.':'No record sale could be extracted from the public page.';
+ $('bottomSalesPlaceholder').textContent=state.lang==='fa'?'فهرست ۱۰ فروش گران‌تر/ارزان‌تر با شماره، مدل و بک‌گراند به ردیف‌های کامل معاملات نیاز دارد. این ردیف‌ها در API رایگان مستندشده منتشر نشده‌اند؛ به‌جای داده‌سازی، لینک تاریخچه معاملات قرار داده شده است.':'Top/bottom 10 sales with serial, model and backdrop require full transaction rows. Those rows are not published in a documented free API, so this panel does not fabricate them.';
+ $('salesDataDisclosure').textContent=msg;
+ $('collectionSalesLink').href=`${API.salesTracker}/gifts/${encodeURIComponent(it.slug)}`;$('collectionSalesLink').textContent=state.lang==='fa'?'صفحه آمار و معاملات کالکشن ↗':'Collection sales & stats ↗';$('salesTrackerLink').textContent=state.lang==='fa'?'تاریخچه فروش با فیلتر مدل و بک‌گراند ↗':'Open filterable sales history ↗';
+}
+
+async function loadData(){
+ setStatus('loading',t('connecting'));$('refreshBtn').disabled=true;$('refreshBtn').style.opacity='.5';state.sourceErrors=[];state.cryptoSeries={};state.giftIds=new Map();state.demand=new Map();state.index=null;state.gramUsd=null;state.btc=null;state.eth=null;state.modelFloors=new Map();const started=Date.now();
+ const [tgCsv,demand,index,ghCsv,crypto,imageMap,models]=await Promise.allSettled([fetchText(API.tgCsv),fetchJSON(API.tgDemand),fetchJSON(API.tgIndex),fetchText(API.ghCsv),fetchCrypto(),fetchJSON(API.giftImageMap),fetchJSON(API.modelsDaily)]);
+ if(imageMap.status==='fulfilled'&&imageMap.value&&typeof imageMap.value==='object'){for(const [id,name] of Object.entries(imageMap.value))state.giftIds.set(normalizeGiftName(name),id)}
+ if(models.status==='fulfilled'){const modelRows=normalizeModelRows(models.value);for(const row of modelRows){if(!state.modelFloors.has(row.slug))state.modelFloors.set(row.slug,[]);state.modelFloors.get(row.slug).push(row)}}else state.sourceErrors.push('Model floors');
+ let primary=[],secondary=[];if(tgCsv.status==='fulfilled')primary=parseFloorRows(parseCSV(tgCsv.value),'TG Gifts');else state.sourceErrors.push('TG Gifts');if(demand.status==='fulfilled')state.demand=normalizeDemand(demand.value);else state.sourceErrors.push('Demand');if(index.status==='fulfilled'){loadIndexMetric(index.value);secondary.push(...indexFloorRows(index.value))}else state.sourceErrors.push('Index');if(ghCsv.status==='fulfilled')secondary.push(...parseFloorRows(parseCSV(ghCsv.value),'Baltic Assets'));if(crypto.status==='rejected'||!crypto.value)state.sourceErrors.push('Binance');
+ const rows=mergeRows(primary,secondary);if(!rows.length){state.items=[];state.lastFetch=new Date();setStatus('error',t('offline'));renderAll();setToast(t('dataUnavailable'))}else{state.items=buildItems(rows);state.lastFetch=new Date();if(state.items.length){if(!state.selected||!state.items.some(x=>x.slug===state.selected.slug))state.selected=state.items.find(x=>x.slug==='plushpepe')||state.items[0];setStatus(state.sourceErrors.length?'partial':'',state.sourceErrors.length?t('partial'):t('connected'));}else setStatus('error',t('offline'));renderAll()}
+ $('refreshBtn').disabled=false;$('refreshBtn').style.opacity='1';$('lastUpdated').textContent=`${t('updated')}: ${new Date().toLocaleTimeString(state.lang==='fa'?'fa-IR':'en-US',{hour:'2-digit',minute:'2-digit',second:'2-digit'})} · ${Date.now()-started} ms`;
+ if(state.selected){loadSelectedModels(state.selected);loadSalesTrackerSummary(state.selected)}
+}
+function renderCollectionMenu(){
+ const select=$('collectionSelect'),quick=$('collectionQuicklist');
+ const current=state.activeCollection;
+ const items=[...state.items].sort((a,b)=>a.name.localeCompare(b.name));
+ $('collectionMenuCount').textContent=fmtNum(items.length,0);
+ const options=[`<option value="all">${escapeHTML(t('allCollections'))}</option>`,...items.map(it=>`<option value="${escapeHTML(it.slug)}">${escapeHTML(it.name)}</option>`)];
+ select.innerHTML=options.join('');
+ select.value=items.some(it=>it.slug===current)?current:'all';
+ const shown=items.slice(0,10);
+ quick.innerHTML=`<button class="collection-chip ${current==='all'?'active':''}" data-collection="all"><span class="fallback-initial">✦</span>${escapeHTML(t('allCollections'))}</button>`+shown.map(it=>`<button class="collection-chip ${current===it.slug?'active':''}" data-collection="${escapeHTML(it.slug)}" title="${escapeHTML(it.name)}">${giftImageMarkup(it,'',true)}<span>${escapeHTML(it.name)}</span></button>`).join('');
+}
+function chooseCollection(slug){
+ state.activeCollection=slug||'all';state.collectionPage=1;
+ const match=state.items.find(x=>x.slug===state.activeCollection);
+ if(match){selectGift(match.slug);return}
+ renderAll();
+}
+function getFilteredItems(){const q=$('giftSearch').value.trim().toLowerCase();let arr=state.items.filter(x=>(state.activeCollection==='all'||x.slug===state.activeCollection)&&(!q||x.name.toLowerCase().includes(q)||x.slug.includes(q)));arr.sort((a,b)=>{const av=a.metrics?.r7??-Infinity,bv=b.metrics?.r7??-Infinity;return state.sortDesc?bv-av:av-bv});return arr}
+function signalFor(m){if(!m||m.n<4||m.score===null)return {label:t('signalNone'),cls:'neutral'};if(m.score>=61)return {label:t('signalBull'),cls:'positive'};if(m.score<=39)return {label:t('signalBear'),cls:'negative'};return {label:t('signalNeutral'),cls:'neutral'}}
+function renderTable(){
+ const arr=getFilteredItems();$('universeCount').textContent=`${arr.length} / ${state.items.length} ${t('coverageUnit')}`;
+ const pages=Math.max(1,Math.ceil(arr.length/state.pageSize));state.collectionPage=clamp(state.collectionPage,1,pages);const start=(state.collectionPage-1)*state.pageSize;const slice=arr.slice(start,start+state.pageSize);
+ if(!slice.length){$('giftRows').innerHTML=`<tr><td colspan="5" class="empty">${state.items.length?t('noResults'):t('waitingData')}</td></tr>`}
+ else{$('giftRows').innerHTML=slice.map(it=>{const m=it.metrics,s=signalFor(m),sel=state.selected?.slug===it.slug;return `<tr data-slug="${escapeHTML(it.slug)}" class="${sel?'selected':''}"><td><div class="asset-name"><span class="asset-icon">${giftImageMarkup(it,'',false)}</span><span>${escapeHTML(it.name)}</span></div><div class="muted mono" style="font-size:9px;margin-top:3px">${escapeHTML(it.slug)}</div></td><td class="mono">${formatFloor(it.latest.price)}</td><td class="mono ${m.r7>0?'positive':m.r7<0?'negative':'muted'}">${fmtPct(m.r7)}</td><td class="mono">${m.salesDay===null?'—':fmtNum(m.salesDay,1)}</td><td><span class="pill ${s.cls}">${s.label}</span></td></tr>`}).join('')}
+ $('tablePagination').innerHTML=`<button class="page-btn" data-page="${Math.max(1,state.collectionPage-1)}" ${state.collectionPage===1?'disabled':''}>‹</button>`+Array.from({length:pages},(_,i)=>i+1).filter(n=>n===1||n===pages||Math.abs(n-state.collectionPage)<=2).map((n,i,a)=>{const prev=a[i-1];return `${prev&&n-prev>1?'<span class="muted">…</span>':''}<button class="page-btn ${n===state.collectionPage?'active':''}" data-page="${n}">${fmtNum(n,0)}</button>`}).join('')+`<button class="page-btn" data-page="${Math.min(pages,state.collectionPage+1)}" ${state.collectionPage===pages?'disabled':''}>›</button><span class="small muted">${fmtNum(start+1,0)}–${fmtNum(Math.min(start+state.pageSize,arr.length),0)} / ${fmtNum(arr.length,0)}</span>`;
+ document.querySelectorAll('#giftRows tr[data-slug]').forEach(tr=>tr.addEventListener('click',()=>selectGift(tr.dataset.slug)));
+}
+function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function normalizeGiftName(s){return String(s||'').toLowerCase().normalize('NFKD').replace(/[^a-z0-9]/g,'')}
+function giftImageCandidates(it){const name=it?.name||it?.slug||'Gift',slug=normalizeGiftName(it?.slug||name),id=state.giftIds.get(normalizeGiftName(name))||state.giftIds.get(normalizeGiftName(it?.slug));const urls=[];if(id)urls.push(`${API.giftApi}/original/${id}.svg`,`https://cdn.changes.tg/gifts/originals/${id}/Original.png`);urls.push(`https://nft.fragment.com/gift/${slug}-1.webp`,`https://nft.fragment.com/gift/${slug}-1.png`);return urls}
+function giftImageMarkup(it,extraClass='',compact=false){const name=it?.name||it?.slug||'Gift';const initials=escapeHTML(name.trim().slice(0,1).toUpperCase());const candidates=giftImageCandidates(it);return `<img class="gift-thumb ${extraClass}" src="${candidates[0]}" data-candidates="${escapeHTML(JSON.stringify(candidates))}" data-candidate-index="0" alt="${escapeHTML(name)}" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="giftImageFallback(this)"><span class="fallback-initial hidden">${initials}</span>`}
+function giftImageFallback(img){let list=[];try{list=JSON.parse(img.dataset.candidates||'[]')}catch{}let i=Number(img.dataset.candidateIndex||0)+1;if(i<list.length){img.dataset.candidateIndex=String(i);img.src=list[i];return}img.style.display='none';const fallback=img.nextElementSibling;if(fallback)fallback.classList.remove('hidden')}
+
+
+function rateForDate(date){const series=state.cryptoSeries.GRAM||[];if(!date)return state.gramUsd;if(!series.length)return null;let best=null;for(const x of series){if(x.date===date&&x.close>0)return x.close;if(x.date<date&&x.close>0)best=x;else if(x.date>date)break}if(!best)return null;const age=(new Date(date+'T00:00:00Z')-new Date(best.date+'T00:00:00Z'))/86400000;return age<=3?best.close:null}
+function displayPrice(gram,date=null){if(gram===null||gram===undefined||!Number.isFinite(gram))return null;if(state.displayUnit==='USDT'){const rate=rateForDate(date);return rate?gram*rate:null}return gram}
+function displayUnitLabel(){return state.displayUnit==='USDT'?'USDT':'GRAM'}
+function formatFloor(gram,d=2,date=null){const v=displayPrice(gram,date);return v===null?'—':`${fmtNum(v,d)} ${displayUnitLabel()}`}
+function showPage(name){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===`page-${name}`));document.querySelectorAll('.nav-item').forEach(b=>b.classList.toggle('active',b.dataset.page===name));state.currentPage=name;if(name==='analysis')requestAnimationFrame(drawChart);window.scrollTo({top:0,behavior:'smooth'})}
+function investmentAssessment(m){if(!m||m.n<7||m.score===null)return {label:t('ratingInsufficient'),tone:'neutral',reasons:[t('reasonHistory'),t('reasonNoDemand')],tags:['<7 points']};const highVol=m.annualVol!==null&&m.annualVol>.85;const lowSales=m.salesDay!==null&&m.salesDay<.5;const positive=m.score>=65&&m.n>=14&&!highVol&&(m.salesDay!==null||m.demand!==null);let label=positive?t('ratingResearch'):highVol?t('ratingRisk'):m.score>=48?t('ratingWatch'):t('ratingWeak');let tone=positive?'positive':highVol?'negative':m.score>=48?'neutral':'negative';const reasons=[m.r7===null?t('reasonTrendUnknown'):m.r7>0?t('reasonTrendUp'):t('reasonTrendDown'),m.demand!==null&&m.demand>=50?t('reasonDemand'):t('reasonNoDemand')];if(highVol)reasons.push(t('reasonVolatile'));if(lowSales)reasons.push(t('reasonSales'));if(m.n<14)reasons.push(t('reasonHistory'));if(!highVol&&!lowSales&&m.demand===null)reasons.push(t('reasonBalanced'));return {label,tone,reasons,tags:[`${m.n} ${t('sample')}`,`${t('compositeSignal')}: ${Math.round(m.score)}/100`]}}
+function renderInvestment(){const it=state.selected;if(!it)return;const a=investmentAssessment(it.metrics);$('investmentRating').textContent=a.label;$('investmentRating').className=a.tone;$('investmentReason').textContent=a.reasons.join(' · ');$('investmentTags').innerHTML=a.tags.map(x=>`<span class="pill">${escapeHTML(x)}</span>`).join('')}
+
+function drawChart(){
+ const canvas=$('historyChart');if(!canvas)return;const ctx=canvas.getContext('2d');const rect=canvas.getBoundingClientRect();const dpr=Math.min(window.devicePixelRatio||1,2);canvas.width=Math.max(1,Math.floor(rect.width*dpr));canvas.height=Math.max(1,Math.floor(rect.height*dpr));ctx.setTransform(dpr,0,0,dpr,0,0);const W=rect.width,H=rect.height;ctx.clearRect(0,0,W,H);
+ const it=state.selected;if(!it||!it.history.length){ctx.fillStyle='#7487a2';ctx.font='12px Vazirmatn,system-ui';ctx.textAlign='center';ctx.fillText(t('noHistory'),W/2,H/2);return}
+ let pts=it.history;if(state.range!=='all'){const days=Number(state.range);const minDate=Date.now()-days*86400000;pts=pts.filter(p=>new Date(p.date+'T23:59:59Z').getTime()>=minDate);if(pts.length<2)pts=it.history.slice(-Math.max(2,Math.min(days,it.history.length)))}
+ // Convert every plotted point independently using the GRAM/USDT close for that date.
+ const plot=pts.map(p=>({...p,value:displayPrice(p.price,p.date)})).filter(p=>Number.isFinite(p.value));
+ const unit=displayUnitLabel();if(!plot.length){ctx.fillStyle='#7487a2';ctx.font='11px Vazirmatn,system-ui';ctx.textAlign='center';ctx.fillText(state.lang==='fa'?'نرخ تبدیل GRAM/USDT در دسترس نیست':'Historical GRAM/USDT rate unavailable',W/2,H/2);return}
+ const pad={l:12,r:78,t:16,b:24},x0=pad.l,x1=W-pad.r,y0=pad.t,y1=H-pad.b;let min=Math.min(...plot.map(p=>p.value)),max=Math.max(...plot.map(p=>p.value));if(max===min){max*=1.02;min=Math.max(0,min*.98)}const extra=(max-min)*.12;min=Math.max(0,min-extra);max+=extra;const X=i=>x0+(plot.length<=1?0:i/(plot.length-1))*(x1-x0),Y=v=>y1-(v-min)/(max-min)*(y1-y0);
+ ctx.font='9px ui-monospace,monospace';ctx.textAlign='right';for(let i=0;i<4;i++){const y=y0+(y1-y0)*i/3;ctx.strokeStyle='rgba(137,164,203,.13)';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(x0,y);ctx.lineTo(x1,y);ctx.stroke();const v=max-(max-min)*i/3;ctx.fillStyle='#91a2bc';ctx.fillText(`${fmtNum(v,2)} ${unit}`,W-4,y+3)}
+ const grad=ctx.createLinearGradient(0,y0,0,y1);grad.addColorStop(0,'rgba(76,225,210,.24)');grad.addColorStop(1,'rgba(76,225,210,0)');ctx.beginPath();plot.forEach((p,i)=>{const x=X(i),y=Y(p.value);if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y)});ctx.lineTo(X(plot.length-1),y1);ctx.lineTo(X(0),y1);ctx.closePath();ctx.fillStyle=grad;ctx.fill();ctx.beginPath();plot.forEach((p,i)=>{const x=X(i),y=Y(p.value);if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y)});ctx.strokeStyle='#4ce1d2';ctx.lineWidth=2;ctx.shadowColor='rgba(76,225,210,.24)';ctx.shadowBlur=8;ctx.stroke();ctx.shadowBlur=0;const last=plot.at(-1),lx=X(plot.length-1),ly=Y(last.value);ctx.beginPath();ctx.arc(lx,ly,3.8,0,Math.PI*2);ctx.fillStyle='#e7c77b';ctx.fill();ctx.strokeStyle='rgba(231,199,123,.35)';ctx.lineWidth=7;ctx.stroke();ctx.textAlign='left';ctx.fillStyle='#91a2bc';ctx.fillText(formatDate(plot[0].date),x0,y1+17);ctx.textAlign='right';ctx.fillText(formatDate(last.date),x1,y1+17);
+ $('chartSubtitle').textContent=`${it.name} · ${plot.length} ${t('historyPoints')} · ${unit}${state.displayUnit==='USDT'?(state.lang==='fa'?' · تبدیل با نرخ روزانه GRAM/USDT':' · daily GRAM/USDT conversion'):''}`;
+}
+function renderForecast(){const it=state.selected;if(!it){$('baseForecast').textContent='—';$('bearForecast').textContent='—';$('baseRange').textContent='—';$('bullForecast').textContent='—';$('confidenceValue').textContent='—';$('forecastMove').textContent='—';$('baseForecastFiat').textContent='USD ≈ —';$('scenarioNote').textContent=t('noHistory');return}const f=forecast(it,state.horizon);if(!f){$('baseForecast').textContent='—';$('bearForecast').textContent='—';$('baseRange').textContent='—';$('bullForecast').textContent='—';$('confidenceValue').textContent='—';$('forecastMove').textContent=t('noHistory');$('baseForecastFiat').textContent='USD ≈ —';$('scenarioNote').textContent=t('noHistory');return}const c=displayPrice(f.base),bear=displayPrice(f.bear),bull=displayPrice(f.bull);const values=[bear,c,bull].map(x=>x===null?'—':`${fmtNum(x,2)} ${displayUnitLabel()}`);$('baseForecast').textContent=c===null?'—':`${fmtNum(c,2)} ${displayUnitLabel()}`;$('bearForecast').textContent=values[0];$('baseRange').textContent=values[1];$('bullForecast').textContent=values[2];$('confidenceValue').textContent=`${Math.round(f.confidence)}/100`;$('forecastMove').textContent=`${t('forecastMove')}: ${fmtPct(f.change)}`;$('baseForecastFiat').textContent=state.displayUnit==='USDT'?`GRAM ≈ ${fmtNum(f.base,2)} GRAM`:(state.gramUsd?`USDT ≈ ${fmtNum(f.base*state.gramUsd,2)}`:'USDT ≈ —');$('scenarioNote').textContent=`${t('forecastDisclaimer')} ${state.lang==='fa'?'تعداد داده':'Observations'}: ${it.metrics.n} · σ ${fmtPct(f.sigma)} / day · ${t('marketMood')}: ${marketSentiment()>.003?t('signalBull'):marketSentiment()<-.003?t('signalBear'):t('signalNeutral')}.`}
+function renderSelected(){const it=state.selected;if(!it){$('selectedName').textContent='—';$('selectedSlug').textContent='—';$('selectedName').parentElement.parentElement.classList.remove('gift-hero');$('selectedPrice').textContent='—';$('selectedChange').textContent='—';$('chartSubtitle').textContent='—';$('statHigh').textContent='—';$('statLow').textContent='—';$('statVol').textContent='—';$('statPoints').textContent='—';$('signalScore').textContent='—';$('signalBar').style.width='0';$('investmentRating').textContent='—';$('investmentReason').textContent='—';$('investmentTags').innerHTML='';['fMomentum','fTrend','fDemand','fSales','fDrawdown'].forEach(id=>$(id).textContent='—');drawChart();renderForecast();return}const m=it.metrics;const hist=it.history;const high=Math.max(...hist.map(p=>p.price)),low=Math.min(...hist.map(p=>p.price));$('selectedName').textContent=it.name;$('selectedSlug').textContent=it.slug;$('selectedName').parentElement.parentElement.classList.add('gift-hero');$('selectedName').parentElement.parentElement.innerHTML=`${giftImageMarkup(it,'',false)}<div><h2 id="selectedName">${escapeHTML(it.name)}</h2><p class="mono" id="selectedSlug">${escapeHTML(it.slug)}</p></div>`;$('selectedPrice').textContent=formatFloor(it.latest.price,2,it.latest.date);$('selectedFiat').textContent=state.displayUnit==='USDT'?(state.lang==='fa'?'نمودار با نرخ تاریخی GRAM/USDT تبدیل شده':'Chart converted using dated GRAM/USDT rates'):(state.gramUsd?`USDT ≈ ${fmtNum(it.latest.price*state.gramUsd,2)}`:'USDT ≈ —');$('priceUnit').textContent=state.displayUnit==='USDT'?'USDT FLOOR EQUIVALENT':'GRAM FLOOR';$('selectedChange').textContent=`7D ${fmtPct(m.r7)} · 30D ${fmtPct(m.r30)}`;$('selectedChange').className='pricechange '+(m.r7>0?'positive':m.r7<0?'negative':'muted');$('chartSubtitle').textContent=`${it.name} · ${hist.length} ${t('historyPoints')} · ${t('floorUnit')}`;$('chartStart').textContent=formatDate(hist[0].date);$('chartEnd').textContent=formatDate(it.latest.date);$('statHigh').textContent=formatFloor(high);$('statLow').textContent=formatFloor(low);$('statVol').textContent=m.annualVol?fmtPct(m.annualVol):'—';$('statPoints').textContent=fmtNum(m.n,0);$('signalScore').textContent=m.score===null?'—':`${fmtNum(m.score,0)} / 100`;$('signalBar').style.width=`${m.score||0}%`;$('fMomentum').textContent=fmtNum(m.momentum,0)+'/100';$('fTrend').textContent=fmtNum(m.trend,0)+'/100';$('fDemand').textContent=m.demand===null?'—':fmtNum(m.demand,0)+'/100';$('fSales').textContent=m.salesDay===null?'—':fmtNum(m.salesDay,1);$('fDrawdown').textContent=fmtPct(m.dd30);$('featureCount').textContent=`${m.featureCount}+ ${t('featureSignals')}`;renderInvestment();drawChart();renderForecast();renderPeriodSummary(it);renderSalesSummary(it);renderModels(it)}
+function renderKpis(){const n=state.items.length;$('kpiCollections').textContent=n?fmtNum(n,0):'—';$('heroCoverage').textContent=n?`${fmtNum(n,0)} ${t('coverageUnit')}`:'—';$('kpiGram').textContent=state.gramUsd?`${fmtNum(state.gramUsd,4)} USDT`:'—';$('kpiGramSub').textContent=state.gramUsd?`1 GRAM ≈ ${fmtNum(state.gramUsd,4)} USDT · ${state.gramPair||'Binance'}`:t('cryptoUnavailable');$('kpiBTC').textContent=state.btc?`$${fmtNum(state.btc,0)}`:'—';$('kpiBTCSub').textContent=state.btc?`${fmtPct((state.cryptoSeries.BTC.at(-1).close/state.cryptoSeries.BTC[Math.max(0,state.cryptoSeries.BTC.length-8)].close)-1)} · 7D`:'—';const dates=state.items.map(x=>x.latest.date).sort();const latestDate=dates.at(-1);$('kpiDate').textContent=latestDate?formatDate(latestDate):'—';if(latestDate){const age=Math.max(0,(Date.now()-new Date(latestDate+'T23:59:59Z').getTime())/86400000);$('kpiAge').textContent=age<1?t('freshToday'):`${fmtNum(age,1)} ${t('daysAgo')} · ${age>2?t('stale'):t('fresh')}`}else $('kpiAge').textContent='—';if(state.index){$('indexValue').textContent=fmtNum(state.index.value,2);$('indexChange').textContent=state.index.change===null?'TGGI · '+(state.index.date||''):`${fmtPct(state.index.change)} · ${state.index.date||''}`;$('indexChange').className='indexdelta '+(state.index.change>0?'positive':state.index.change<0?'negative':'muted');$('indexDate').textContent=state.index.date||'TGGI'}else{$('indexValue').textContent='—';$('indexChange').textContent='TGGI data unavailable';$('indexDate').textContent='—'}}
+function renderAll(){renderCollectionMenu();renderKpis();renderSelected();renderTable();$('floorHeader').textContent=state.displayUnit==='USDT'?(state.lang==='fa'?'کف · معادل تتر':'FLOOR · USDT EQUIV.'):(state.lang==='fa'?'کف · GRAM':'FLOOR · GRAM');document.querySelectorAll('#unitSwitch button').forEach(b=>b.classList.toggle('active',b.dataset.unit===state.displayUnit));document.querySelectorAll('#rangeButtons button').forEach(b=>b.classList.toggle('active',b.dataset.range===String(state.range)));document.querySelectorAll('#horizonButtons button').forEach(b=>b.classList.toggle('active',Number(b.dataset.horizon)===state.horizon))}
+function selectGift(slug){state.selected=state.items.find(x=>x.slug===slug)||null;state.salesSummary=state.salesCache.get(slug)||null;state.models=state.modelCache.get(slug)||[];state.modelLoading=false;state.salesLoading=false;renderAll();showPage('analysis');if(state.selected){loadSelectedModels(state.selected);loadSalesTrackerSummary(state.selected)}}
+
+function rentGet(o,keys){for(const k of keys){const v=o?.[k];if(v!==undefined&&v!==null&&v!=='')return v}return null}
+function rentNumber(v){if(v===null||v===undefined)return null;const n=Number(String(v).replace(/[, ]/g,''));return Number.isFinite(n)&&n>=0?n:null}
+function rentIsAnonymous(x){const s=[x?.name,x?.title,x?.collection_name,x?.collection?.name,x?.category,x?.type,x?.symbol].filter(Boolean).join(' ').toLowerCase();return s.includes('anonymous')||s.includes('anon number')||s.includes('anonymous number')}
+function rentPriceDay(x){
+ const nano=rentNumber(rentGet(x,['price_per_day_nano','daily_price_nano','rent_per_day_nano','price_nano_per_day']));
+ if(nano!==null)return nano/1e9;
+ const raw=rentNumber(rentGet(x,['price_per_day','daily_price','rent_per_day','price_day','daily_rent']));
+ if(raw===null)return null;
+ // Marketapp nano-denominated listing values must be converted to GRAM.
+ return raw>=1000000?raw/1e9:raw;
+}
+function rentMinCost(x){
+ const nano=rentNumber(rentGet(x,['min_price_nano','minimum_price_nano','min_rent_nano','total_min_price_nano']));
+ if(nano!==null)return nano/1e9;
+ const raw=rentNumber(rentGet(x,['min_price','minimum_price','min_rent','price_min','total_min_price']));
+ return raw===null?null:(raw>=1000000?raw/1e9:raw);
+}
+function rentDuration(x){
+ const minRaw=rentNumber(rentGet(x,['min_duration','duration_min','min_days']));
+ const maxRaw=rentNumber(rentGet(x,['max_duration','duration_max','max_days']));
+ const single=rentNumber(rentGet(x,['duration']));
+ // API durations are seconds; convert to days and discard invalid negative bounds.
+ const toDays=v=>v===null||v<0?null:(v>365? v/86400 : v);
+ const min=toDays(minRaw!==null?minRaw:single);
+ const max=toDays(maxRaw);
+ return {min,max};
+}
+function rentModelFloor(x){
+ // APY is based only on the matching model floor from the separate model-price feed.
+ const collectionRaw=rentGet(x,[
+  'collection_slug','collection_name','gift_name','collection','gift',
+  'collectionName','gift_slug'
+ ]);
+ const modelRaw=rentGet(x,[
+  'model','model_name','modelName','gift_model','variant',
+  'attributes.model','metadata.model'
+ ]);
+ if(!collectionRaw||!modelRaw)return {value:null,source:null,model:modelRaw||null,collection:collectionRaw||null};
+ const c=slugify(collectionRaw);
+ const m=normalizeGiftName(modelRaw);
+ let candidates=[];
+ for(const [slug,rows] of state.modelFloors.entries()){
+  const collectionMatch=slug===c || rows.some(r=>normalizeGiftName(r.collectionName)===normalizeGiftName(collectionRaw));
+  if(!collectionMatch)continue;
+  const matches=rows.filter(r=>normalizeGiftName(r.model)===m&&!r.thin&&r.floor>0)
+                    .sort((a,b)=>a.date.localeCompare(b.date));
+  if(matches.length)candidates.push(matches[matches.length-1]);
+ }
+ if(!candidates.length)return {value:null,source:null,model:modelRaw,collection:collectionRaw};
+ candidates.sort((a,b)=>b.date.localeCompare(a.date));
+ return {value:candidates[0].floor,source:'model floor · '+candidates[0].date,model:modelRaw,collection:collectionRaw};
+}
+function rentImage(x){return rentGet(x,['image','image_url','photo','preview_url','cover','thumb','thumbnail'])||null}
+function rentId(x){return rentGet(x,['address','nft_address','id','item_address'])||''}
+function rentName(x){return rentGet(x,['name','title','username','phone_number','number','collection_name'])||'Telegram NFT'}
+function rentApy(x){const daily=rentPriceDay(x),floor=rentModelFloor(x).value;return daily!==null&&daily>0&&floor>0?(daily*365/floor)*100:null}
+function rentAssessment(x){
+ const apy=rentApy(x),duration=rentDuration(x),daily=rentPriceDay(x);
+ if(apy===null)return {label:t('rentNoValue'),tone:'neutral',score:null};
+ let score=Math.max(0,Math.min(100,apy*1.35));
+ if(duration.min===null)score-=8;
+ if(daily===0)score=0;
+ return {label:apy>=35?t('rentStrong'):apy>=12?t('rentModerate'):t('rentWeak'),tone:apy>=35?'positive':apy>=12?'neutral':'negative',score:Math.max(0,Math.round(score))};
+}
+function rentFormat(x,d=3){return x===null||x===undefined?'—':fmtNum(x,d)}
+function rentRender(){
+ const rows=(state.rentType==='numbers'?state.rentNumbers:state.rentGifts).slice();
+ const anon=rows.filter(rentIsAnonymous).length;
+ $('rentTotal').textContent=fmtNum(rows.length,0);$('rentAnonymousCount').textContent=fmtNum(anon,0);
+ const prices=rows.map(rentPriceDay).filter(x=>x!==null&&x>0).sort((a,b)=>a-b);
+ $('rentFloor').textContent=prices.length?`${rentFormat(prices[0])} GRAM`:'—';
+ $('rentMedian').textContent=prices.length?`${rentFormat(prices[Math.floor(prices.length/2)])} GRAM`:'—';
+ const apys=rows.map(rentApy).filter(x=>x!==null);$('rentBestApy').textContent=apys.length?`${rentFormat(Math.max(...apys),1)}%`:'—';
+ const sort=$('rentSort')?.value||'apy';
+ rows.sort((a,b)=>{
+  if(sort==='anonymous')return Number(rentIsAnonymous(b))-Number(rentIsAnonymous(a));
+  if(sort==='price')return (rentPriceDay(a)??Infinity)-(rentPriceDay(b)??Infinity);
+  if(sort==='duration')return (rentDuration(a).min??Infinity)-(rentDuration(b).min??Infinity);
+  return (rentApy(b)??-Infinity)-(rentApy(a)??-Infinity);
+ });
+ const host=$('rentListings');
+ if(!rows.length){host.innerHTML=`<div class="panel rent-empty"><b>${escapeHTML(t('rentNoListings'))}</b><span>${escapeHTML(state.rentError||t('rentCors'))}</span></div>`;return}
+ host.innerHTML=rows.map(x=>{
+  const anonFlag=rentIsAnonymous(x),daily=rentPriceDay(x),minCost=rentMinCost(x),dur=rentDuration(x),asset=rentModelFloor(x),apy=rentApy(x),assessment=rentAssessment(x),img=rentImage(x),id=rentId(x);
+  const annual=daily===null?null:daily*365;
+  const durationText=dur.min===null?(state.lang==='fa'?'نامشخص':'Unknown'):`${dur.min}${dur.max&&dur.max!==dur.min?`–${dur.max}`:''} ${state.lang==='fa'?'روز':'days'}`;
+  const image=img?`<img src="${escapeHTML(img)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:(anonFlag?'◉':'✧');
+  const ext=id?`https://marketapp.ws/rent/${encodeURIComponent(id)}`:'https://marketapp.org/';
+  return `<article class="panel rent-card"><div class="rent-art">${image}</div><div class="rent-main">
+   <div class="rent-card-head"><div><div class="rent-name">${escapeHTML(rentName(x))}</div><div class="rent-sub">${escapeHTML(rentGet(x,['collection_name','collection','username','number'])|| (anonFlag?'Anonymous Numbers':'Telegram Gift'))}</div></div>${anonFlag?`<span class="rent-anon">${escapeHTML(t('rentAnonymousTag'))}</span>`:''}</div>
+   <div class="rent-values">
+    <div class="rent-value"><span>${escapeHTML(t('rentPriceDay'))}</span><b>${daily===null?'—':`${rentFormat(daily)} GRAM`}</b></div>
+    <div class="rent-value"><span>${escapeHTML(t('rentMinTotal'))}</span><b>${minCost===null?'—':`${rentFormat(minCost)} GRAM`}</b></div>
+    <div class="rent-value"><span>${escapeHTML(t('rentDuration'))}</span><b>${escapeHTML(durationText)}</b></div>
+   </div>
+   <div class="rent-values">
+    <div class="rent-value"><span>${escapeHTML(t('rentAssetValue'))}</span><b>${asset.value===null?'—':`${rentFormat(asset.value)} GRAM`}</b></div>
+    <div class="rent-value"><span>${escapeHTML(t('rentApy'))}</span><b class="${assessment.tone}">${apy===null?'—':`${rentFormat(apy,1)}%`}</b></div>
+    <div class="rent-value"><span>${escapeHTML(t('rentAnnualGross'))}</span><b>${annual===null?'—':`${rentFormat(annual)} GRAM`}</b></div>
+   </div>
+   <div class="rent-score"><b class="${assessment.tone}">${escapeHTML(assessment.label)}</b><span>${asset.source?escapeHTML(asset.source):escapeHTML(t('rentUnavailable'))}</span></div>
+   <div class="rent-explain">${apy===null?escapeHTML(t('rentNoValue')):escapeHTML(`${t('rentAnnualGross')}: ${rentFormat(annual)} GRAM · ${t('rentApy')}: ${rentFormat(apy,1)}%`)}${x?.is_sellable_during_rent?' · '+(state.lang==='fa'?'امکان فروش حین اجاره (ریسک پایان زودهنگام)':'Sellable during rent (early termination risk)'):''}</div>
+   <div class="rent-card-actions"><a class="btn" href="${ext}" target="_blank" rel="noopener">${state.lang==='fa'?'مشاهده در Marketapp ↗':'View on Marketapp ↗'}</a></div>
+  </div></article>`;
+ }).join('');
+}
+function rentHistoryDailyRate(x){
+ const nano=rentNumber(x?.price_nano);
+ const gram=rentNumber(x?.price);
+ const totalGram=nano!==null?nano/1e9:gram;
+ const durationSeconds=rentNumber(x?.duration);
+ if(totalGram===null||durationSeconds===null||durationSeconds<=0)return null;
+ const days=durationSeconds/86400;
+ if(!Number.isFinite(days)||days<=0)return null;
+ return totalGram/days;
+}
+function rentHistoryStats(rows,days){
+ const cutoff=Date.now()/1000-days*86400;
+ const values=rows.filter(x=>rentNumber(x.ts)>=cutoff).map(rentHistoryDailyRate).filter(x=>x!==null&&x>0);
+ return {avg:values.length?values.reduce((a,b)=>a+b,0)/values.length:null,count:values.length};
+}
+function renderRentHistory(){
+ const labels={numbers:'Numbers',gifts:'Gift NFTs',usernames:'Usernames'};
+ const keys=['numbers','gifts','usernames'];
+ $('rentHistoryGrid').innerHTML=keys.map(key=>{
+  const rows=state.rentHistory[key]||[];
+  const w=rentHistoryStats(rows,7),m=rentHistoryStats(rows,30);
+  const val=x=>x.avg===null?'—':`${rentFormat(x.avg,4)} GRAM`;
+  return `<article class="panel rent-history-card"><span>${labels[key]}</span><div class="rent-history-values"><div><b>${val(w)}</b><small>${t('rentHistory7d')} · ${w.count} ${state.lang==='fa'?'نمونه':'samples'}</small></div><div><b>${val(m)}</b><small>${t('rentHistory30d')} · ${m.count} ${state.lang==='fa'?'نمونه':'samples'}</small></div></div></article>`;
+ }).join('');
+ $('rentHistoryStatus').textContent=state.rentHistoryError?`${t('rentHistoryError')}: ${state.rentHistoryError}`:state.rentHistoryUpdated?`${t('rentHistoryReady')} · ${state.rentHistoryUpdated.toLocaleTimeString()}`:t('rentHistoryLoading');
+}
+async function loadMarketappRentHistory(){
+ state.rentHistoryLoading=true;state.rentHistoryError=null;$('rentHistoryStatus').textContent=t('rentHistoryLoading');
+ const types=['numbers','gifts','usernames'];
+ try{
+  const results=await Promise.all(types.map(async type=>{
+   let cursor=null,all=[],pages=0;const seen=new Set();
+   do{
+    const q=new URLSearchParams({limit:'100',order_by:'new_to_old'});
+    if(cursor)q.set('cursor',cursor);
+    const response=await fetch(`${MARKETAPP_PROXY}/api/rent/history/${type}?${q}`,{headers:{Accept:'application/json'}});
+    const raw=await response.text();let payload;try{payload=JSON.parse(raw)}catch{throw new Error(`${type}: invalid JSON (${response.status})`)}
+    if(!response.ok){
+     let detail=payload?.error||payload?.detail||'proxy_error';
+     if(payload?.status)detail+=` · upstream HTTP ${payload.status}`;
+     if(payload?.message)detail+=` · ${payload.message}`;
+     throw new Error(`${type}: HTTP ${response.status} · ${detail}`);
+    }
+    const rows=Array.isArray(payload)?payload:(payload.items||payload.results||payload.data?.items||(Array.isArray(payload.data)?payload.data:[])||[]);
+    if(Array.isArray(rows))all.push(...rows);
+    const oldest=rows.reduce((v,x)=>Math.min(v,Number(x.ts)||Infinity),Infinity);
+    const next=payload.next_cursor||payload.nextCursor||payload.cursor||payload.pagination?.next_cursor||null;
+    pages++;
+    if(!next||seen.has(next)||oldest<Date.now()/1000-31*86400||pages>=60)break;
+    seen.add(next);cursor=next;
+   }while(cursor);
+   return [type,all];
+  }));
+  state.rentHistory=Object.fromEntries(results);state.rentHistoryUpdated=new Date();
+ }catch(e){state.rentHistoryError=e.message||String(e)}
+ finally{state.rentHistoryLoading=false;renderRentHistory()}
+}
+
+async function loadMarketappRent(){
+ state.rentLoading=true;state.rentError=null;$('rentApiStatus').textContent=t('rentLoading');$('rentApiStatus').className='pill';$('rentListings').innerHTML=`<div class="panel rent-empty">${escapeHTML(t('rentLoading'))}</div>`;
+ async function fetchAll(path, extra=''){
+  let cursor=null, all=[], pages=0;const seenCursors=new Set();
+  do{
+   const q=new URLSearchParams({limit:'25',sort_by:'price_per_day'});
+   if(extra) for(const [k,v] of new URLSearchParams(extra)) q.set(k,v);
+   if(cursor) q.set('cursor',cursor);
+   const response=await fetch(`${MARKETAPP_PROXY}${path}?${q.toString()}`,{method:'GET',headers:{'Accept':'application/json'}});
+   const raw=await response.text();
+   let payload;try{payload=JSON.parse(raw)}catch{throw new Error(`${path}: invalid JSON (${response.status})`)}
+   if(!response.ok) throw new Error(`${path}: HTTP ${response.status} · ${payload.error||'proxy_error'}${payload.status?` · upstream ${payload.status}`:''}`);
+   const rows=Array.isArray(payload)?payload:(payload.items||payload.results||payload.listings||payload.data?.items||payload.data||[]);
+   if(Array.isArray(rows)) all.push(...rows);
+   const next=payload.next_cursor||payload.nextCursor||payload.cursor||payload.pagination?.next_cursor||null;
+   pages++;
+   if(!next||seenCursors.has(next)||pages>=3) break;
+   seenCursors.add(next);cursor=next;
+  }while(cursor);
+  return all;
+ }
+ try{
+  const [numbers,gifts]=await Promise.all([
+   fetchAll('/api/rent/numbers'),
+   fetchAll('/api/rent/gifts','include_sellable=true')
+  ]);
+  state.rentNumbers=numbers;state.rentGifts=gifts;
+  state.rentLastFetch=new Date();$('rentApiStatus').textContent=t('rentApiReady');$('rentApiStatus').className='pill positive';
+  $('rentLastUpdated').textContent=state.rentLastFetch.toLocaleTimeString();
+ }catch(e){
+  state.rentError=e.message||String(e);$('rentApiStatus').textContent=t('rentApiError');$('rentApiStatus').className='pill negative';
+  $('rentListings').innerHTML=`<div class="panel rent-empty"><b>${escapeHTML(t('rentApiError'))}</b><span>${escapeHTML(state.rentError)}</span></div>`;
+  state.rentNumbers=[];state.rentGifts=[];
+ }finally{state.rentLoading=false;rentRender()}
+}
+
+function updateClock(){const d=new Date();$('clock').textContent=d.toISOString().slice(11,19)+' UTC'}
+document.querySelectorAll('.nav-item').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+$('unitSwitch').addEventListener('click',e=>{const b=e.target.closest('button[data-unit]');if(!b)return;state.displayUnit=b.dataset.unit;renderAll()});
+$('langBtn').addEventListener('click',()=>{state.lang=state.lang==='fa'?'en':'fa';setLanguage()});$('refreshBtn').addEventListener('click',()=>loadData());$('giftSearch').addEventListener('input',()=>{state.collectionPage=1;renderTable()});$('collectionSelect').addEventListener('change',e=>chooseCollection(e.target.value));$('collectionQuicklist').addEventListener('click',e=>{const b=e.target.closest('button[data-collection]');if(b)chooseCollection(b.dataset.collection)});$('sortBtn').addEventListener('click',()=>{state.sortDesc=!state.sortDesc;state.collectionPage=1;renderTable()});$('rangeButtons').addEventListener('click',e=>{const b=e.target.closest('button[data-range]');if(!b)return;state.range=b.dataset.range==='all'?'all':Number(b.dataset.range);renderAll()});$('tablePagination').addEventListener('click',e=>{const b=e.target.closest('button[data-page]');if(!b||b.disabled)return;state.collectionPage=Number(b.dataset.page)||1;renderTable();$('page-collections').scrollIntoView({behavior:'smooth',block:'start'})});$('horizonButtons').addEventListener('click',e=>{const b=e.target.closest('button[data-horizon]');if(!b)return;state.horizon=Number(b.dataset.horizon);renderAll()});window.addEventListener('resize',()=>drawChart());
+
+$('rentRefreshBtn').addEventListener('click',loadMarketappRent);
+$('rentTypeSwitch').addEventListener('click',e=>{const b=e.target.closest('button[data-rent-type]');if(!b)return;state.rentType=b.dataset.rentType;document.querySelectorAll('#rentTypeSwitch button').forEach(x=>x.classList.toggle('active',x===b));rentRender()});
+$('rentSort').addEventListener('change',rentRender);
+
+
+if(window.Telegram?.WebApp){try{Telegram.WebApp.ready();Telegram.WebApp.setHeaderColor('#070b14');Telegram.WebApp.setBackgroundColor('#070b14');if(typeof Telegram.WebApp.requestFullscreen==='function'){Telegram.WebApp.requestFullscreen();Telegram.WebApp.onEvent?.('fullscreenFailed',()=>Telegram.WebApp.expand())}else Telegram.WebApp.expand()}catch(e){try{Telegram.WebApp.expand()}catch(_){}}}
+setLanguage();updateClock();setInterval(updateClock,1000);loadData();loadMarketappRent();loadMarketappRentHistory();
+})();
+</script>
+</body>
+</html>
