@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<title>GIFT//INTEL — Telegram NFT Intelligence · 1.5 Collection Intelligence</title>
+<title>GIFT//INTEL — Telegram NFT Intelligence · 1.6 Clear Collection Assessment</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
 :root{color-scheme:dark;--bg:#070b14;--bg2:#0a1020;--panel:#0d1525;--panel2:#101b2e;--line:rgba(143,169,207,.14);--line2:rgba(143,169,207,.24);--text:#eaf1ff;--muted:#7f91ac;--blue:#5ca7ff;--cyan:#4ce1d2;--gold:#e7c77b;--green:#4ed6a3;--red:#ff7187;--shadow:0 18px 55px rgba(0,0,0,.28);--radius:18px;--mono:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;--sans:Vazirmatn,Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
@@ -427,6 +427,23 @@ html[lang="en"] .tiny,html[lang="en"] .eyebrow{letter-spacing:.11em}
 @media(max-width:760px){.system-api-grid{grid-template-columns:repeat(2,minmax(0,1fr));}.system-hero-line{align-items:flex-start;flex-direction:column;}.system-hero-line .btn{width:100%;justify-content:center;}.system-disclosure-grid{grid-template-columns:1fr;}}
 @media(max-width:520px){.bottom-nav{width:calc(100% - 12px);}.nav-item{font-size:9px;gap:3px;padding:7px 1px;}.nav-item .nav-ico{font-size:17px;}.system-api-grid{grid-template-columns:1fr 1fr;padding-inline:10px;gap:7px;}.system-api-card{padding:9px;}.system-api-name{font-size:10px;}.system-error-item{grid-template-columns:1fr;gap:4px;}}
 
+
+/* Plain-language collection assessment */
+.ci-simple{margin-top:12px;padding:12px;border:1px solid rgba(89,204,186,.22);border-radius:14px;background:linear-gradient(145deg,rgba(18,43,59,.48),rgba(6,14,25,.72))}
+.ci-simple-top{display:grid;grid-template-columns:1.5fr .7fr;gap:8px;margin-bottom:10px}
+.ci-simple-top>div,.ci-simple-grid article,.ci-horizon-grid article{min-width:0;padding:10px;border:1px solid rgba(130,160,195,.13);border-radius:10px;background:rgba(255,255,255,.025)}
+.ci-simple small,.ci-simple em{display:block;color:var(--muted);font-size:9px;font-style:normal;line-height:1.7}
+.ci-simple-top b{display:block;margin-top:4px;font-size:13px;color:var(--text)}
+.ci-simple-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.ci-simple-grid b,.ci-horizon-grid b{display:block;margin:4px 0;font:700 12px var(--mono);color:var(--text);overflow-wrap:anywhere}
+.ci-horizon-title{font-size:10px;font-weight:800;margin:12px 0 7px;color:var(--cyan)}
+.ci-horizon-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.ci-horizon-grid article{padding:9px 7px}
+.ci-horizon-grid b{font:800 11px var(--sans);line-height:1.7}
+.ci-simple p{margin:10px 2px 0;color:#bdcbe0;font-size:10px;line-height:1.9}
+.ci-legacy{display:none!important}.buy-score-track{display:none!important}
+@media(max-width:520px){.ci-horizon-grid{grid-template-columns:1fr}.ci-horizon-grid article{display:grid;grid-template-columns:1fr 1.2fr;align-items:center;gap:4px}.ci-horizon-grid em{grid-column:1/-1}}
+
 </style>
 </head>
 <body>
@@ -554,6 +571,23 @@ html[lang="en"] .tiny,html[lang="en"] .eyebrow{letter-spacing:.11em}
               <div class="buy-score-copy"><b id="buyValueHeadline" data-i18n="investmentPending">در انتظار داده کافی</b><p id="investmentReason">—</p></div>
             </div>
             <div class="buy-score-track"><span id="buyValueBar"></span></div>
+            <section class="ci-simple" aria-label="ارزیابی ساده کالکشن">
+              <div class="ci-simple-top"><div><small>تصمیم خرید در قیمت فعلی</small><b id="ciBuyNow">در انتظار داده</b></div><div><small>اطمینان داده</small><b id="ciConfidence">—</b></div></div>
+              <div class="ci-simple-grid">
+                <article><small>اندازه بازار</small><b id="ciSimpleCap">—</b><em id="ciSimpleSupply">عرضه: —</em></article>
+                <article><small>تقاضا و نقدشوندگی</small><b id="ciSimpleDemand">—</b><em id="ciSimpleTurnover">گردش: —</em></article>
+                <article><small>درآمد اجاره</small><b id="ciSimpleApy">—</b><em id="ciSimpleRent">اطلاعات اجاره</em></article>
+                <article><small>روند بازار</small><b id="ciSimpleTrend">—</b><em id="ciSimpleMacro">BTC / ETH</em></article>
+              </div>
+              <div class="ci-horizon-title">افق مناسب بررسی سرمایه‌گذاری</div>
+              <div class="ci-horizon-grid">
+                <article><small>کوتاه‌مدت · ۱ تا ۳ ماه</small><b id="ciShortHorizon">—</b><em id="ciShortReason">مومنتوم و نقدشوندگی</em></article>
+                <article><small>میان‌مدت · ۳ تا ۱۲ ماه</small><b id="ciMediumHorizon">—</b><em id="ciMediumReason">ارزش‌گذاری و تقاضا</em></article>
+                <article><small>بلندمدت · ۱ تا ۳ سال</small><b id="ciLongHorizon">—</b><em id="ciLongReason">عرضه، اجاره و روند</em></article>
+              </div>
+              <p id="ciPlainSummary">با دریافت داده‌های بازار، ارزیابی ساده این کالکشن نمایش داده می‌شود.</p>
+            </section>
+            <div class="ci-legacy" aria-hidden="true">
             <div class="buy-factor-grid" id="investmentFactors"></div>
             <section class="collection-intel" aria-label="Collection market intelligence">
               <div class="collection-intel-head"><b>هوش ارزش‌گذاری کالکشن · COLLECTION INTELLIGENCE</b><span id="ciStatus" class="ci-status">در انتظار داده بین‌بازاری</span></div>
@@ -573,6 +607,7 @@ html[lang="en"] .tiny,html[lang="en"] .eyebrow{letter-spacing:.11em}
               <small id="ciDisclosureNote">مارکت‌کپ مرجع بر پایه کف یا آخرین فروش ضرب‌در عرضه است و ارزش فروش یک‌جای همه دارایی‌ها نیست.</small>
               <div class="ci-sources"><a href="https://salestracker.tg/market" target="_blank" rel="noopener">Sales Tracker · Market data ↗</a><a href="https://tggifts.com/data" target="_blank" rel="noopener">TG Gifts · Daily floors & demand ↗</a></div>
             </section>
+            </div>
             <div class="buy-rent-strip" id="investmentRentSummary" data-i18n="investmentRentUnavailableBody">برای این کالکشن آگهی اجاره فعال یا کف خرید معتبر در داده فعلی پیدا نشد؛ این به معنی بازده صفر نیست.</div>
             <div class="investment-tags" id="investmentTags"></div>
             <small id="investmentDisclosureNote">امتیاز غربالگری چندعاملی است و ارزش ذاتی یا بازده آینده را تضمین نمی‌کند. سناریوی اجاره با اشغال ۶۰٪ صرفاً فرض تحلیلی است؛ کارمزد، مالیات و تغییر نرخ‌ها لحاظ نشده‌اند.</small>
@@ -763,7 +798,7 @@ html[lang="en"] .tiny,html[lang="en"] .eyebrow{letter-spacing:.11em}
     <button class="nav-item" data-page="system"><span class="nav-ico"><svg class="fa-icon" aria-hidden="true"><use href="#icon-chart-bars"/></svg></span><span data-i18n="navSystem">سیستم</span></button>
   </nav>
 
-  <footer class="datafooter"><span id="lastUpdated">—</span><span><a href="https://tggifts.com" target="_blank" rel="noopener" data-i18n="sourceTg">داده: TG Gifts (tggifts.com)</a> · <a href="https://salestracker.tg/market" target="_blank" rel="noopener">Sales Tracker · market cap & completed-sales reference</a> · <a href="https://salestracker.tg" target="_blank" rel="noopener" data-i18n="sourceNums">NUMS888 · کف خرید شماره‌های Anonymous</a> · <a href="https://balticassets.eu" target="_blank" rel="noopener" data-i18n="sourceBaltic">مرجع قیمت کف · Baltic Assets</a> · <a href="https://api.changes.tg/" target="_blank" rel="noopener" data-i18n="sourceGiftChanges">تصاویر گیفت و مدل‌ها · @GiftChanges (api.changes.tg)</a> · <span data-i18n="iconCredit">آیکون‌ها: مجموعه SVG برداری یکپارچه</span> · <span data-i18n="sourceLicense">کد با مجوز MIT</span></span><span data-i18n="footerDisclaimer">ترمینال پژوهشی v1.5 · نیازمند Worker 1.8 · Collection Intelligence</span></footer>
+  <footer class="datafooter"><span id="lastUpdated">—</span><span><a href="https://tggifts.com" target="_blank" rel="noopener" data-i18n="sourceTg">داده: TG Gifts (tggifts.com)</a> · <a href="https://salestracker.tg/market" target="_blank" rel="noopener">Sales Tracker · market cap & completed-sales reference</a> · <a href="https://salestracker.tg" target="_blank" rel="noopener" data-i18n="sourceNums">NUMS888 · کف خرید شماره‌های Anonymous</a> · <a href="https://balticassets.eu" target="_blank" rel="noopener" data-i18n="sourceBaltic">مرجع قیمت کف · Baltic Assets</a> · <a href="https://api.changes.tg/" target="_blank" rel="noopener" data-i18n="sourceGiftChanges">تصاویر گیفت و مدل‌ها · @GiftChanges (api.changes.tg)</a> · <span data-i18n="iconCredit">آیکون‌ها: مجموعه SVG برداری یکپارچه</span> · <span data-i18n="sourceLicense">کد با مجوز MIT</span></span><span data-i18n="footerDisclaimer">ترمینال پژوهشی v1.6 · نیازمند Worker 1.9 · Clear Collection Assessment</span></footer>
 </div>
 <div class="toast" id="toast"></div>
 
@@ -1184,41 +1219,66 @@ async function fetchCrypto(){
 }
 function loadIndexMetric(obj){const idx=normalizeIndex(obj);if(idx)state.index=idx}
 function normalizeModelRows(obj){
- const out=[];const seen=new Set();
- const add=(row,ctx={})=>{
-  const slug=slugify(row.collection_slug||row.collectionSlug||row.slug||row.gift_slug||row.collection||row.gift||ctx.slug);
-  const collectionName=row.collection_name||row.collectionName||row.gift_name||row.collection||ctx.collectionName||'';
-  const model=String(row.model||row.model_name||row.modelName||row.variant||row.model_title||ctx.model||'').trim();
-  const date=String(row.date||row.day||row.snapshot_date||row.timestamp||ctx.date||'').slice(0,10);
-  const floor=num(row.floor_gram??row.floorGram??row.model_floor_gram??row.modelFloorGram??row.floor_price_gram??row.floor);
-  if(slug&&model&&/^\d{4}-\d{2}-\d{2}$/.test(date)&&floor>0){
-   const key=[slug,normalizeGiftName(model),date].join('|');
-   if(!seen.has(key)){seen.add(key);out.push({slug,collectionName,model,date,floor,rarity:num(row.rarity_permille??row.rarityPermille??row.rarity),listings:num(row.buy_now_listings??row.buyNowListings??row.listings),thin:(row.thin===true||String(row.thin||'').trim().toLowerCase()==='true'||row.thin===1||row.thin==='1')})}
-  }
+ const out=[],seen=new Set();
+ const fieldAliases={date:['date','day','snapshot_date','timestamp','observed_at'],slug:['collection_slug','collectionSlug','slug','gift_slug','collection_id','collectionId','gift_id','giftId'],collectionName:['collection_name','collectionName','gift_name','giftName'],model:['model','model_name','modelName','variant','model_title','modelTitle'],floor:['floor_gram','floorGram','model_floor_gram','modelFloorGram','floor_price_gram','floorPriceGram','buy_now_floor','floor','price'],rarity:['rarity_permille','rarityPermille','rarity','permille'],listings:['buy_now_listings','buyNowListings','listings','listing_count'],thin:['thin']};
+ const pick=(row,names)=>{for(const n of names)if(row?.[n]!==undefined&&row[n]!==null&&row[n]!=='')return row[n];return undefined};
+ const normalizeDate=v=>{if(v===undefined||v===null)return '';const s=String(v);if(/^\d{4}-\d{2}-\d{2}/.test(s))return s.slice(0,10);const n=Number(v);if(Number.isFinite(n)&&n>1e9)return new Date(n>(1e12)?n:new Date(n*1000)).toISOString().slice(0,10);return ''};
+ const add=(raw,ctx={})=>{
+  if(!raw||typeof raw!=='object'||Array.isArray(raw))return;
+  const rawSlug=pick(raw,fieldAliases.slug)??ctx.slug;
+  const slug=slugify(rawSlug||'');
+  const collectionName=pick(raw,fieldAliases.collectionName)??ctx.collectionName??'';
+  const model=String(pick(raw,fieldAliases.model)??ctx.model??'').trim();
+  const date=normalizeDate(pick(raw,fieldAliases.date)??ctx.date);
+  const floor=num(pick(raw,fieldAliases.floor));
+  if(!slug||!model||!/^\d{4}-\d{2}-\d{2}$/.test(date)||floor===null||floor<=0)return;
+  const thin=pick(raw,fieldAliases.thin);
+  const row={slug,collectionName:String(collectionName||''),model,date,floor,rarity:num(pick(raw,fieldAliases.rarity)),listings:num(pick(raw,fieldAliases.listings)),thin:thin===true||String(thin??'').toLowerCase()==='true'||thin===1||thin==='1'};
+  const key=[slug,normalizeGiftName(model),date].join('|');
+  if(!seen.has(key)){seen.add(key);out.push(row)}
  };
  const walk=(node,ctx={},key='')=>{
   if(node===null||node===undefined)return;
-  if(Array.isArray(node)){for(const item of node)walk(item,ctx);return}
+  if(Array.isArray(node)){
+   // Supports the documented `fields` + `rows` columnar/tuple representation.
+   for(const item of node){
+    if(Array.isArray(item)&&ctx.fields){const row=Object.fromEntries(ctx.fields.map((f,i)=>[f,item[i]]));add(row,ctx);walk(row,ctx);}
+    else if(Array.isArray(item)&&ctx.slug&&ctx.model&&/^\d{4}-\d{2}-\d{2}$/.test(String(item[0]||''))){add({date:item[0],floor_gram:item[1],rarity_permille:item[2],buy_now_listings:item[3],thin:item[4]},ctx);}
+    else if(item&&typeof item==='object')walk(item,ctx);
+   }
+   return;
+  }
   if(typeof node!=='object')return;
   const local={...ctx};
   if(/^\d{4}-\d{2}-\d{2}$/.test(String(key)))local.date=String(key);
-  local.date=String(node.date||node.day||node.snapshot_date||local.date||'').slice(0,10);
-  local.slug=slugify(node.collection_slug||node.collectionSlug||node.slug||node.gift_slug||node.collection_id||local.slug||'');
-  local.collectionName=node.collection_name||node.collectionName||node.gift_name||local.collectionName||'';
-  local.model=node.model||node.model_name||node.modelName||node.variant||node.model_title||local.model||'';
-  if((node.floor_gram!==undefined||node.floorGram!==undefined||node.model_floor_gram!==undefined||node.modelFloorGram!==undefined||node.floor_price_gram!==undefined||node.floor!==undefined)&&local.model)add(node,local);
+  if(!local.date)local.date=normalizeDate(pick(node,fieldAliases.date));
+  const slugValue=pick(node,fieldAliases.slug);
+  if(slugValue)local.slug=slugify(slugValue);
+  else if(!local.slug&&key&&!['data','rows','items','results','records','history','series','collections','by_collection','models','by_model','fields','meta','metadata'].includes(String(key).toLowerCase()))local.slug=slugify(key);
+  local.collectionName=pick(node,fieldAliases.collectionName)??local.collectionName??'';
+  const modelValue=pick(node,fieldAliases.model);
+  if(modelValue)local.model=modelValue;
+  if(pick(node,fieldAliases.floor)!==undefined&&local.model)add(node,local);
+  // Convert matrix rows using a sibling `fields` array when present.
+  const fields=Array.isArray(node.fields)?node.fields:(Array.isArray(ctx.fields)?ctx.fields:null);
   for(const [k,v] of Object.entries(node)){
    if(!v||typeof v!=='object')continue;
-   if(k==='collections'||k==='by_collection'){
+   if(k==='rows'||k==='items'||k==='records'||k==='data'){
+    if(Array.isArray(v)&&fields){for(const item of v){if(Array.isArray(item))add(Object.fromEntries(fields.map((f,i)=>[f,item[i]])),local);else walk(item,{...local,fields},k)}}
+    else walk(v,{...local,fields},k);
+   }else if(k==='collections'||k==='by_collection'){
     if(Array.isArray(v))for(const x of v)walk(x,local);
-    else for(const [slug,child] of Object.entries(v))walk(child,{...local,slug:slugify(slug)});
+    else for(const [slug,child] of Object.entries(v))walk(child,{...local,slug:slugify(slug)},slug);
    }else if(k==='models'||k==='by_model'){
     if(Array.isArray(v))for(const x of v)walk(x,local);
-    else for(const [model,child] of Object.entries(v))walk(child,{...local,model});
-   }else walk(v,local,k);
+    else for(const [model,child] of Object.entries(v))walk(child,{...local,model},model);
+   }else if(/^\d{4}-\d{2}-\d{2}$/.test(k))walk(v,{...local,date:k},k);
+   else walk(v,{...local,fields},k);
   }
  };
- walk(obj);return out;
+ const rootFields=Array.isArray(obj?.fields)?obj.fields:null;
+ walk(obj,{fields:rootFields});
+ return out;
 }
 function normalizeGiftModels(payload){
  const mapToList=(obj)=>Object.entries(obj||{}).map(([key,value])=>{
@@ -1358,7 +1418,7 @@ async function loadData(){
  const [tgCsv,demand,index,indexCsv,ghCsv,ghRates,crypto,imageMap,models,floorsJson,salesBoard]=await Promise.allSettled([fetchText(API.tgCsv),fetchJSON(API.tgDemand),fetchJSON(API.tgIndex),fetchText(API.tgIndexCsv),fetchText(API.ghCsv),fetchText(API.ghRates),fetchCrypto(),fetchJSON(API.giftImageMap),fetchJSON(API.modelsDaily),fetchJSON(API.tgFloorsJson),fetchText(API.salesTracker)]);
  if(salesBoard.status==='fulfilled'){try{state.salesTrackerRows=parseSalesTrackerMarket(salesBoard.value);state.salesTrackerCollections=indexSalesTrackerRows(state.salesTrackerRows);state.salesTrackerUpdated=new Date();recordApiHealth('salesTracker','ready',`${state.salesTrackerRows.length} collections · floor, market cap, 24h volume and supply`,API.salesTracker)}catch(error){state.salesTrackerRows=[];state.salesTrackerCollections=new Map();recordApiHealth('salesTracker','error',error?.message||String(error),API.salesTracker)}}else{recordApiHealth('salesTracker','error',salesBoard.reason?.message||'Sales Tracker market data unavailable',API.salesTracker)}
  if(imageMap.status==='fulfilled'&&imageMap.value&&typeof imageMap.value==='object'){for(const [id,name] of Object.entries(imageMap.value))state.giftIds.set(normalizeGiftName(name),id)}setFeedStatus('GiftChanges',(imageMap.status==='fulfilled'||models.status==='fulfilled')?'ready':'error',(imageMap.status==='fulfilled'||models.status==='fulfilled')?'داده دریافت شد':'دریافت ناموفق');
- const modelRows=[];if(models.status==='fulfilled')modelRows.push(...normalizeModelRows(models.value));const modelUnique=new Map();for(const row of modelRows){const key=[giftIdentity(row.slug),normalizeGiftName(row.model),row.date].join('|');if(!modelUnique.has(key)||(!row.thin&&modelUnique.get(key).thin))modelUnique.set(key,row)}for(const row of modelUnique.values()){if(!state.modelFloors.has(row.slug))state.modelFloors.set(row.slug,[]);state.modelFloors.get(row.slug).push(row)}recordApiHealth('models',modelUnique.size?'ready':'error',modelUnique.size?`${modelUnique.size} model-floor observations · TG Gifts daily JSON`:`No usable model-floor observations · JSON ${models.status==='fulfilled'?'loaded but schema/rows not recognized':'request failed'}; check Worker User-Agent and JSON response`,API.modelsDaily);if(!modelUnique.size)state.sourceErrors.push('Model floors');setFeedStatus('TgGifts',tgCsv.status==='fulfilled'&&demand.status==='fulfilled'&&(index.status==='fulfilled'||indexCsv.status==='fulfilled')?'ready':tgCsv.status==='fulfilled'?'loading':'error',tgCsv.status==='fulfilled'?'فید روزانه دریافت شد':'دریافت ناموفق');state.tgBreadth=floorsJson.status==='fulfilled'?normalizeFloorUniverse(floorsJson.value):null;if(!state.tgBreadth)state.sourceErrors.push('TG Gifts breadth');
+ const modelRows=[];if(models.status==='fulfilled')modelRows.push(...normalizeModelRows(models.value));const modelUnique=new Map();for(const row of modelRows){const key=[giftIdentity(row.slug),normalizeGiftName(row.model),row.date].join('|');if(!modelUnique.has(key)||(!row.thin&&modelUnique.get(key).thin))modelUnique.set(key,row)}for(const row of modelUnique.values()){if(!state.modelFloors.has(row.slug))state.modelFloors.set(row.slug,[]);state.modelFloors.get(row.slug).push(row)}recordApiHealth('models',modelUnique.size?'ready':'error',modelUnique.size?`${modelUnique.size} model-floor observations · TG Gifts daily JSON`:`No usable model-floor observations · ${models.status==='fulfilled'?`JSON loaded (${Array.isArray(models.value)?'array':typeof models.value}); keys=${Object.keys(models.value||{}).slice(0,12).join(',')||'none'}; no valid dated model rows recognized`:'request failed'}`,API.modelsDaily);if(!modelUnique.size)state.sourceErrors.push('Model floors');setFeedStatus('TgGifts',tgCsv.status==='fulfilled'&&demand.status==='fulfilled'&&(index.status==='fulfilled'||indexCsv.status==='fulfilled')?'ready':tgCsv.status==='fulfilled'?'loading':'error',tgCsv.status==='fulfilled'?'فید روزانه دریافت شد':'دریافت ناموفق');state.tgBreadth=floorsJson.status==='fulfilled'?normalizeFloorUniverse(floorsJson.value):null;if(!state.tgBreadth)state.sourceErrors.push('TG Gifts breadth');
  let primary=[],secondary=[];if(tgCsv.status==='fulfilled')primary=parseFloorRows(parseCSV(tgCsv.value),'TG Gifts');if((tgCsv.status!=='fulfilled'||!primary.length)&&floorsJson.status==='fulfilled'){const jsonRows=parseFloorJsonRows(floorsJson.value);if(jsonRows.length)primary=jsonRows}if(!primary.length)state.sourceErrors.push('TG Gifts');recordApiHealth('tgFloors',primary.length?'ready':'error',primary.length?`${primary.length} daily floor rows`:'No usable daily floor rows',tgCsv.status==='fulfilled'?API.tgCsv:API.tgFloorsJson);if(demand.status==='fulfilled'){state.demand=normalizeDemand(demand.value);recordApiHealth('demand',state.demand.size?'ready':'partial',`${state.demand.size} demand entries`,API.tgDemand)}else{recordApiHealth('demand','error',demand.reason?.message||'Demand feed unavailable',API.tgDemand);state.sourceErrors.push('Demand')}let indexPayload=index.status==='fulfilled'&&index.value&&typeof index.value==='object'?index.value:{};let csvIndexRows=[];if(indexCsv.status==='fulfilled'){try{csvIndexRows=parseCSV(indexCsv.value).map(r=>({date:String(r.date||r.day||r.snapshot_date||r.timestamp||'').slice(0,10),value:num(r.value??r.index??r.tggi??r.close??r.index_value),change_pct:num(r.change_pct??r.change_1d_pct),constituents:num(r.constituents??r.constituents_count)})).filter(r=>/^\d{4}-\d{2}-\d{2}$/.test(r.date)&&r.value!==null&&r.value>0)}catch(e){console.warn('TGGI index CSV parse failed',e)}}const oldHistory=indexPayload.history||indexPayload.series||indexPayload.data?.history||[];const oldRows=Array.isArray(oldHistory)?oldHistory:(oldHistory&&typeof oldHistory==='object'?Object.entries(oldHistory).map(([date,value])=>({date,value})):[]);const mergedIndexHistory=new Map();for(const r of oldRows){const date=String(r.date||r.day||r.timestamp||'').slice(0,10),value=num(r.value??r.close??r.index??r.index_value);if(/^\d{4}-\d{2}-\d{2}$/.test(date)&&value!==null&&value>0)mergedIndexHistory.set(date,{date,value})}for(const r of csvIndexRows)mergedIndexHistory.set(r.date,{date:r.date,value:r.value});const orderedIndexHistory=[...mergedIndexHistory.values()].sort((a,b)=>a.date.localeCompare(b.date));if(orderedIndexHistory.length){const latestIndex=orderedIndexHistory.at(-1);indexPayload={...indexPayload,history:orderedIndexHistory,latest:{...(indexPayload.latest||{}),value:latestIndex.value,date:latestIndex.date,change_1d_pct:csvIndexRows.find(r=>r.date===latestIndex.date)?.change_pct??indexPayload.latest?.change_1d_pct,constituents:csvIndexRows.find(r=>r.date===latestIndex.date)?.constituents??indexPayload.latest?.constituents}}}if(index.status==='fulfilled'||orderedIndexHistory.length){loadIndexMetric(indexPayload);secondary.push(...indexFloorRows(indexPayload))}if(!state.index&&orderedIndexHistory.length){loadIndexMetric({history:orderedIndexHistory,latest:{value:orderedIndexHistory.at(-1).value,date:orderedIndexHistory.at(-1).date}})}if(!state.index)state.sourceErrors.push('Index');recordApiHealth('tggi',state.index?'ready':'error',state.index?`${state.index.history?.length||0} index points`:'No valid TGGI index data',index.status==='fulfilled'?API.tgIndex:API.tgIndexCsv);let balticRows=[];if(ghCsv.status==='fulfilled'){balticRows=parseFloorRows(parseCSV(ghCsv.value),'Baltic Assets');secondary.push(...balticRows)}if(ghRates.status==='fulfilled'){state.gramUsdRates=parseGramRates(ghRates.value);const latestRate=state.gramUsdRates.at(-1);if(latestRate)state.gramUsd=latestRate.usd}recordApiHealth('baltic',(balticRows.length||state.gramUsdRates.length)?'ready':'error',`${balticRows.length} floor rows · ${state.gramUsdRates.length} GRAM/USD rate points${ghRates.status==='rejected'?' · rates.csv unavailable':''}`,API.ghRates);if(crypto.status==='rejected'||!crypto.value)state.sourceErrors.push('Binance');recordApiHealth('binance',crypto.status==='fulfilled'&&crypto.value?'ready':'partial',`BTC ${state.btc?'✓':'✕'} · ETH ${state.eth?'✓':'✕'} · GRAM/USD ${state.gramUsd?'✓':'✕'} (${state.gramUsdRates.length} dated rates)`,API.binance);recordApiHealth('giftChanges',imageMap.status==='fulfilled'||models.status==='fulfilled'?'ready':'error',`${state.giftIds.size} image mappings · ${models.status==='fulfilled'?'model metadata available':'model metadata unavailable'}`,API.giftImageMap);
  const rows=mergeRows(primary,secondary);if(!rows.length){state.items=[];state.lastFetch=new Date();setStatus('error',t('offline'));renderAll();setToast(t('dataUnavailable'))}else{state.items=buildItems(rows);state.lastFetch=new Date();if(state.items.length){if(!state.selected||!state.items.some(x=>x.slug===state.selected.slug))state.selected=state.items.find(x=>x.slug==='plushpepe')||state.items[0];setStatus(state.sourceErrors.length?'partial':'',state.sourceErrors.length?t('partial'):t('connected'));}else setStatus('error',t('offline'));renderAll();rentRender()}
  requestAnimationFrame(()=>drawHomeIndexChart());
@@ -1519,10 +1579,46 @@ function investmentAssessment(it){
  return {score,label,tone,headline,reasons,components,rent,market,history,macro,demandScore,demandSales,demandIsProxy,turnoverPct,liquidityScore,confidence,metrics:m,
   tags:[`${tx('اطمینان داده','Data confidence')} ${confidence}/100`,market?`${tx('عرضه','Supply')} ${fmtNum(market.supply,0)}`:tx('مارکت‌کپ ناموجود','Market cap unavailable'),rent.apy60===null?tx('بازده اجاره نامشخص','Rental yield unavailable'):`APY60 ${formatPercent(rent.apy60,1)}`]};
 }
+function horizonLabel(score,confidence,fa){
+ if(score===null||confidence<30)return fa?'داده ناکافی':'Insufficient data';
+ if(score>=68&&confidence>=50)return fa?'شرایط مساعدتر':'More favorable';
+ if(score>=53)return fa?'قابل بررسی':'Worth watching';
+ if(score>=40)return fa?'صبر و رصد':'Wait and monitor';
+ return fa?'ریسک بالا':'Higher risk';
+}
+function horizonScore(parts){const valid=parts.filter(x=>x&&Number.isFinite(x.value)&&x.weight>0);if(valid.length<2)return null;const w=valid.reduce((s,x)=>s+x.weight,0);return Math.round(valid.reduce((s,x)=>s+x.value*x.weight,0)/w)}
+function renderPlainCollectionAssessment(a,it){
+ const fa=state.lang==='fa',set=(id,value)=>{const el=$(id);if(el)el.textContent=value};
+ if(!a||!it){['ciBuyNow','ciConfidence','ciSimpleCap','ciSimpleSupply','ciSimpleDemand','ciSimpleTurnover','ciSimpleApy','ciSimpleRent','ciSimpleTrend','ciSimpleMacro','ciShortHorizon','ciShortReason','ciMediumHorizon','ciMediumReason','ciLongHorizon','ciLongReason','ciPlainSummary'].forEach(id=>set(id,'—'));return}
+ const r7=a.metrics?.r7,r30=a.metrics?.r30;
+ const trend7=r7===null||r7===undefined?null:clamp(50+r7*3,0,100);
+ const trend30=r30===null||r30===undefined?null:clamp(50+r30*2,0,100);
+ const shortScore=horizonScore([{value:trend7,weight:0.38},{value:a.liquidityScore,weight:0.27},{value:a.demandScore,weight:0.18},{value:a.macro?.score,weight:0.17}]);
+ const mediumScore=horizonScore([{value:trend30,weight:0.22},{value:a.history?.discountPct===null?null:clamp(50+a.history.discountPct*1.1,0,100),weight:0.25},{value:a.demandScore,weight:0.22},{value:a.liquidityScore,weight:0.16},{value:a.rent?.apy60===null?null:clamp(a.rent.apy60/25*100,0,100),weight:0.15}]);
+ const supply=a.market?.supply;let scarcity=null;
+ if(supply>0){const supplies=(state.salesTrackerRows||[]).map(x=>x.supply).filter(x=>x>0);if(supplies.length>=10){const percentile=supplies.filter(x=>x>=supply).length/supplies.length;scarcity=clamp(percentile*100,0,100)}}
+ const longScore=horizonScore([{value:scarcity,weight:0.22},{value:a.rent?.apy60===null?null:clamp(a.rent.apy60/20*100,0,100),weight:0.24},{value:a.history?.discountPct===null?null:clamp(50+a.history.discountPct,0,100),weight:0.18},{value:a.demandScore,weight:0.18},{value:a.macro?.score,weight:0.08},{value:a.liquidityScore,weight:0.10}]);
+ const buy=a.score===null||a.confidence<30?(fa?'فعلاً تصمیم نده':'Insufficient data'):a.score>=68&&a.confidence>=50?(fa?'برای بررسی خرید مناسب‌تر':'More attractive for review'):a.score>=53?(fa?'خرید پله‌ای فقط با بررسی':'Watch / staged entry only'):a.score>=40?(fa?'فعلاً صبر کن':'Wait for confirmation'):(fa?'فعلاً پرریسک':'High risk now');
+ set('ciBuyNow',buy);set('ciConfidence',`${a.confidence}/100`);
+ set('ciSimpleCap',a.market?.marketCapGram>0?formatMarketGram(a.market.marketCapGram,0):'—');
+ set('ciSimpleSupply',a.market?.supply>0?`${fa?'عرضه':'Supply'}: ${fmtNum(a.market.supply,0)}`:(fa?'عرضه نامشخص':'Supply unavailable'));
+ set('ciSimpleDemand',a.demandScore===null?(fa?'نامشخص':'Unavailable'):`${fmtNum(a.demandScore,0)}/100`);
+ set('ciSimpleTurnover',a.turnoverPct===null?(fa?'گردش نامشخص':'Turnover unavailable'):`${fa?'گردش':'Turnover'}: ${formatPercent(a.turnoverPct,2)}`);
+ set('ciSimpleApy',a.rent?.apy60===null?(fa?'قابل محاسبه نیست':'Unavailable'):formatPercent(a.rent.apy60,1));
+ set('ciSimpleRent',a.rent?.apy60===null?(fa?'نمونه اجاره کافی نیست':'Insufficient rental sample'):(fa?'بازده ناخالص با اشغال ۶۰٪':'Gross yield at 60% occupancy'));
+ set('ciSimpleTrend',`${r7===null||r7===undefined?'—':fmtPct(r7)} / ${r30===null||r30===undefined?'—':fmtPct(r30)}`);
+ set('ciSimpleMacro',a.macro?.score===null?(fa?'داده BTC/ETH ناکافی':'BTC/ETH data limited'):a.macro.label);
+ set('ciShortHorizon',horizonLabel(shortScore,a.confidence,fa));set('ciShortReason',shortScore===null?(fa?'داده کوتاه‌مدت ناکافی':'Not enough short-term data'):`${fa?'امتیاز':'Score'} ${shortScore}/100`);
+ set('ciMediumHorizon',horizonLabel(mediumScore,a.confidence,fa));set('ciMediumReason',mediumScore===null?(fa?'تاریخچه یا تقاضا ناکافی':'Insufficient history / demand'):`${fa?'امتیاز':'Score'} ${mediumScore}/100`);
+ set('ciLongHorizon',horizonLabel(longScore,a.confidence,fa));set('ciLongReason',longScore===null?(fa?'عرضه یا سابقه ناکافی':'Insufficient supply / history'):`${fa?'امتیاز':'Score'} ${longScore}/100`);
+ const parts=[];if(a.history?.discountPct!==null&&a.history?.discountPct!==undefined)parts.push(fa?`کف فعلی ${formatPercent(a.history.discountPct,1,true)} نسبت به مرجع تاریخی است.`:`The current floor is ${formatPercent(a.history.discountPct,1,true)} versus its historical reference.`);if(a.demandScore!==null)parts.push(fa?`تقاضا ${fmtNum(a.demandScore,0)} از ۱۰۰ است.`:`Demand is ${fmtNum(a.demandScore,0)}/100.`);if(a.rent?.apy60!==null)parts.push(fa?`بازده اجاره ناخالص سناریوی ۶۰٪، ${formatPercent(a.rent.apy60,1)} است.`:`Gross rental yield at 60% occupancy is ${formatPercent(a.rent.apy60,1)}.`);if(!parts.length)parts.push(fa?'داده کافی برای جمع‌بندی این کالکشن هنوز موجود نیست.':'There is not enough data to summarize this collection.');
+ set('ciPlainSummary',parts.join(' ')+(fa?' این برچسب‌ها سناریوهای تحلیلی‌اند و تضمین بازده نیستند.':' These labels are analytical scenarios, not return guarantees.'));
+}
+
 function renderInvestment(){
  const it=state.selected;
- if(!it){$('investmentRating').textContent=t('investmentPending');$('buyValueHeadline').textContent=t('investmentPending');$('investmentRentSummary').textContent=t('investmentRentUnavailableBody');$('buyValueScore').textContent='—';$('buyValueBar').style.width='0';$('investmentFactors').innerHTML='';$('investmentReason').textContent='—';$('investmentTags').innerHTML='';['ciMarketFloor','ciMarketCap','ciMarketCapSub','ciSupply','ciVolume','ciVolumeSub','ciTurnover','ciDemand','ciDemandSub','ciHistoricalRef','ciHistoricalSub','ciDiscount','ciDiscountSub','ciTrend','ciCrypto','ciCryptoSub'].forEach(id=>{const el=$(id);if(el)el.textContent='—'});if($('ciStatus'))$('ciStatus').textContent=state.lang==='fa'?'در انتظار انتخاب کالکشن':'Select a collection';if($('ciNarrative'))$('ciNarrative').textContent=state.lang==='fa'?'پس از انتخاب کالکشن، شاخص‌های بازار در این بخش نمایش داده می‌شوند.':'Select a collection to view its market intelligence.';return}
- const a=investmentAssessment(it),market=a.market,history=a.history,r=a.rent,macro=a.macro,fa=state.lang==='fa';
+ if(!it){renderPlainCollectionAssessment(null,null);$('investmentRating').textContent=t('investmentPending');$('buyValueHeadline').textContent=t('investmentPending');$('investmentRentSummary').textContent=t('investmentRentUnavailableBody');$('buyValueScore').textContent='—';$('buyValueBar').style.width='0';$('investmentFactors').innerHTML='';$('investmentReason').textContent='—';$('investmentTags').innerHTML='';['ciMarketFloor','ciMarketCap','ciMarketCapSub','ciSupply','ciVolume','ciVolumeSub','ciTurnover','ciDemand','ciDemandSub','ciHistoricalRef','ciHistoricalSub','ciDiscount','ciDiscountSub','ciTrend','ciCrypto','ciCryptoSub'].forEach(id=>{const el=$(id);if(el)el.textContent='—'});if($('ciStatus'))$('ciStatus').textContent=state.lang==='fa'?'در انتظار انتخاب کالکشن':'Select a collection';if($('ciNarrative'))$('ciNarrative').textContent=state.lang==='fa'?'پس از انتخاب کالکشن، شاخص‌های بازار در این بخش نمایش داده می‌شوند.':'Select a collection to view its market intelligence.';return}
+ const a=investmentAssessment(it),market=a.market,history=a.history,r=a.rent,macro=a.macro,fa=state.lang==='fa';renderPlainCollectionAssessment(a,it);
  $('investmentRating').textContent=a.label;$('investmentRating').className=a.tone;
  $('buyValueScore').textContent=a.score===null?'—':fmtNum(a.score,0);$('buyValueHeadline').textContent=a.headline;
  $('investmentReason').textContent=a.reasons.join(' ');$('buyValueBar').style.width=`${a.score||0}%`;$('buyValueBar').className=a.tone;
@@ -1858,18 +1954,19 @@ async function loadGiftRentHistoryByCollection(){
    state.rentHistoryCollectionMeta.set(String(address),{pages:Number(value?.pages_fetched||0),records:Number(value?.records??rows.length),truncated:Boolean(value?.truncated),oldest:null,status:isError?'error':'ready',error:value?.error||null});
   }
   const total=Math.max(Number(snapshot?.collection_count||0),snapshotCatalog.length,byAddress.size);
-  const done=Math.min(total,Math.max(0,Number(snapshot?.completed_count??Object.keys(collections).length)));
+  const successful=Object.values(collections).filter(v=>v?.status==='ready').length;
+  const done=Math.min(total,Math.max(0,Number(snapshot?.completed_count??successful)));
   const reportedErrors=Array.isArray(snapshot?.last_errors)?snapshot.last_errors.length:0;
-  state.rentHistoryCollectionProgress={done,total,failed:Math.max(failed,reportedErrors),truncated};
+  state.rentHistoryCollectionProgress={done:successful,total,failed:Math.max(failed,reportedErrors),truncated};
   state.rentHistoryUpdated=snapshot?.updated_at?new Date(snapshot.updated_at):null;
   state.rentHistoryError=snapshot?.status==='waiting_for_cron'?(state.lang==='fa'?'اسنپ‌شات تاریخچه هنوز توسط Cron ساخته نشده است.':'History snapshot is waiting for the scheduled Cron run.'):null;
   state.rentHistoryCollectionLoading.clear();rentRender();renderCollectionMenu();if(state.selected)renderInvestment();
   const ready=snapshot?.status==='ready';
   const healthStatus=ready&&state.rentHistoryCollectionProgress.failed===0?'ready':'partial';
-  recordApiHealth('marketGiftHistory',healthStatus,`Worker snapshot · ${done}/${total} collections · ${Object.keys(collections).length} loaded · ${state.rentHistoryCollectionProgress.failed} errors · ${truncated} capped`,'/api/rent/history/gifts/snapshot');
+  recordApiHealth('marketGiftHistory',healthStatus,`Worker snapshot · ${successful}/${total} ready · ${state.rentHistoryCollectionProgress.failed} failed · ${truncated} need more pages`,'/api/rent/history/gifts/snapshot');
   if(ready&&state.rentHistoryCollectionProgress.failed===0)setFeedStatus('Marketapp','ready','آگهی‌ها و تاریخچه اجاره دریافت شد');
   else setFeedStatus('Marketapp','partial',snapshot?.status==='waiting_for_cron'?'در انتظار اجرای Cron تاریخچه':`تاریخچه اسنپ‌شات: ${done}/${total}`);
-  if($('rentHistoryStatus'))$('rentHistoryStatus').textContent=state.lang==='fa'?`اسنپ‌شات Worker 1.8 · ${fmtNum(done,0)} از ${fmtNum(total,0)} کالکشن · ${fmtNum(Object.keys(collections).length,0)} بارگذاری‌شده · ${fmtNum(state.rentHistoryCollectionProgress.failed,0)} خطا`:`Worker 1.8 snapshot · ${fmtNum(done,0)} of ${fmtNum(total,0)} collections · ${fmtNum(Object.keys(collections).length,0)} loaded · ${fmtNum(state.rentHistoryCollectionProgress.failed,0)} errors`;
+  if($('rentHistoryStatus'))$('rentHistoryStatus').textContent=state.lang==='fa'?`Worker snapshot · ${fmtNum(successful,0)} از ${fmtNum(total,0)} موفق · ${fmtNum(state.rentHistoryCollectionProgress.failed,0)} خطا · ${fmtNum(truncated,0)} نیازمند صفحه بیشتر`:`Worker snapshot · ${fmtNum(successful,0)} of ${fmtNum(total,0)} ready · ${fmtNum(state.rentHistoryCollectionProgress.failed,0)} failed · ${fmtNum(truncated,0)} need more pages`;
  }catch(error){
   const message=error?.message||String(error);
   // If the Worker has no KV binding or snapshot route, use the compatible paginated endpoint.
