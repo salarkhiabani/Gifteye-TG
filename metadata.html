@@ -13,7 +13,7 @@
 <label for="worker">آدرس Worker آزمایشی</label>
 <input id="worker" type="url" placeholder="https://your-worker.workers.dev" value="">
 <label for="addresses">آدرس NFTها (هر خط یک آدرس)</label>
-<textarea id="addresses" spellcheck="false" placeholder="هر تعداد آدرس را اینجا Paste کنید؛ جداکننده می‌تواند خط جدید یا فاصله باشد.">EQD6G1-NlsppYtBi-Khj6A-89h1uFiJdECm60XmY_L-IAxmy</textarea>
+<textarea id="addresses" spellcheck="false" placeholder="هر تعداد آدرس را اینجا Paste کنید؛ اگر iOS جداکننده‌ها را حذف کند، آدرس‌های استاندارد ۴۸ کاراکتریِ چسبیده نیز جدا می‌شوند.">EQD6G1-NlsppYtBi-Khj6A-89h1uFiJdECm60XmY_L-IAxmy</textarea>
 <div id="count" class="status" style="margin-top:7px">۱ آدرس یکتا شناسایی شد</div>
 <button id="run">آزمایش استخراج Model / Backdrop</button>
 <div id="status" class="status" style="margin-top:12px">آماده آزمایش</div>
@@ -21,10 +21,18 @@
 <div class="panel"><b>نتیجه</b><div id="results" class="muted">پس از اجرای آزمایش، نتیجه اینجا نمایش داده می‌شود.</div></div>
 <script>
 const $=id=>document.getElementById(id);
-// Accept line breaks, spaces, tabs, commas and semicolons.
+// Accept common separators. If iOS removes every separator while pasting
+// friendly TON addresses, recover concatenated 48-character address blocks.
 function parseAddresses(){
- const raw=$('addresses').value;
- return [...new Set(raw.split(/[\s,;]+/).map(x=>x.trim()).filter(Boolean))];
+ const raw=$('addresses').value.trim();
+ const tokens=raw.split(/[\s,;]+/).map(x=>x.trim()).filter(Boolean);
+ const recovered=[];
+ for(const token of tokens){
+  if(token.length>48 && token.length%48===0 && /^[A-Za-z0-9_-]+$/.test(token)){
+   for(let i=0;i<token.length;i+=48) recovered.push(token.slice(i,i+48));
+  } else recovered.push(token);
+ }
+ return [...new Set(recovered)];
 }
 function updateCount(){
  const n=parseAddresses().length;
