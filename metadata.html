@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>GIFT//INDICATOR · TON Metadata Batch Test</title>
+<style>
+:root{color-scheme:dark;font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;background:#080d1b;color:#e8eefb}*{box-sizing:border-box}body{margin:0;padding:22px;max-width:820px;margin-inline:auto;background:radial-gradient(circle at 85% 0%,#1d286455,transparent 35%),#080d1b}.panel{background:#101a2d;border:1px solid #263957;border-radius:18px;padding:18px;margin:14px 0}h1{font-size:21px;margin:0 0 8px}p,.muted{color:#9eacc4;font-size:13px;line-height:1.8}label{display:block;font-size:13px;margin:12px 0 6px}input,textarea{width:100%;background:#080f20;color:#e8eefb;border:1px solid #314563;border-radius:10px;padding:12px;font:13px ui-monospace,monospace}textarea{min-height:130px;direction:ltr;text-align:left;resize:vertical}button{border:0;border-radius:11px;background:#d7b66c;color:#151a27;font-weight:800;padding:12px 18px;font-size:14px;cursor:pointer;margin-top:12px}button:disabled{opacity:.55;cursor:wait}.result{border:1px solid #263957;background:#0a1324;border-radius:12px;padding:12px;margin-top:12px;direction:ltr;text-align:left;overflow-wrap:anywhere}.item{border-bottom:1px solid #263957;padding:12px 0}.item:last-child{border:0}.tag{display:inline-block;background:#163d38;color:#8ce4c5;padding:4px 8px;border-radius:20px;font-size:12px;margin:3px}.bad{background:#47232b;color:#ffb5bd}.key{color:#91a5c4}.value{font-weight:700;color:#fff}.status{font-size:12px;color:#a8b7d1;direction:ltr;text-align:left}.small{font-size:11px}
+</style></head>
+<body>
+<div class="panel">
+<h1>GIFT//INDICATOR · تست گروهی TON NFT Metadata</h1>
+<p>این صفحه فقط endpoint آزمایشی Worker مستقل را صدا می‌زند. Worker 1.9 اصلی دست‌نخورده می‌ماند. آدرس‌ها را با Enter، فاصله، Tab، کاما یا نقطه‌ویرگول جدا کنید؛ حداکثر ۱۰۰ آدرس یکتا در هر درخواست.</p>
+<label for="worker">آدرس Worker آزمایشی</label>
+<input id="worker" type="url" placeholder="https://your-worker.workers.dev" value="">
+<label for="addresses">آدرس NFTها (هر خط یک آدرس)</label>
+<textarea id="addresses" spellcheck="false" placeholder="هر تعداد آدرس را اینجا Paste کنید؛ جداکننده می‌تواند خط جدید یا فاصله باشد.">EQD6G1-NlsppYtBi-Khj6A-89h1uFiJdECm60XmY_L-IAxmy</textarea>
+<div id="count" class="status" style="margin-top:7px">۱ آدرس یکتا شناسایی شد</div>
+<button id="run">آزمایش استخراج Model / Backdrop</button>
+<div id="status" class="status" style="margin-top:12px">آماده آزمایش</div>
+</div>
+<div class="panel"><b>نتیجه</b><div id="results" class="muted">پس از اجرای آزمایش، نتیجه اینجا نمایش داده می‌شود.</div></div>
+<script>
+const $=id=>document.getElementById(id);
+// Accept line breaks, spaces, tabs, commas and semicolons.
+function parseAddresses(){
+ const raw=$('addresses').value;
+ return [...new Set(raw.split(/[\s,;]+/).map(x=>x.trim()).filter(Boolean))];
+}
+function updateCount(){
+ const n=parseAddresses().length;
+ $('count').textContent=`${n} آدرس یکتا شناسایی شد`;
+ $('count').style.color=n>100?'#ff9da8':'#a8b7d1';
+}
+$('addresses').addEventListener('input',updateCount);
+updateCount();
+$('run').addEventListener('click',async()=>{
+ const base=$('worker').value.trim().replace(/\/$/,'');
+ const addresses=parseAddresses();
+ if(!base){$('status').textContent='Worker URL را وارد کنید.';return}
+ if(!addresses.length){$('status').textContent='حداقل یک آدرس NFT وارد کنید.';return}
+ if(addresses.length>100){$('status').textContent='حداکثر ۱۰۰ آدرس در هر درخواست.';return}
+ const btn=$('run');btn.disabled=true;$('status').textContent=`در حال ارسال ${addresses.length} آدرس به Worker…`;$('results').textContent='در انتظار پاسخ…';
+ try{
+  const r=await fetch(base+'/api/nft/metadata/batch',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({addresses})});
+  const data=await r.json();
+  if(!r.ok||!data.ok)throw new Error(data.message||data.error||`HTTP ${r.status}`);
+  $('status').textContent=`HTTP ${r.status} · ${data.returned_count}/${data.requested_count} returned · cache ${data.cache||'—'} · ${data.source}`;
+  $('results').innerHTML='';
+  for(const item of data.items||[]){
+   const div=document.createElement('div');div.className='item';
+   const esc=s=>String(s??'—').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+   div.innerHTML=`<div class="value">${esc(item.name||item.address)}</div><div class="small key">${esc(item.address)}</div><div>${item.model?`<span class="tag">Model: ${esc(item.model)}</span>`:'<span class="tag bad">Model unavailable</span>'}${item.backdrop?`<span class="tag">Backdrop: ${esc(item.backdrop)}</span>`:'<span class="tag bad">Backdrop unavailable</span>'}${item.symbol?`<span class="tag">Symbol: ${esc(item.symbol)}</span>`:''}</div><div class="small key">Collection: ${esc(item.collection_name||item.collection_address||'—')} · verified: ${esc(item.verified)}</div><details><summary class="small">attributes JSON</summary><pre class="small">${esc(JSON.stringify(item.attributes||[],null,2))}</pre></details>`;
+   $('results').appendChild(div);
+  }
+  if(!data.items?.length)$('results').textContent='TON API هیچ NFTای در پاسخ برنگرداند.';
+ }catch(e){$('status').textContent='خطا: '+(e.message||String(e));$('results').textContent='درخواست ناموفق بود. اگر خطا از نوع TonAPI HTTP 400 و عبارت can’t decode address بود، جداکننده‌های ورودی بررسی شوند. خطای 429 یعنی محدودیت نرخ TonAPI؛ خطاهای CORS یا Worker را جداگانه بررسی کنید.'}
+ finally{btn.disabled=false}
+});
+</script></body></html>
